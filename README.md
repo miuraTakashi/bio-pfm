@@ -77,3 +77,8 @@ BPFM is maintained alongside the Lab atlas
 The authoritative inclusion list is
 [`List_of_Pattern_Formation_Models.xlsx`](../Pattern_Formation_Model_Atlas/List_of_Pattern_Formation_Models.xlsx)
 (Status column). Maintainer workflow: [`STATUS.md`](STATUS.md).
+
+## License
+
+Code is released under the [MIT License](LICENSE). The original models belong to
+their authors; please cite the papers listed in each `{model_id}.md`.

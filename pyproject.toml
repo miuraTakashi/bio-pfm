@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Biological Pattern Formation Models (BPFM): published computational models for biological pattern formation"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "License TBD before public release" }
+license = { text = "MIT" }
 authors = [{ name = "Pattern Formation Model Atlas contributors" }]
 keywords = [
   "pattern-formation",
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.urls]
-Lab-Atlas = "https://github.com/"  # fill when public URLs are known
+Repository = "https://github.com/miuraTakashi/bio-pfm"
 
 [tool.setuptools.packages.find]
 where = ["src"]
