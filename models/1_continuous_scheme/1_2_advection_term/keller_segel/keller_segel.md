@@ -1,5 +1,7 @@
 # 修正 Keller–Segel 1D（走化性による細胞凝集）
 
+![keller_segel の代表的な出力](figures/keller_segel.png)
+
 **同梱スクリプト**: [`keller_segel.py`](keller_segel.py)
 
 ## モデルの導出（現象論）
@@ -66,8 +68,8 @@ $$
 
 ## 出力
 
-- [`results/keller_segel.png`](results/keller_segel.png): $u$ の時間発展（$x$–$t$ 図）と最終時刻の $u,v$ プロファイル。
-- [`results/keller_segel_dispersion.png`](results/keller_segel_dispersion.png): 均一状態まわりの成長率（分散関係）。
+- `results/keller_segel.png`: $u$ の時間発展（$x$–$t$ 図）と最終時刻の $u,v$ プロファイル。
+- `results/keller_segel_dispersion.png`: 均一状態まわりの成長率（分散関係）。
 
 ## 実行
 

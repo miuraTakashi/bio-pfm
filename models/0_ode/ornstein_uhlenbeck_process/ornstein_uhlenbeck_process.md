@@ -308,11 +308,11 @@ $$
 | 1(c) | burn-in 後の自己相関 | $e^{-\theta\lvert\tau\rvert}$ |
 | 1(d) | 定常区間のヒストグラム | $\mathcal{N}(\mu,\,\sigma^2/(2\theta))$ |
 
-![図 1: 統計的性質の概要（パス・分散・自己相関・定常分布）](results/ornstein_uhlenbeck_process.png)
+![図 1: 統計的性質の概要（パス・分散・自己相関・定常分布）](figures/ornstein_uhlenbeck_process.png)
 
-![図 2: 固定時刻における周辺分布（$t=0.5,\,2,\,10$）](results/ornstein_uhlenbeck_process_marginals.png)
+![図 2: 固定時刻における周辺分布（$t=0.5,\,2,\,10$）](figures/ornstein_uhlenbeck_process_marginals.png)
 
-![図 3: パワースペクトル（Welch 推定 vs 理論 Lorentz 型）](results/ornstein_uhlenbeck_process_psd.png)
+![図 3: パワースペクトル（Welch 推定 vs 理論 Lorentz 型）](figures/ornstein_uhlenbeck_process_psd.png)
 
 ## 実行
 
@@ -321,4 +321,4 @@ cd python/0_ode/ornstein_uhlenbeck_process
 python3 ornstein_uhlenbeck_process.py   # 約 4 秒
 ```
 
-短縮用の環境変数はない。[`regenerate_figures.sh`](../../scripts/regenerate_figures.sh) の補助枠で実行される。
+短縮用の環境変数はない。`regenerate_figures.sh` の補助枠で実行される。

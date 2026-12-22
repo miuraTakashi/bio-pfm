@@ -20,7 +20,7 @@ $$
 
 - Lorenz, E. N. (1963). Deterministic nonperiodic flow. *Journal of the Atmospheric Sciences*, 20(2), 130–141. <https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2>
 - 教科書的総説: Sparrow, C. (1982). *The Lorenz Equations: Bifurcations, Chaos, and Strange Attractors* (Applied Mathematical Sciences, Vol. 41). Springer. <https://doi.org/10.1007/978-1-4612-5767-7>
-- **Mathematica（移植元）**: [`ChaosLorentzAttractor.nb`](../../../Mathematica/0_ode/lorentz_attractor/ChaosLorentzAttractor.nb)
+- **Mathematica（移植元）**: `ChaosLorentzAttractor.nb`
 
 ### 公開実装との類似（コード出典の注記）
 
@@ -45,9 +45,9 @@ $$
 
 **決定論との関係**: 方程式は完全に決定的だが、初期誤差・丸め誤差が増幅されるため、数値実験も「短期は予測可能、長期は予測不能」というカオスの見え方になる。本コードは最大リヤプノフ指数を計算するが、分岐図は計算しない（下記 **数理解析**）。
 
-![時系列 $x(t)$ と 3 次元位相空間の軌道](results/lorentz_attractor.png)
+![時系列 $x(t)$ と 3 次元位相空間の軌道](figures/lorentz_attractor.png)
 
-![初期値鋭敏性: 10^-8 だけずらした 2 軌道の x(t) と差 |δ(t)| の片対数プロット](results/lorentz_attractor_divergence.png)
+![初期値鋭敏性: 10^-8 だけずらした 2 軌道の x(t) と差 |δ(t)| の片対数プロット](figures/lorentz_attractor_divergence.png)
 
 ### 時系列データだけがあるとき：ノイズかカオスか
 
@@ -112,4 +112,4 @@ cd python/0_ode/lorentz_attractor
 python3 lorentz_attractor.py   # 約 2 秒
 ```
 
-短縮用の環境変数はない。[`run_tests.sh`](../../scripts/run_tests.sh) で実行される。
+短縮用の環境変数はない。`run_tests.sh` で実行される。

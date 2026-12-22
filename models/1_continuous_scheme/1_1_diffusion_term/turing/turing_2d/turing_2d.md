@@ -1,10 +1,12 @@
 # turing_2d — 2D Turing 型反応拡散（周期境界、縞・斑点パターンと二次項 $q u^2$ による対称性の破れ）
 
+![turing_2d の代表的な出力](figures/turing_2d__q-0p8__dp-0p0002__dq-0p01__field-u__case-quadratic-0p8.png)
+
 対応スクリプト: [`turing_2d.py`](turing_2d.py)。
 
 1D 版は [`turing_1d.md`](../turing_1d/turing_1d.md)、3D 版は [`turing_3d.md`](../turing_3d/turing_3d.md)。
 
-移植元: [`1.1.2.軟骨形成とTuringパターン.nb`](../../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/turing/turing_1d/1.1.2.軟骨形成とTuringパターン.nb) の **2D 静領域** を拡張。
+移植元: `1.1.2.軟骨形成とTuringパターン.nb` の **2D 静領域** を拡張。
 
 ## モデルの導出（現象論）
 

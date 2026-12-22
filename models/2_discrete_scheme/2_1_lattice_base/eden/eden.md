@@ -1,5 +1,7 @@
 # Eden 成長 2D（格子上の周辺点ランダム占有によるコンパクトクラスター成長）
 
+![eden の代表的な出力](figures/eden__growth_rule-eden__field-occupancy__case-cluster.png)
+
 対応スクリプト: [`eden.py`](eden.py)。中央の種から周辺点をランダムに占有してクラスターを成長させ、複数シードでボックスカウント次元を推定する。枝分かれする対照モデルは [DLA](../dla/dla.md)。
 
 ## モデルの導出（現象論）

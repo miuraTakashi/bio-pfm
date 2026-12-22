@@ -1,5 +1,7 @@
 # Fisher–KPP 2D（中心刺激からの円形進行波面）
 
+![fisher_2d の代表的な出力](figures/fisher_2d__d-2__field-u__case-radial-front.png)
+
 対応スクリプト: [`fisher_2d.py`](fisher_2d.py)
 
 1D の [`fisher_1d`](../fisher_1d/fisher_1d.md) と同型の **Fisher–KPP** 反応項を、正方形領域の **2 次元** に拡張したデモ。中心の円盤刺激から同心円状に広がる侵入前線を、拡散の半陰式スペクトル法で積分する。波速度の数値計測は行わない（1D 版で実施）。

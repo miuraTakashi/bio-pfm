@@ -1,10 +1,12 @@
 # Gray–Scott 1D（自己複製パルス）
 
+![gray_scott_1d の代表的な出力](figures/gray_scott_1d_pattern_verify.png)
+
 **同梱スクリプト**: [`gray_scott_1d.py`](gray_scott_1d.py)
 
 1D Gray–Scott の局在パルスが、西浦・上山の代表点で $1\to 2\to 4$ と段階的に分裂する様子を再現する。2D の Pearson 分類（α–μ）は [`gray_scott_2d`](../gray_scott_2d/gray_scott_2d.md) 側の対象である。
 
-**Mathematica**: [`1.1.11.GrayScott.nb`](../../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/gray_scott/gray_scott_1d/1.1.11.GrayScott.nb)（題「パルスの分裂」）。
+**Mathematica**: `1.1.11.GrayScott.nb`（題「パルスの分裂」）。
 
 ## モデルの導出（現象論）
 
@@ -61,7 +63,7 @@ $$
   $F=0.018$, $k=0.052$。停留パルス → 進行パルス → 進行 breather（時間周期の進行パルス）。触媒の拡散を 1、基質の拡散を $d$ とする。$d=4.088$ ではパルスの幅が振動し、$d\approx 1.898$ 付近では高さの振動からカオスへ周期倍化する。停留 breather 枝は相図にない。
 - Pearson, J. E. (1993). Complex patterns in a simple system. *Science*, 261(5118), 189–192. <https://doi.org/10.1126/science.261.5118.189>  
   モデルの 2D カタログ（α–μ）。1D の分裂機構の主文献ではない。
-- **Mathematica**: [`1.1.11.GrayScott.nb`](../../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/gray_scott/gray_scott_1d/1.1.11.GrayScott.nb)
+- **Mathematica**: `1.1.11.GrayScott.nb`
 
 ## 数値計算スキーム
 
@@ -123,11 +125,11 @@ Yadome–Ueda–Nagayama (2011) の分岐は停留パルス → 進行パルス 
 
 | ファイル | 内容 |
 |----------|------|
-| [`results/gray_scott_1d.png`](results/gray_scott_1d.png) | $v(x,t)$。上山 (1999) Fig. 3.1（$L=0.5$, $N=500$） |
-| [`results/gray_scott_1d_L1p6.png`](results/gray_scott_1d_L1p6.png) | 同上、`--long` のとき（$L=1.6$, $N=1500$） |
-| [`results/gray_scott_1d_nishiura_catalog.png`](results/gray_scott_1d_nishiura_catalog.png) | 西浦・上山の 1D レジーム 10 枚（`--catalog`） |
-| [`results/gray_scott_1d_old_sweep.png`](results/gray_scott_1d_old_sweep.png) | 旧 10 点 $(F,k)$ を論文の離散化で再計算（`--old-sweep`） |
-| [`results/gray_scott_1d_pattern_verify.png`](results/gray_scott_1d_pattern_verify.png) | 文献 1D パターンの検証 15 枚（`--verify`） |
+| `results/gray_scott_1d.png` | $v(x,t)$。上山 (1999) Fig. 3.1（$L=0.5$, $N=500$） |
+| `results/gray_scott_1d_L1p6.png` | 同上、`--long` のとき（$L=1.6$, $N=1500$） |
+| `results/gray_scott_1d_nishiura_catalog.png` | 西浦・上山の 1D レジーム 10 枚（`--catalog`） |
+| `results/gray_scott_1d_old_sweep.png` | 旧 10 点 $(F,k)$ を論文の離散化で再計算（`--old-sweep`） |
+| `results/gray_scott_1d_pattern_verify.png` | 文献 1D パターンの検証 15 枚（`--verify`） |
 
 ## 実行
 

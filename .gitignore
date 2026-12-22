@@ -32,6 +32,9 @@ results/
 *.jpg
 *.jpeg
 !**/docs/**
+!models/**/figures/
+!models/**/figures/*.png
+!models/**/figures/*.jpg
 
 # IDE / OS
 .DS_Store

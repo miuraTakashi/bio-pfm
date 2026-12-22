@@ -1,5 +1,7 @@
 # 2D 興奮性媒質（FitzHugh–Nagumo＋拡散、螺旋波）
 
+![fhn_excitable_media_2d の代表的な出力](figures/fhn_excitable_media_2d__du-1p35__epsilon-0p1__beta-0p7__gamma-0p5__field-u__case-multi-spiral.png)
+
 対応スクリプト: [`fhn_excitable_media_2d.py`](fhn_excitable_media_2d.py)。1D 進行パルスは [`fhn_excitable_media_1d`](../fhn_excitable_media_1d/fhn_excitable_media_1d.md)。拡散なしの FHN は [`fitz_hugh_nagumo.md`](../../../../0_ode/fitz_hugh_nagumo/fitz_hugh_nagumo.md)。
 
 ## モデルの導出（現象論）

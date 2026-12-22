@@ -1,6 +1,8 @@
 # 本多型頂点動力学（2D 上皮 vertex model、周期境界・T1 転移による細胞配置の緩和）
 
-対応スクリプト: [`honda_vertex_dynamics.py`](honda_vertex_dynamics.py)。周期境界・T1 転移を含む。**詳細な式とアルゴリズム**は [2_3_edge_base/README.md](../README.md)（索引） を参照。
+![honda_vertex_dynamics の代表的な出力](figures/honda_vertex_dynamics__topology-vertex__field-cell_edges__case-epithelial-relaxation.png)
+
+対応スクリプト: [`honda_vertex_dynamics.py`](honda_vertex_dynamics.py)。周期境界・T1 転移を含む。**詳細な式とアルゴリズム**は 2_3_edge_base/README.md（索引） を参照。
 
 ## モデルの導出（現象論）
 
@@ -28,7 +30,7 @@ $$
 
 周期境界 $[0,L_x)\times[0,L_y)$（$L_x=L_y=1$）で、辺ベクトル・面積勾配は最小像で計算する。目標値は $A_0=L_xL_y/N_{\mathrm{cell}}$、$P_0$ = 初期周長の平均（`simulate` で未指定時）。辺長が閾値 $\ell_{\min}$ 未満になったら T1 転移（近傍交換）でトポロジーを更新する。
 
-**初期条件**: 格子＋ジッターの種点（`layout="grid"`、既定 20 個）から周期 Voronoi 分割を作る（詳細は [README.md](../README.md)）。
+**初期条件**: 格子＋ジッターの種点（`layout="grid"`、既定 20 個）から周期 Voronoi 分割を作る（詳細は README.md）。
 
 ## 出典（原著・標準文献）
 
@@ -47,7 +49,7 @@ $$
 
 - **時間**: 陽的オイラー $\mathbf{r}\leftarrow\mathrm{wrap}(\mathbf{r}+\Delta t\,\mathbf{F})$、$\mathbf{F}=-\nabla E$。
 - **勾配**: $\partial A/\partial\mathbf{r}$ は最小像の隣接頂点公式、$\partial P/\partial\mathbf{r}$ は隣接二辺の単位ベクトル差、線張力は各無向辺に一度だけ $\lambda\hat{\mathbf{e}}$ を加える。
-- **T1**: 閾値 $\ell_{\min}=\min(f_{\ell}\langle\ell\rangle,\;0.016\sqrt{A_0})$ 未満の辺で T1 を試行（1 ステップ最大 40 回）。反転後に位相整合性を検査し、不正ならロールバック（詳細は親ディレクトリの [README.md](../README.md)）。
+- **T1**: 閾値 $\ell_{\min}=\min(f_{\ell}\langle\ell\rangle,\;0.016\sqrt{A_0})$ 未満の辺で T1 を試行（1 ステップ最大 40 回）。反転後に位相整合性を検査し、不正ならロールバック（詳細は親ディレクトリの README.md）。
 - **初期化**: 種点を 3×3 タイル複製して `scipy.spatial.Voronoi` で分割し、中央タイルの領域を細胞とする。
 
 ## パラメータ一覧

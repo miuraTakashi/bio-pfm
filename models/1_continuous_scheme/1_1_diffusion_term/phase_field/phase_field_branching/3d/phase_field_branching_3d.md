@@ -53,7 +53,7 @@ $$
 
 256³ では numpy 比で約 80 倍。本計算（診断込み）は 14 ms/step で、$a=0$ の 3250 ステップに 46 秒、$a=0.06$ の 12000 ステップに 169 秒かかった。
 
-![benchmark](results/phase_field_branching_3d_benchmark.png)
+![benchmark](figures/phase_field_branching_3d_benchmark.png)
 
 ## パラメータ一覧
 
@@ -76,7 +76,7 @@ $$
 
 ## 数理解析（予測）
 
-![analysis](results/phase_field_branching_3d_analysis.png)
+![analysis](figures/phase_field_branching_3d_analysis.png)
 
 **シャープ界面極限。** $u$ の界面は進行波解 $u=\tfrac12(1+\tanh(\xi/2\sqrt{2d_u}))$ で、速度は $c=\sqrt{2d_u}$。
 法線速度は
@@ -108,11 +108,11 @@ $v$ は遮蔽拡散長 $\ell=\sqrt d$ をもつ遮蔽 Poisson 方程式 $\ell^2\
 
 ## 結果（256³）
 
-![evolution](results/phase_field_branching_3d_evolution.png)
+![evolution](figures/phase_field_branching_3d_evolution.png)
 
-![validation](results/phase_field_branching_3d_validation.png)
+![validation](figures/phase_field_branching_3d_validation.png)
 
-![morphology](results/phase_field_branching_3d_morphology.png)
+![morphology](figures/phase_field_branching_3d_morphology.png)
 
 | 指標 | $a=0$ | $a=0.06$ |
 |---|---|---|
@@ -137,7 +137,7 @@ $v$ は遮蔽拡散長 $\ell=\sqrt d$ をもつ遮蔽 Poisson 方程式 $\ell^2\
 - 球から開始: $\varepsilon=0.20$–$0.23$
 - 途中で切替: $\varepsilon=0.20$ で $t=2500$ まで育てた状態から $\varepsilon\to0.20/0.24/0.26/0.28$ に切り替えて $t=3000$ 継続
 
-![eps scan](results/phase_field_branching_3d_eps_scan.png)
+![eps scan](figures/phase_field_branching_3d_eps_scan.png)
 
 | 条件 | 結果 | $\ell_p/\rho$ | 前線速度（理論 $V_{\rm tip}$） |
 |---|---|---|---|
@@ -175,9 +175,9 @@ $$
 
 **実験。** $a\in\{0.03,0.04,0.06\}$ とゲート（なし、$\ell_w=1.5$、$\ell_w=2.5$）の組合せ 9 通り（256³）。
 
-![mobility scan](results/phase_field_branching_3d_mobility_scan.png)
+![mobility scan](figures/phase_field_branching_3d_mobility_scan.png)
 
-![mobility metrics](results/phase_field_branching_3d_mobility_metrics.png)
+![mobility metrics](figures/phase_field_branching_3d_mobility_metrics.png)
 
 | 条件 | ⟨\|t·r̂\|⟩ | ℓp/ρ | Y 分岐率 | ループ数 b₁ |
 |---|---|---|---|---|
@@ -196,11 +196,11 @@ $$
 - **ℓ_w=2.5 は弱すぎる。** ゲートなしに近く、動ける帯に側面出芽が入る。
 - **a=0.06 ではゲート効果が弱い。** 先端がすでに安定（σ₂<0）で分岐が少ないため、凍結の効きどころが少ない。
 
-最良ケースの詳細: [`results/phase_field_branching_3d_mobility_best.png`](results/phase_field_branching_3d_mobility_best.png)。数値は `results/phase_field_branching_3d_mobility_scan.json`。
+最良ケースの詳細: `results/phase_field_branching_3d_mobility_best.png`。数値は `results/phase_field_branching_3d_mobility_scan.json`。
 
-回転 GIF（基本）: [`results/phase_field_branching_3d_a0_rotate.gif`](results/phase_field_branching_3d_a0_rotate.gif), [`results/phase_field_branching_3d_control_rotate.gif`](results/phase_field_branching_3d_control_rotate.gif)
+回転 GIF（基本）: `results/phase_field_branching_3d_a0_rotate.gif`, `results/phase_field_branching_3d_control_rotate.gif`
 
-回転 GIF（移動度ゲート）: [`a0.04_lw1.5`（最良）](results/phase_field_branching_3d_mobility_a0.04_lw1.5_rotate.gif), [`a0.04_nogate`](results/phase_field_branching_3d_mobility_a0.04_nogate_rotate.gif), [`a0.03_lw1.5`](results/phase_field_branching_3d_mobility_a0.03_lw1.5_rotate.gif), [`a0.03_nogate`](results/phase_field_branching_3d_mobility_a0.03_nogate_rotate.gif), [`a0.06_lw1.5`](results/phase_field_branching_3d_mobility_a0.06_lw1.5_rotate.gif), [`a0.06_nogate`](results/phase_field_branching_3d_mobility_a0.06_nogate_rotate.gif)
+回転 GIF（移動度ゲート）: `a0.04_lw1.5`（最良）, `a0.04_nogate`, `a0.03_lw1.5`, `a0.03_nogate`, `a0.06_lw1.5`, `a0.06_nogate`
 
 ## 出力
 

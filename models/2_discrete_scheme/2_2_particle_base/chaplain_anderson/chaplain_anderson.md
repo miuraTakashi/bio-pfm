@@ -1,5 +1,7 @@
 # Chaplain–Anderson（2D 血管新生：バイアス付きランダムウォーク＋分枝）
 
+![chaplain_anderson の代表的な出力](figures/chaplain_anderson__chemotaxis-0p006__branch_prob-0p008__field-vessel_path__case-angiogenic-network.png)
+
 **同梱スクリプト**: [`chaplain_anderson.py`](chaplain_anderson.py)
 
 Anderson & Chaplain (1998) の **腫瘍誘導血管新生（tumour-induced angiogenesis）の離散モデル** を、極端に簡略化したデモ。約 10 本の血管スプラウト先端（内皮 tip cell）が、$+x$ 方向への走化性バイアスを受けながらランダムウォークし、一定確率で分枝する。
@@ -42,7 +44,7 @@ $$
 
 ### アトラス内（移植元）
 
-- Mathematica ノート: [`Mathematica/2_discrete_scheme/2_2_particle_base/chaplain_anderson/ChaplainAnderson.nb`](../../../../Mathematica/2_discrete_scheme/2_2_particle_base/chaplain_anderson/ChaplainAnderson.nb)
+- Mathematica ノート: `Mathematica/2_discrete_scheme/2_2_particle_base/chaplain_anderson/ChaplainAnderson.nb`
 
 ## 数値計算スキーム
 

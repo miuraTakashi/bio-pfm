@@ -1,6 +1,8 @@
 # wavetrain — 1D 波列（3 変数反応拡散の離散時間マップ、周期境界で進行する波列）
 
-対応スクリプト: [`wavetrain.py`](wavetrain.py)。移植元（補助）: [`1.1.2.精子形成とWavetrain.nb`](../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/wavetrain/1.1.2.精子形成とWavetrain.nb) の 3 変数マップ（ノートブック In[30]）。
+![wavetrain の代表的な出力](figures/wavetrain.png)
+
+対応スクリプト: [`wavetrain.py`](wavetrain.py)。移植元（補助）: `1.1.2.精子形成とWavetrain.nb` の 3 変数マップ（ノートブック In[30]）。
 
 ## モデルの導出（現象論）
 

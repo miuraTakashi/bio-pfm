@@ -1,5 +1,7 @@
 # nematic_tensor — 2D ネマティック秩序テンソル場の緩和（Landau–de Gennes 型勾配流）
 
+![nematic_tensor の代表的な出力](figures/nematic_tensor__k-0p1__field-director__case-streamlines.png)
+
 対応スクリプト: [`nematic_tensor.py`](nematic_tensor.py)。  
 出力は `results/` 以下の **PNG 1 枚**と **GIF 1 枚**のみ（`nematic_tensor_streamlines_linewidth_timeseries.png`, `nematic_tensor_streamlines_linewidth.gif`）。
 

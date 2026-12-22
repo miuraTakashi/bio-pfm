@@ -1,5 +1,7 @@
 # Swift–Hohenberg 1D（波数選択による周期パターン）
 
+![swift_hohenberg_1d の代表的な出力](figures/swift_hohenberg_1d.png)
+
 **同梱スクリプト**: [`swift_hohenberg_1d.py`](swift_hohenberg_1d.py)
 
 ## モデルの導出（現象論）
@@ -24,7 +26,7 @@ $$
 
 - Swift, J., & Hohenberg, P. C. (1977). Hydrodynamic fluctuations at the convective instability. *Physical Review A*, 15(1), 319–328. <https://doi.org/10.1103/PhysRevA.15.319>
 - Cross, M. C., & Hohenberg, P. C. (1993). Pattern formation outside of equilibrium. *Reviews of Modern Physics*, 65(3), 851–1112. <https://doi.org/10.1103/RevModPhys.65.851>
-- **Mathematica**: [`1.1.2.SHH1D.nb`](../../../../../Mathematica/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg/swift_hohenberg_1d/1.1.2.SHH1D.nb)
+- **Mathematica**: `1.1.2.SHH1D.nb`
 
 ## 数値計算スキーム
 
@@ -53,11 +55,11 @@ $$
 
 ## 数理解析
 
-一様解 $u=0$ まわりの線形成長率は $\sigma(\kappa)=r-(1-\kappa^2)^2$。$r\gt 0$ で $|1-\kappa^2|\lt\sqrt r$ の帯が不安定になり、最不安定波数は $\kappa_*=1$（$L=8\pi$ では $m=4$）。弱非線形解析では単一モード $u\approx A\cos x$ の振幅が $A^2=4r/3$（$r=0.35$ で $A\approx 0.68$）に飽和する超臨界分岐となる。1D では空間周期解（2D の縞の断面に相当）だけが現れ、斑点（スポット）は 2D 以上で $u\mapsto -u$ 対称性を破る 2 次項があるときに問題になる（[`swift_hohenberg_2d`](../swift_hohenberg_2d/swift_hohenberg_2d.md)）。記号計算による縞・斑点の分岐解析ノート `1.1.2.SwiftHohenberg-StripeSpot.nb` は数値シミュレーションを含まないため移植しておらず、[`python/README.md`](../../../../README.md) の「スキップしたノートブック」表に記載している。
+一様解 $u=0$ まわりの線形成長率は $\sigma(\kappa)=r-(1-\kappa^2)^2$。$r\gt 0$ で $|1-\kappa^2|\lt\sqrt r$ の帯が不安定になり、最不安定波数は $\kappa_*=1$（$L=8\pi$ では $m=4$）。弱非線形解析では単一モード $u\approx A\cos x$ の振幅が $A^2=4r/3$（$r=0.35$ で $A\approx 0.68$）に飽和する超臨界分岐となる。1D では空間周期解（2D の縞の断面に相当）だけが現れ、斑点（スポット）は 2D 以上で $u\mapsto -u$ 対称性を破る 2 次項があるときに問題になる（[`swift_hohenberg_2d`](../swift_hohenberg_2d/swift_hohenberg_2d.md)）。記号計算による縞・斑点の分岐解析ノート `1.1.2.SwiftHohenberg-StripeSpot.nb` は数値シミュレーションを含まないため移植しておらず、`python/README.md` の「スキップしたノートブック」表に記載している。
 
 ## 出力
 
-- [`results/swift_hohenberg_1d.png`](results/swift_hohenberg_1d.png): 上段 $u(x,t)$ のヒートマップ、下段 6 時刻のスナップショット。
+- `results/swift_hohenberg_1d.png`: 上段 $u(x,t)$ のヒートマップ、下段 6 時刻のスナップショット。
 
 ## 実行
 

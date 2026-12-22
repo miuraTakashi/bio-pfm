@@ -93,7 +93,7 @@ $$
 
 Shoji et al. や本デモのギャラリーで使う名称は、**活性成分 $u$（またはその偏差）の空間配置の対称性・トポロジー** を指す。反応拡散の厳密な定常解は下の単純な式そのものではないが、**同名パターンの幾何イメージ**として次の周期関数 $\phi(\mathbf{x})$ の **$\phi=0$ 等値面**（または $\phi$ の極大・極小ドメイン）で理解できる。
 
-![典型 3D パターンの $\phi=0$ 等値面と $z=L/2$ 断面（幾何プライマ）](results/turing_3d_geometry_primer.png)
+![典型 3D パターンの $\phi=0$ 等値面と $z=L/2$ 断面（幾何プライマ）](figures/turing_3d_geometry_primer.png)
 
 生成: [`turing_3d_geometry_primer.py`](turing_3d_geometry_primer.py)（数値積分なし・フーリエ / TPMS の原型のみ）。
 

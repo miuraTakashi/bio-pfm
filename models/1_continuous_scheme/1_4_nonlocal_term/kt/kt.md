@@ -1,5 +1,7 @@
 # Kernel-based Turing 2D（非局所カーネルによる斑点・縞パターン、Kondo 2017）
 
+![kt の代表的な出力](figures/kt__kernel_case-7b__alpha-0p35__r_star-0p45__field-u__case-fig7b.png)
+
 **同梱スクリプト**: [`kt.py`](kt.py)（**Kuramoto–Tsuzuki の略称 KT とは無関係**）。
 
 ## モデルの導出（現象論）
@@ -20,7 +22,7 @@ $K$ はメキシカンハット型などの非局所カーネル、$\nu$ は飽�
 
 ## Mathematica ノート `KT.nb` について
 
-[`KT.nb`](../../../../Mathematica/1_continuous_scheme/1_4_nonlocal_term/kt/KT.nb) はリポジトリ上ほぼ空の場合があります。複素 Ginzburg–Landau（Kuramoto–Tsuzuki 系）のスタブとして言及されることがありますが、**本フォルダの Python は近藤のカーネル型 Turing モデル**です。
+`KT.nb` はリポジトリ上ほぼ空の場合があります。複素 Ginzburg–Landau（Kuramoto–Tsuzuki 系）のスタブとして言及されることがありますが、**本フォルダの Python は近藤のカーネル型 Turing モデル**です。
 
 ## 出典（原著・標準文献）
 

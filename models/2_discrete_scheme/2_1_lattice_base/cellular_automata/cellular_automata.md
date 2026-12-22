@@ -1,5 +1,7 @@
 # 初等セルオートマトン 1D（Wolfram 256 規則の時空パターン）
 
+![cellular_automata の代表的な出力](figures/cellular_automata__rule-30__field-spacetime__case-rule-30.png)
+
 対応スクリプト: [`cellular_automata.py`](cellular_automata.py)。
 
 ## モデルの導出（現象論）
@@ -18,7 +20,7 @@
 
 - Wolfram, S. (1983). Statistical mechanics of cellular automata. *Reviews of Modern Physics*, 55(3), 601–644. <https://doi.org/10.1103/RevModPhys.55.601>
 - Wolfram, S. (2002). *A New Kind of Science*. Wolfram Media. <https://www.wolframscience.com/nks/>
-- **Mathematica（移植元）**: [`CellularAutomata.nb`](../../../../Mathematica/2_discrete_scheme/2_1_lattice_base/cellular_automata/CellularAutomata.nb)
+- **Mathematica（移植元）**: `CellularAutomata.nb`
 
 ### 公開実装との類似（コード出典の注記）
 

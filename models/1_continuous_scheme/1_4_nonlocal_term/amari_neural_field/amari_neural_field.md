@@ -1,13 +1,15 @@
 # Amari 二層神経場 1D（側抑制型カーネルによる進行パルス, Fig. 10）
 
+![amari_neural_field の代表的な出力](figures/amari_neural_field_pulse_nucleation_check.png)
+
 **同梱ファイル**
 
 | ファイル | 内容 |
 |----------|------|
 | [`amari_neural_field.py`](amari_neural_field.py) | Fig. 10 の進行波プロファイル再現と PDE 波速検証 |
-| [`results/amari_neural_field_fig10.png`](results/amari_neural_field_fig10.png) | 進行波の理論プロファイル図（$u_1$, $u_2$） |
-| [`results/amari_neural_field_pde_check.png`](results/amari_neural_field_pde_check.png) | PDE 時間発展から推定した波速の検証図 |
-| [`results/amari_neural_field_pulse_nucleation_check.png`](results/amari_neural_field_pulse_nucleation_check.png) | 静止解への局所摂動からパルス生成・移動を確認する図 |
+| `results/amari_neural_field_fig10.png` | 進行波の理論プロファイル図（$u_1$, $u_2$） |
+| `results/amari_neural_field_pde_check.png` | PDE 時間発展から推定した波速の検証図 |
+| `results/amari_neural_field_pulse_nucleation_check.png` | 静止解への局所摂動からパルス生成・移動を確認する図 |
 
 ## モデルの導出（現象論）
 

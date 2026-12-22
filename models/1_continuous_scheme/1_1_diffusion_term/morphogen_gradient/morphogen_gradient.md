@@ -1,5 +1,7 @@
 # モルフォゲン勾配 1D（SDD・source–sink の定常勾配とスケール不変性）
 
+![morphogen_gradient の代表的な出力](figures/morphogen_gradient_scale_invariance.png)
+
 1 次元のモルフォゲン勾配を、**拡散＋分解（SDD）** と **純拡散の source–sink（両端ディリクレ）** の 2 通りで実装し、領域長 $L$ を変えたときの形状の違い（スケール不変性の有無）を比較する。
 
 | スクリプト | モデル | 出力 |
@@ -85,7 +87,7 @@ $$
 - **Müller, P., Rogers, K. W., Yu, S. R., Brand, M. & Schier, A. F.** (2013). Morphogen transport. *Development* **140**(8), 1621–1638. <https://doi.org/10.1242/dev.083519>
 - **Stapornwongkul, K. S., & Vincent, J.-P.** (2021). Generation of extracellular morphogen gradients: the case for diffusion. *Nature Reviews Genetics* **22**(6), 393–411. <https://doi.org/10.1038/s41576-021-00342-y>
 
-**Mathematica**: [`1.1.1.MorphogenGradient.nb`](../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/morphogen_gradient/1.1.1.MorphogenGradient.nb)
+**Mathematica**: `1.1.1.MorphogenGradient.nb`
 
 ## 数値計算スキーム
 
@@ -135,7 +137,7 @@ $$
 
 #### 何を示すか
 
-[`results/morphogen_gradient_scale_invariance.png`](results/morphogen_gradient_scale_invariance.png) は **2 行 × 3 列** の図である。
+`results/morphogen_gradient_scale_invariance.png` は **2 行 × 3 列** の図である。
 
 | 列 | 内容 |
 |-||

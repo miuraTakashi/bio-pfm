@@ -1,5 +1,7 @@
 # 1D 興奮性媒質（FitzHugh–Nagumo＋拡散、進行パルス）
 
+![fhn_excitable_media_1d の代表的な出力](figures/fhn_excitable_media_1d_numerical.png)
+
 対応スクリプト: [`fhn_excitable_media_1d.py`](fhn_excitable_media_1d.py)。拡散なしの FHN（位相平面・Hopf 分岐・閾値）は [`fitz_hugh_nagumo.md`](../../../../0_ode/fitz_hugh_nagumo/fitz_hugh_nagumo.md)。
 
 [`fhn_excitable_media_2d`](../fhn_excitable_media_2d/fhn_excitable_media_2d.md) と同型の FHN 反応・平衡の取り方に対し、空間は 1 次元・**t=0 で領域中央にガウス刺激**を与え、周期境界上で左右に分かれて進むパルス対を誘起する。

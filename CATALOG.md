@@ -36,7 +36,7 @@ Count: **45** models.
 | `swift_hohenberg_2d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg/swift_hohenberg_2d` |
 | `swift_hohenberg_3d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg/swift_hohenberg_3d` |
 | `amari_neural_field` | Nonlocal term | Neural excitation | `models/1_continuous_scheme/1_4_nonlocal_term/amari_neural_field` |
-| `armstrong_1d` | Nonlocal term | Cell sorting | `models/1_continuous_scheme/1_4_nonlocal_term/armstrong_1d` |
+| `armstrong_1d` | Nonlocal term | Cell sorting | `models/1_continuous_scheme/1_4_nonlocal_term/armstrong/1d` |
 | `kt` | Nonlocal term | Animal coat marking | `models/1_continuous_scheme/1_4_nonlocal_term/kt` |
 | `edwards_wilkinson` | Stochastic term | Cell colony shape | `models/1_continuous_scheme/1_5_stochastic_term/edwards_wilkinson` |
 | `kpz` | Stochastic term | Cell colony shape | `models/1_continuous_scheme/1_5_stochastic_term/kpz` |

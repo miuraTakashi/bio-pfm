@@ -1,5 +1,7 @@
 # Swift–Hohenberg 2D（二次項による縞–斑点パターン選択）
 
+![swift_hohenberg_2d の代表的な出力](figures/swift_hohenberg_2d__q-1__r-0p1__field-u__case-q-1.png)
+
 **同梱スクリプト**: [`swift_hohenberg_2d.py`](swift_hohenberg_2d.py)。1D 版は [`swift_hohenberg_1d`](../swift_hohenberg_1d/swift_hohenberg_1d.md)、3D 版は [`swift_hohenberg_3d`](../swift_hohenberg_3d/swift_hohenberg_3d.md)。
 
 ## モデルの導出（現象論）
@@ -24,7 +26,7 @@ $$
 
 - Swift, J., & Hohenberg, P. C. (1977). Hydrodynamic fluctuations at the convective instability. *Physical Review A*, 15(1), 319–328. <https://doi.org/10.1103/PhysRevA.15.319>
 - Cross, M. C., & Hohenberg, P. C. (1993). Pattern formation outside of equilibrium. *Reviews of Modern Physics*, 65(3), 851–1112. <https://doi.org/10.1103/RevModPhys.65.851>
-- **Mathematica**: [`1.1.2.SHH2D.nb`](../../../../../Mathematica/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg/swift_hohenberg_2d/1.1.2.SHH2D.nb)
+- **Mathematica**: `1.1.2.SHH2D.nb`
 
 ### 公開実装との類似（コード出典の注記）
 

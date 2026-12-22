@@ -1,5 +1,7 @@
 # Delta–Notch 側方抑制 2D（格子 ODE によるチェッカーボード形成）
 
+![delta_notch の代表的な出力](figures/delta_notch__alpha-5__field-delta__case-checkerboard.png)
+
 対応スクリプト: [`delta_notch.py`](delta_notch.py)（2D デモ）、[`delta_notch_1d.py`](delta_notch_1d.py)（1D 線形安定性の数値検証）。
 
 ## モデルの導出（現象論）

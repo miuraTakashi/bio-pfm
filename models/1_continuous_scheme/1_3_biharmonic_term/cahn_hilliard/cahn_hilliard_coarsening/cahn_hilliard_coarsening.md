@@ -1,5 +1,7 @@
 # Cahn–Hilliard 1D + 2D（スピノーダル分解による相分離と粗化）
 
+![cahn_hilliard_coarsening の代表的な出力](figures/cahn_hilliard_coarsening__u_mean-0p2__epsilon-0p5__field-phi__case-spinodal.png)
+
 対応スクリプト:
 
 | スクリプト | 内容 |
@@ -7,7 +9,7 @@
 | [`cahn_hilliard_coarsening.py`](cahn_hilliard_coarsening.py) | スピノーダル / 非スピノーダル 2 ケース |
 | [`cahn_hilliard_uniform_supply.py`](cahn_hilliard_uniform_supply.py) | 均一供給付き 2D 変種（総量が増加し、平均がスピノーダル帯に入ると相分離） |
 
-移植元: [`1.1.4.Cahn-Hilliard.nb`](../../../../../Mathematica/1_continuous_scheme/1_3_biharmonic_term/cahn_hilliard/cahn_hilliard_coarsening/1.1.4.Cahn-Hilliard.nb)
+移植元: `1.1.4.Cahn-Hilliard.nb`
 
 ## モデルの導出（現象論）
 

@@ -4,7 +4,7 @@
 
 左端から $u=1$ の領域が右へ侵食する **Fisher–KPP 型**の 1 次元進行波を数値積分し、波面位置 $x_f(t)$（$u=0.5$ の交差）の線形フィットから得た **数値波速度** $c_{\mathrm{num}}$ を、線形化に基づく **最小進行波速度** $c_*=2\sqrt{D}$ と比較する。
 
-**Mathematica 移植元**: [`FisherSpeed.nb`](../../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/fisher/fisher_1d/FisherSpeed.nb)
+**Mathematica 移植元**: `FisherSpeed.nb`
 
 ## モデルの導出（現象論）
 
@@ -132,7 +132,7 @@ $$
 
 既定 $D=10^{-4}$ では $c_*=0.02$。有限領域・離散化・初期の有限幅（左端 10 セル）のため、$c_{\mathrm{num}}$ はやや小さめに出ることがある（代表 run: $c_{\mathrm{num}}\approx 0.016$、$c_*\approx 0.020$）。
 
-![Fisher–KPP: 時系列プロファイルと波面速度の比較](results/fisher_1d.png)
+![Fisher–KPP: 時系列プロファイルと波面速度の比較](figures/fisher_1d.png)
 
 左: 複数時刻の $u(x)$（色は時刻）。右: $u=0.5$ フロント位置 $x_f(t)$ の散布と線形フィット。
 

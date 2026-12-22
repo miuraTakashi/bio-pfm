@@ -1,5 +1,7 @@
 # Swift–Hohenberg 3D（ラメラ・立方・gyroid・HCP/FCC 型の 3 次元周期構造）
 
+![swift_hohenberg_3d の代表的な出力](figures/swift_hohenberg_3d_gallery.png)
+
 対応スクリプト: [`swift_hohenberg_3d.py`](swift_hohenberg_3d.py)。1D 版は [`swift_hohenberg_1d`](../swift_hohenberg_1d/swift_hohenberg_1d.md)、2D 版は [`swift_hohenberg_2d`](../swift_hohenberg_2d/swift_hohenberg_2d.md)。
 
 3 次元の Swift–Hohenberg / Landau–Brazovskii 型。2D 版と同型の **二次項** $q u^2$ 付きモデルを、周期境界・**半陰式 FFT**（`fftn` / `ifftn`）で積分する。

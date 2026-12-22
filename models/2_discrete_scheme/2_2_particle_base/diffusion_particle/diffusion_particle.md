@@ -1,5 +1,7 @@
 # ブラウン運動粒子（2D ランダムウォーク・拡散）
 
+![diffusion_particle の代表的な出力](figures/diffusion_particle.png)
+
 対応スクリプト: [`diffusion_particle.py`](diffusion_particle.py)。移植元: `Mathematica/2_discrete_scheme/2_2_particle_base/diffusion_particle/DiffusionVisual.nb`。
 
 200 個の独立粒子を $(0.5,0.5)$ から一様乱数増分で動かし、軌跡と平均二乗変位（MSD）の時間比例を示す。境界はなし（自由空間）。

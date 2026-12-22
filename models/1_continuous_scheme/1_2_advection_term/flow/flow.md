@@ -1,5 +1,7 @@
 # 2D 非圧縮流（MAC スタガード格子、障害物まわりの圧力駆動流）
 
+![flow の代表的な出力](figures/flow.png)
+
 対応スクリプト: [`flow.py`](flow.py)。
 
 ## モデルの導出（現象論）
@@ -85,8 +87,8 @@ $$
 
 ## 出力
 
-- [`results/flow.png`](results/flow.png): 速度大きさ、圧力、ベクトル場、流線場（`flow.py`）。
-- [`results/flow_pipe_poiseuille_verification.png`](results/flow_pipe_poiseuille_verification.png): `masks/pipe.raw` での速度場、$x$ 中央断面の速度プロファイルと平面 Poiseuille 解析解の比較、正規化形状誤差（`verify_pipe_poiseuille.py`）。
+- `results/flow.png`: 速度大きさ、圧力、ベクトル場、流線場（`flow.py`）。
+- `results/flow_pipe_poiseuille_verification.png`: `masks/pipe.raw` での速度場、$x$ 中央断面の速度プロファイルと平面 Poiseuille 解析解の比較、正規化形状誤差（`verify_pipe_poiseuille.py`）。
 
 実行中は `[flow] ...` 行で進捗（% / 残り時間見積り / 発散ノルム）を標準出力に表示する。
 

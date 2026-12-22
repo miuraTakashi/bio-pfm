@@ -24,7 +24,7 @@ $$
 
 ## 数値計算スキーム
 
-状態 $\mathbf{y}=(u,v)^\mathsf{T}$、右辺 $\mathbf{f}(\mathbf{y})=(-v,\,u)^\mathsf{T}$ として、$[t_n,t_{n+1}]$（$t_{n+1}=t_n+\Delta t$）で近似する。本スクリプトは **同一 $\Delta t$・同一初期条件** で 2 法を比較する（`run_euler` / `run_rk4`）。用語: [`GLOSSARY.md`](../../GLOSSARY.md)。
+状態 $\mathbf{y}=(u,v)^\mathsf{T}$、右辺 $\mathbf{f}(\mathbf{y})=(-v,\,u)^\mathsf{T}$ として、$[t_n,t_{n+1}]$（$t_{n+1}=t_n+\Delta t$）で近似する。本スクリプトは **同一 $\Delta t$・同一初期条件** で 2 法を比較する（`run_euler` / `run_rk4`）。用語: `GLOSSARY.md`。
 
 ### Explicit Euler（陽的オイラー法）
 
@@ -144,7 +144,7 @@ $$
 
 - `results/simple_oscillator.png` — 1×2 図。左は時系列 $u(t), v(t)$（Euler と RK4 を重ね描き）、右は $(u,v)$ 位相平面。Euler の軌道は外向きの渦巻き、RK4 の軌道は半径 $0.2$ の円にほぼ重なる。
 
-![単振動子: Euler と RK4 の時系列と位相平面](results/simple_oscillator.png)
+![単振動子: Euler と RK4 の時系列と位相平面](figures/simple_oscillator.png)
 
 ## 実行
 
@@ -153,4 +153,4 @@ cd python/0_ode/simple_oscillator
 python3 simple_oscillator.py   # 約 1 秒
 ```
 
-短縮用の環境変数はない。[`run_tests.sh`](../../scripts/run_tests.sh) で実行される。
+短縮用の環境変数はない。`run_tests.sh` で実行される。

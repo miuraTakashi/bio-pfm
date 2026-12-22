@@ -1,5 +1,7 @@
 # Gray–Scott 2D（Pearson 1993 の 12 パターン分類 α–μ）
 
+![gray_scott_2d の代表的な出力](figures/gray_scott_2d__f-0p026__k-0p061__field-u__case-lambda.png)
+
 **同梱スクリプト**: [`gray_scott_2d.py`](gray_scott_2d.py)
 
 2D 周期領域で Gray–Scott 系を陽的に積分し、Pearson (1993) 図3 の 12 分類（α–μ）に対応する $(F,k)$ 代表点の最終 $u$ を 4 行×3 列に並べる。1D の自己複製パルスは [`gray_scott_1d`](../gray_scott_1d/gray_scott_1d.md)。
@@ -33,7 +35,7 @@ $F$ は供給率、$k$ は触媒の除去率。拡散係数比 $D_u/D_v=2$ は P
 
 - Pearson, J. E. (1993). Complex patterns in a simple system. *Science*, 261(5118), 189–192. <https://doi.org/10.1126/science.261.5118.189>（図3の 12 分類 α–μ）
 - 各 (F, k) の代表点: Munafo, *Pearson's Classification*（xmorphia） <https://mrob.com/pub/comp/xmorphia/pearson-classes.html>
-- **Mathematica**: [`1.1.11.GrayScott.nb`](../../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/gray_scott/gray_scott_1d/1.1.11.GrayScott.nb)
+- **Mathematica**: `1.1.11.GrayScott.nb`
 
 ### 公開実装との類似（コード出典の注記）
 

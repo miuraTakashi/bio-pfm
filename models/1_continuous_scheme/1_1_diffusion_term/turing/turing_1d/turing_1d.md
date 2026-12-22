@@ -1,10 +1,12 @@
 # turing_1d — 1D Turing 型反応拡散（周期境界、均一状態からの周期パターン形成）
 
+![turing_1d の代表的な出力](figures/turing_1d.png)
+
 対応スクリプト: [`turing_1d.py`](turing_1d.py)。
 
 2D 版は [`turing_2d.md`](../turing_2d/turing_2d.md)、領域成長版は [`turing_domain_growth.md`](../turing_domain_growth/turing_domain_growth.md)。
 
-移植元: [`1.1.2.軟骨形成とTuringパターン.nb`](../../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/turing/turing_1d/1.1.2.軟骨形成とTuringパターン.nb) の **1D 静領域** 部分。
+移植元: `1.1.2.軟骨形成とTuringパターン.nb` の **1D 静領域** 部分。
 
 ## モデルの導出（現象論）
 

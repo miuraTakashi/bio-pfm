@@ -1,5 +1,7 @@
 # L システム（2D 再帰二分岐による植物様樹形の生成）
 
+![l_system の代表的な出力](figures/l_system__left_angle-m60__right_angle-60__scale_left-0p8__scale_right-0p8__field-branches__case-wide-60.png)
+
 対応スクリプト: [`l_system.py`](l_system.py)。
 
 回転角・長さ比の異なる 6 つの二分岐規則で 8 世代の樹形を生成し、線幅–本数の両対数関係を示す。
@@ -33,7 +35,7 @@ $$
 - Lindenmayer, A. (1968). Mathematical models for cellular interactions in development I. Filaments with one-sided inputs. *Journal of Theoretical Biology*, 18(3), 280–299. <https://doi.org/10.1016/0022-5193(68)90079-9>
 - Lindenmayer, A. (1968). Mathematical models for cellular interactions in development II. Simple and branching filaments with two-sided inputs. *Journal of Theoretical Biology*, 18(3), 300–315. <https://doi.org/10.1016/0022-5193(68)90080-5>
 - Prusinkiewicz, P., & Lindenmayer, A. (1990). *The Algorithmic Beauty of Plants*. Springer-Verlag, New York. <https://doi.org/10.1007/978-1-4613-8476-2>
-- **Mathematica**: [`L-system.nb`](../../../../Mathematica/2_discrete_scheme/2_3_edge_base/l_system/L-system.nb)
+- **Mathematica**: `L-system.nb`
 
 ### 公開実装との類似（コード出典の注記）
 

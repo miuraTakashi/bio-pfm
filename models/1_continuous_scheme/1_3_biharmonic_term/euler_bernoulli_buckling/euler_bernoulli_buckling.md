@@ -1,10 +1,12 @@
 # Euler–Bernoulli 梁 1D（軸圧縮・成長による座屈と再編成、4 段）
 
+![euler_bernoulli_buckling の代表的な出力](figures/euler_bernoulli_buckling_hierarchy.png)
+
 対応スクリプト: [`euler_bernoulli_buckling.py`](euler_bernoulli_buckling.py)。
 
 学部生向けの丁寧な導出・線形解析・図の読み方は LaTeX ノート
 [`euler_bernoulli_buckling_notes.tex`](euler_bernoulli_buckling_notes.tex)
-（PDF: [`euler_bernoulli_buckling_notes.pdf`](euler_bernoulli_buckling_notes.pdf)）を参照
+（PDF: `euler_bernoulli_buckling_notes.pdf`）を参照
 （LuaLaTeX: `lualatex euler_bernoulli_buckling_notes.tex` を 2 回。Overleaf でも可）。
 
 フォルダ構成: 実装・要約・ノートは直下、計算図は `results/`。根拠論文 PDF はリポジトリルートの `References/euler_bernoulli_buckling/`（git 管理外）。

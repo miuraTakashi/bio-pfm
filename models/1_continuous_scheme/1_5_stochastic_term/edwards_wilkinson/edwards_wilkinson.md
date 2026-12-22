@@ -1,5 +1,7 @@
 # Edwards–Wilkinson 1+1 次元（加法ノイズによる界面の粗化）
 
+![edwards_wilkinson の代表的な出力](figures/edwards_wilkinson.png)
+
 対応スクリプト: [`edwards_wilkinson.py`](edwards_wilkinson.py)。線形拡散と空間時間白色ノイズによる界面高さを計算する。関連: [KPZ](../kpz/kpz.md)。
 
 ## モデルの導出（現象論）
@@ -19,7 +21,7 @@ $$
 
 - Edwards, S. F., & Wilkinson, D. R. (1982). The surface statistics of a granular aggregate. *Proceedings of the Royal Society of London. A*, 381(1780), 17–31. <https://doi.org/10.1098/rspa.1982.0056>
 - Family, F., & Vicsek, T. (1985). Scaling of the active zone in the Eden process on percolation networks and the ballistic deposition model. *Journal of Physics A: Mathematical and General*, 18(2), L75–L81. <https://doi.org/10.1088/0305-4470/18/2/005>
-- **Mathematica**: [`Edwards-Wilkinson.nb`](../../../../Mathematica/1_continuous_scheme/1_5_stochastic_term/edwards_wilkinson/Edwards-Wilkinson.nb)
+- **Mathematica**: `Edwards-Wilkinson.nb`
 
 ## 数値計算スキーム
 
@@ -92,7 +94,7 @@ $$
 
 Family–Vicsek 形は $W=L^\alpha f(t/L^z)$（係数は省略）。1D では $\alpha=1/2$, $\beta=1/4$, $z=2$ となり、成長期の $L$ 依存性は相殺する。2D の線形方程式でも $z=2$ だが、べき指数は $\alpha=\beta=0$ で、微視的カットオフを固定すると $\mathbb E W^2$ は成長期に $\log t$、飽和時に $\log L$ に比例する。$z$ を $0/0$ から求めない。
 
-これらは連続式の結果である。有限格子・有限時間刻みではスペクトルと定常分散が変わるため、[定量検証](../../../scripts/validate_continuous.py) ではまず実際の離散更新のモード分散と比較する。図の $t^{1/4}$ 参照線は傾きを固定して振幅を合わせたもので、独立な指数推定ではない。
+これらは連続式の結果である。有限格子・有限時間刻みではスペクトルと定常分散が変わるため、定量検証 ではまず実際の離散更新のモード分散と比較する。図の $t^{1/4}$ 参照線は傾きを固定して振幅を合わせたもので、独立な指数推定ではない。
 
 ## 出力
 
@@ -114,7 +116,7 @@ python3 edwards_wilkinson.py
 | `EW_QUICK` | 未設定 | `1` / `true` / `yes` で短縮モード（パラメータ表の QUICK 値。出力は `results/quick/`） |
 | `ATLAS_OUTPUT_DIR` | 未設定 | 指定するとそのディレクトリへ出力（共通モジュール `atlas_runtime` が読む） |
 
-画面のないサーバでは `MPLBACKEND=Agg` を併用する。実測環境と短縮時間は [検証記録](../../../continuous_validation.md) に記す。
+画面のないサーバでは `MPLBACKEND=Agg` を併用する。実測環境と短縮時間は 検証記録 に記す。
 
 ## 2D pattern stock
 

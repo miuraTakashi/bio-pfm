@@ -1,5 +1,7 @@
 # 拡散律速凝集 2D（DLA、格子ランダムウォークによる樹状クラスター成長）
 
+![dla の代表的な出力](figures/dla__growth_rule-dla__field-occupancy__case-cluster.png)
+
 対応スクリプト: [`dla.py`](dla.py)。中央の種に格子ランダムウォーカーを 1 個ずつ付着させて樹状クラスターを作り、複数シードでボックスカウント次元を推定する。対照となる界面成長モデルは [Eden モデル](../eden/eden.md)。
 
 ## モデルの導出（現象論）
@@ -21,7 +23,7 @@
 ## 出典（原著・標準文献）
 
 - Witten, T. A., & Sander, L. M. (1981). Diffusion-limited aggregation, a kinetic critical phenomenon. *Physical Review Letters*, 47(19), 1400–1403. <https://doi.org/10.1103/PhysRevLett.47.1400>
-- **Mathematica（移植元）**: [`2.1.4.DLA.nb`](../../../../Mathematica/2_discrete_scheme/2_1_lattice_base/dla/2.1.4.DLA.nb)
+- **Mathematica（移植元）**: `2.1.4.DLA.nb`
 
 ### 公開実装との類似（コード出典の注記）
 

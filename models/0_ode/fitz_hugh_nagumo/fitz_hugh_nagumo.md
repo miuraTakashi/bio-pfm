@@ -5,7 +5,7 @@
 | [`fitz_hugh_nagumo.py`](fitz_hugh_nagumo.py) | 主デモ: 興奮型（$I=0$）と振動型（$I=0.5$）の位相平面・時系列 |
 | [`fitz_hugh_nagumo_canard.py`](fitz_hugh_nagumo_canard.py) | 補助: 準閾値・カナード・亜臨界 Hopf の数値確認（「カナード現象」節） |
 
-パラメータ表はソースの既定値に準拠（変更時はコードと併せて更新してください）。興奮性の型の整理（T1–T4）は [`excitable_system_classification.md`](../excitable_system/excitable_system_classification.md) を参照。FHN 型の反応項に空間拡散を加えた版（記号・パラメータの置き方は異なる）は [1D 興奮性媒質（進行パルス）](../../1_continuous_scheme/1_1_diffusion_term/fhn/fhn_excitable_media_1d/fhn_excitable_media_1d.md) と [2D 興奮性媒質（螺旋波）](../../1_continuous_scheme/1_1_diffusion_term/fhn/fhn_excitable_media_2d/fhn_excitable_media_2d.md)。
+パラメータ表はソースの既定値に準拠（変更時はコードと併せて更新してください）。興奮性の型の整理（T1–T4）は `excitable_system_classification.md` を参照。FHN 型の反応項に空間拡散を加えた版（記号・パラメータの置き方は異なる）は [1D 興奮性媒質（進行パルス）](../../1_continuous_scheme/1_1_diffusion_term/fhn/fhn_excitable_media_1d/fhn_excitable_media_1d.md) と [2D 興奮性媒質（螺旋波）](../../1_continuous_scheme/1_1_diffusion_term/fhn/fhn_excitable_media_2d/fhn_excitable_media_2d.md)。
 
 ## モデルの導出（現象論）
 
@@ -31,7 +31,7 @@ $$
 - FitzHugh, R. (1961). Impulses and physiological states in theoretical models of nerve membrane. *Biophysical Journal*, 1(6), 445–466. <https://doi.org/10.1016/S0006-3495(61)86902-6>
 - Nagumo, J., Arimoto, S., & Yoshizawa, S. (1962). An active pulse transmission line simulating nerve axon. *Proceedings of the IRE*, 50(10), 2061–2070. <https://doi.org/10.1109/JRPROC.1962.288235>
 - 総説・教科書的整理: Izhikevich, E. M. (2007). *Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting* (FIT 型モデルの文脈). MIT Press. <https://doi.org/10.7551/mitpress/2526.001.0001>
-- **Mathematica（移植元）**: [`FitzHughNagumo.nb`](../../../Mathematica/0_ode/fitz_hugh_nagumo/FitzHughNagumo.nb)
+- **Mathematica（移植元）**: `FitzHughNagumo.nb`
 
 ### 公開実装との類似（コード出典の注記）
 
@@ -62,7 +62,7 @@ $$
 
 ### ヌルクライン（nullcline）
 
-**ヌルクライン**（nullcline）は、どちらか一方の時間微分がゼロになる $v$–$w$ 平面上の曲線。軌道の向きを読む目安になる（用語: [`GLOSSARY.md`](../../GLOSSARY.md)）。
+**ヌルクライン**（nullcline）は、どちらか一方の時間微分がゼロになる $v$–$w$ 平面上の曲線。軌道の向きを読む目安になる（用語: `GLOSSARY.md`）。
 
 | 曲線 | 条件 | 式（$w$ を $v$ の関数） | 図での表示 |
 |------|------|-------------------------|------------|
@@ -93,7 +93,7 @@ $$
 
 ### 線形化とヤコビアン（Jacobian）
 
-平衡点 $(v^*, w^*)$ 付近では、ベクトル場 $(\dot v, \dot w) = (f(v,w), g(v,w))$ を一次項まで展開する。**ヤコビアン** $J$ は、その線形部分の係数行列（用語: [`GLOSSARY.md`](../../GLOSSARY.md)）。
+平衡点 $(v^*, w^*)$ 付近では、ベクトル場 $(\dot v, \dot w) = (f(v,w), g(v,w))$ を一次項まで展開する。**ヤコビアン** $J$ は、その線形部分の係数行列（用語: `GLOSSARY.md`）。
 
 $$
 f(v,w) = v - \frac{v^3}{3} - w + I,\qquad
@@ -175,7 +175,7 @@ $$
 - $I_{sn} \approx 0.3323 < I < I_H \approx 0.3411$ では、平衡点近くから始めた軌道は減衰する一方、$v$ を大きく蹴った軌道は振幅 $\approx 3.6$ の大振幅振動に落ち着く（**双安定**）。両者の境界が Hopf 点から生まれた不安定周期軌道で、$I_{sn}$ で緩和振動と合流して消える（周期軌道のサドルノード分岐）。
 - $I$ が $I_H$ を越えると、小振幅の振動を経ずに直ちに振幅 $\approx 3.7$ の **緩和振動**へ移る。$I$ を下げ戻すと、振動は $I_{sn}$ まで続く（ヒステリシス）。
 
-双安定の幅は $\Delta I \approx 0.0087$ と狭い。本デモの $I=0$（興奮性）と $I=0.5$（振動）はこの窓から十分離れており、`fitz_hugh_nagumo.py` の図に双安定性は現れない。窓の中の周期軌道の様子は次節「カナード現象」と図 [`results/fitz_hugh_nagumo_canard.png`](results/fitz_hugh_nagumo_canard.png)（(c)(d)）を参照。
+双安定の幅は $\Delta I \approx 0.0087$ と狭い。本デモの $I=0$（興奮性）と $I=0.5$（振動）はこの窓から十分離れており、`fitz_hugh_nagumo.py` の図に双安定性は現れない。窓の中の周期軌道の様子は次節「カナード現象」と図 `results/fitz_hugh_nagumo_canard.png`（(c)(d)）を参照。
 
 （$\ell_1$ は文書作成時に別途計算した値。$I_H$, $I_{sn}$ と周期軌道は [`fitz_hugh_nagumo_canard.py`](fitz_hugh_nagumo_canard.py) で再計算できる。）
 
@@ -186,11 +186,11 @@ $$
 | $0$ | $(-1.20,\,-0.62)$ | $\lt 0$ | $\gt 0$ | **安定焦点**（減衰振動） | 小摂動は平衡点へ戻るが、$v$ の大きな摂動で **1 回のスパイク**（興奮性） |
 | $0.5$ | $(-0.80,\,-0.13)$ | $\gt 0$ | $\gt 0$ | **不安定焦点** | 平衡点から離れ **リミットサイクル**（limit cycle、持続振動） |
 
-$I=0$ では線形理論上は安定だが、$v$–$w$ 平面では閾値を超える摂動だけが大振幅の発火軌道になる（上表の「興奮性」）。$I=0.5$ では線形不安定焦点のまわりに安定なリミットサイクル（limit cycle）が現れる（用語: [`GLOSSARY.md`](../../GLOSSARY.md)）。
+$I=0$ では線形理論上は安定だが、$v$–$w$ 平面では閾値を超える摂動だけが大振幅の発火軌道になる（上表の「興奮性」）。$I=0.5$ では線形不安定焦点のまわりに安定なリミットサイクル（limit cycle）が現れる（用語: `GLOSSARY.md`）。
 
 本スクリプトは **固有値の数値計算や分岐図のプロットは行わない**が、上記を $(v^*, w^*)$ に代入すれば評価できる。
 
-![位相平面・ヌルクラインと時系列（興奮型 $I=0$ / 振動型 $I=0.5$）](results/fitz_hugh_nagumo.png)
+![位相平面・ヌルクラインと時系列（興奮型 $I=0$ / 振動型 $I=0.5$）](figures/fitz_hugh_nagumo.png)
 
 ### カナード現象（数値確認）
 
@@ -232,7 +232,7 @@ $\tau=10$ では応答は $d$ の **連続関数**で、$d_c$ のごく近くで
 - Krupa, M., & Szmolyan, P. (2001). Relaxation oscillation and canard explosion. *Journal of Differential Equations*, 174(2), 312–368. <https://doi.org/10.1006/jdeq.2000.3929>（カナード爆発の幾何学的特異摂動論）
 - Kuehn, C. (2015). *Multiple Time Scale Dynamics*. Springer. <https://doi.org/10.1007/978-3-319-12316-5>（教科書）
 
-![カナード現象: (a) 閾値付近の軌道 (b) 応答 vs 摂動 (c) 不安定周期軌道の族 (d) 振幅 vs I](results/fitz_hugh_nagumo_canard.png)
+![カナード現象: (a) 閾値付近の軌道 (b) 応答 vs 摂動 (c) 不安定周期軌道の族 (d) 振幅 vs I](figures/fitz_hugh_nagumo_canard.png)
 
 ## 出力
 
@@ -249,4 +249,4 @@ python3 fitz_hugh_nagumo.py          # 約 1 秒
 python3 fitz_hugh_nagumo_canard.py   # 約 30 秒（周期軌道の shooting と閾値の二分法）
 ```
 
-短縮用の環境変数はない。`fitz_hugh_nagumo.py` は [`run_tests.sh`](../../scripts/run_tests.sh)、`fitz_hugh_nagumo_canard.py` は [`regenerate_figures.sh`](../../scripts/regenerate_figures.sh) の補助枠で実行される。
+短縮用の環境変数はない。`fitz_hugh_nagumo.py` は `run_tests.sh`、`fitz_hugh_nagumo_canard.py` は `regenerate_figures.sh` の補助枠で実行される。

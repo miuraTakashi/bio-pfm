@@ -1,8 +1,10 @@
 # turing_domain_growth — 1D Turing 型反応拡散の領域成長（Neumann 境界、成長中の波長変化）
 
+![turing_domain_growth の代表的な出力](figures/turing_domain_growth.png)
+
 対応スクリプト: [`turing_domain_growth.py`](turing_domain_growth.py)。静領域版は [`turing_1d.md`](../turing_1d/turing_1d.md)。
 
-移植元: [`1.1.2.軟骨形成とTuringパターン.nb`](../../../../../Mathematica/1_continuous_scheme/1_1_diffusion_term/turing/turing_1d/1.1.2.軟骨形成とTuringパターン.nb) の **1D 領域成長** 部分。
+移植元: `1.1.2.軟骨形成とTuringパターン.nb` の **1D 領域成長** 部分。
 
 ## モデルの導出（現象論）
 

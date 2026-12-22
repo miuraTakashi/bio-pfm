@@ -1,5 +1,7 @@
 # phase_field_interdigitation — 2D 頭蓋縫合の入り組み（interdigitation）フェーズフィールド（2 場、標準 Allen–Cahn 形）
 
+![phase_field_interdigitation の代表的な出力](figures/phase_field_interdigitation__sigma-0p0045__dv-0p1__v_star-0p44__field-u__case-interdigitating-interface.png)
+
 対応スクリプト: [`phase_field_interdigitation.py`](phase_field_interdigitation.py)。アトラスの Mathematica ノート `Mathematica/1_continuous_scheme/1_1_diffusion_term/phase_field/phase_field_interdigitation/1.1.8.SuturePhaseField13.nb` からの移植。
 
 周期境界の 2D 領域で、中央の帯状ギャップ（縫合、$u=0$）を骨（$u=1$）が挟む初期配置から、骨前線が蛇行して入り組む過程を計算し、平坦バンドの線形安定性と比較する。
@@ -16,7 +18,7 @@
 
 ## 支配方程式
 
-**u** は [`phase_field_standard_model`](../phase_field_standard_model/phase_field_standard_model.md) と同一の Allen–Cahn 標準形。**v** は拡散するシグナル場（interdigitation 固有）。
+**u** は `phase_field_standard_model` と同一の Allen–Cahn 標準形。**v** は拡散するシグナル場（interdigitation 固有）。
 
 $$
 \frac{\partial u}{\partial t}

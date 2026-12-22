@@ -1,5 +1,7 @@
 # Kawasaki–Ising 2D 細胞選別（差次接着＋ランダム運動による選別、Mochizuki–Iwasa–Takeda モデル）
 
+![kawasaki_ising_cell_sorting の代表的な出力](figures/kawasaki_ising_cell_sorting__a_over_m-4__field-cell_type__case-a-over-m-4.png)
+
 対応スクリプト: [`kawasaki_ising_cell_sorting.py`](kawasaki_ising_cell_sorting.py)（Fig. 3 再現）。
 
 Steinberg (1962) の **差次接着仮説**（differential adhesion）に、細胞の **ランダム運動** を明示的に組み込んだ格子確率モデル。数学的には **スピン交換型 Ising 模型**（Kawasaki dynamics）と等価。
@@ -278,6 +280,6 @@ python3 kawasaki_ising_cell_sorting.py
 | モデル | 違い |
 |--------|------|
 | [Cellular Potts](../cellular_potts_cell_sorting/cellular_potts_cell_sorting.py) (Graner & Glazier 1992) | 界面エネルギー最小化・可変細胞形状 |
-| [Armstrong](../../../1_continuous_scheme/1_4_nonlocal_term/armstrong/2d/) (連続非局所) | PDE 型の非局所選別 |
+| Armstrong (連続非局所) | PDE 型の非局所選別 |
 
 Kawasaki–Ising モデルは **離散・格子・確率平衡** の最小構成として、$q_{B/B}$ と IBC により **$A/m$ を実験パターンから推定** する枠組みを与える（J. Theor. Biol. 1996; Dev. Dyn. 1998 への応用）。

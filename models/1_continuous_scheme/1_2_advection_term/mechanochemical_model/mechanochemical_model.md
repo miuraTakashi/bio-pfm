@@ -35,7 +35,7 @@
 
 密度 $n,\rho$ は力学変位 $u$ と一体の物質として扱われ、力学から得た速度 $\partial_t u$ に **随伴して輸送** される。したがって連成系には、密度の保存則として次の輸送方程式が現れる。
 
-![$\partial_t n+\partial_x(n\,\partial_t u)=0$ の説明：3 格子間の物質の出入り（[`mechanochemical_transport_flux.py`](mechanochemical_transport_flux.py) で生成）](explanatory_figures/mechanochemical_transport_flux.png)
+![$\partial_t n+\partial_x(n\,\partial_t u)=0$ の説明：3 格子間の物質の出入り（[`mechanochemical_transport_flux.py`](mechanochemical_transport_flux.py) で生成）](figures/mechanochemical_transport_flux.png)
 
 $$
 \partial_t n + \partial_x(n\,\partial_t u) = 0,\qquad
@@ -182,7 +182,7 @@ $$
 
 周期 $L=8\pi$ では最不安定 **モード番号** $m_*=k_*L/(2\pi)=4\cdot 3^{-1/4}\approx 3.04$（$m=3$ 付近）。対応 **波長** $\lambda_*=2\pi/k_*\approx 8.3\,\ell_0$。
 
-用語: 線形理論の $k_*$ は **最不安定モード**、非線形数値の FFT ピークは **支配的モード**（[`GLOSSARY.md`](../../../GLOSSARY.md)）。
+用語: 線形理論の $k_*$ は **最不安定モード**、非線形数値の FFT ピークは **支配的モード**（`GLOSSARY.md`）。
 
 ### 数値による線形検証
 
@@ -192,7 +192,7 @@ $$
 \log|A_m(t)|\approx \log|A_m(0)|+\sigma(k_m)\,t
 $$
 
-をフィットした $\sigma_{\mathrm{num}}$ と、上記 $\sigma(k_m)$ を比較する。出力 [`results/mechanochemical_model_linear_compare.png`](results/mechanochemical_model_linear_compare.png)（`main()` 実行時）。
+をフィットした $\sigma_{\mathrm{num}}$ と、上記 $\sigma(k_m)$ を比較する。出力 `results/mechanochemical_model_linear_compare.png`（`main()` 実行時）。
 
 `stress_derivative_method="spectral"`（FFT 微分）の方が `"central"` より線形成長率に近い（[`compare_stress_derivative_methods`](mechanochemical_model.py)）。この比較図は `results/mechanochemical_model_stress_methods.png` に保存されるが、`main()` からは呼ばない。
 
@@ -206,8 +206,8 @@ $\sigma(k)>0$ のモードが成長した後は移流・活性応力の非線形
 
 | ファイル | 内容 |
 |----------|------|
-| [`results/mechanochemical_model.png`](results/mechanochemical_model.png) | 上段: $n,\rho,u$ の $x$–$t$ 図、下段: 最終時刻のプロファイル |
-| [`results/mechanochemical_model_linear_compare.png`](results/mechanochemical_model_linear_compare.png) | 線形領域での成長率 $\sigma(k_m)$ の解析値と数値フィットの比較 |
+| `results/mechanochemical_model.png` | 上段: $n,\rho,u$ の $x$–$t$ 図、下段: 最終時刻のプロファイル |
+| `results/mechanochemical_model_linear_compare.png` | 線形領域での成長率 $\sigma(k_m)$ の解析値と数値フィットの比較 |
 
 `compare_stress_derivative_methods()`（`main()` からは呼ばない）は `results/mechanochemical_model_stress_methods.png` を出力する。説明図は別スクリプト [`mechanochemical_transport_flux.py`](mechanochemical_transport_flux.py)・[`mechanochemical_transport_schematic.py`](mechanochemical_transport_schematic.py) が `explanatory_figures/` に出力する。
 

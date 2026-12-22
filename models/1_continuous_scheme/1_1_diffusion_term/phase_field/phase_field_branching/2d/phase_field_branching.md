@@ -75,7 +75,7 @@ $$
 
 ## phase_field_standard_model 形式との対応（u 方程式）
 
-`u` の更新は、以下の対応で [`phase_field_standard_model`](../../phase_field_standard_model/phase_field_standard_model.md) 形式
+`u` の更新は、以下の対応で `phase_field_standard_model` 形式
 $$
 \frac{\partial u}{\partial t}
 = \frac{c_0^2}{\tau}\Delta u

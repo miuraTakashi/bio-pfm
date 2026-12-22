@@ -1,5 +1,7 @@
 # 群れ振動子（2D、位相と位置の結合による集合パターン A–M）
 
+![swarm_oscillators の代表的な出力](figures/swarm_oscillators__c1-1__c2-1__field-particle_phase__case-phase-f.png)
+
 対応スクリプト: [`swarm_oscillators.py`](swarm_oscillators.py)（本体）、[`parameter_sweep.py`](parameter_sweep.py)（$(c_1,c_2)$ スイープ用の補助スクリプト）。
 
 Iwasa et al. (2012) の swarm oscillator モデルを 2 次元正方領域で積分し、相 A–M（凝集・格子・回転円・散乱など）の代表点を GIF で再現する。
@@ -33,7 +35,7 @@ $$
   相 A–M の代表点 $(c_1,c_2)$、系サイズ $L=10$、粒子数 $N=50$、$c_3=\alpha=1$ は本文・Fig. 1–5 に合わせている。図表との対照用 PDF は手元の `References/swarm_oscillators/SwarmOscillatorsPatterns.pdf` に置いて参照（リポジトリには同梱しない）。
 - 位相結合の原型: Kuramoto, Y. (1975). Self-entrainment of a population of coupled non-linear oscillators. In H. Araki (Ed.), *International Symposium on Mathematical Problems in Theoretical Physics* (Lecture Notes in Physics, Vol. 39, pp. 420–422). Springer. <https://doi.org/10.1007/BFb0013365>
 - 自己駆動粒子の集団運動（離散モデル、関連文献）: Vicsek, T., Czirók, A., Ben-Jacob, E., Cohen, I., & Shochet, O. (1995). Novel type of phase transition in a system of self-driven particles. *Physical Review Letters*, 75(6), 1226–1229. <https://doi.org/10.1103/PhysRevLett.75.1226>（アトラス内: [`vicsek_model`](../vicsek_model/vicsek_model.md)）
-- **Mathematica（移植元）**: [`SwarmOscillators8.nb`](../../../../Mathematica/2_discrete_scheme/2_2_particle_base/swarm_oscillators/SwarmOscillators8.nb)（`simulate_swarm()` のシグネチャ既定はノート側の別パラメータセットに近い値のまま）。
+- **Mathematica（移植元）**: `SwarmOscillators8.nb`（`simulate_swarm()` のシグネチャ既定はノート側の別パラメータセットに近い値のまま）。
 
 ## 数値計算スキーム
 

@@ -1,5 +1,7 @@
 # mimura_bacterial_colony — Mimura 細菌コロニー反応拡散 1D / 2D（進行波・振動パルスと DLA・Eden・同心円・円盤・DBM 形態）
 
+![mimura_bacterial_colony の代表的な出力](figures/mimura_bacterial_colony__v0-0p25__d-0p25__field-b_equals_u_plus_w__case-d-disk-like.png)
+
 対応スクリプト: [`mimura_bacterial_colony.py`](mimura_bacterial_colony.py)。
 
 Mimura–Sakaguchi–Matsushita (2000) の活性／不活性細菌＋栄養の反応–拡散系を再現する。  
@@ -145,9 +147,9 @@ $(a_1,a_2)$ と各図の $(d,v_0)$ は論文に合わせ固定する。
 
 | ファイル | 内容 |
 |----------|------|
-| [`results/mimura_bacterial_colony_section3_fig32.png`](results/mimura_bacterial_colony_section3_fig32.png) | Fig. 3.2 カイモグラフ（上段 $u$、下段 $b$） |
-| [`results/mimura_bacterial_colony_section3_fig34.png`](results/mimura_bacterial_colony_section3_fig34.png) | Fig. 3.4 カイモグラフ＋最終プロファイル |
-| [`results/mimura_bacterial_colony_section4.png`](results/mimura_bacterial_colony_section4.png) | Section 4 形態 A–E |
+| `results/mimura_bacterial_colony_section3_fig32.png` | Fig. 3.2 カイモグラフ（上段 $u$、下段 $b$） |
+| `results/mimura_bacterial_colony_section3_fig34.png` | Fig. 3.4 カイモグラフ＋最終プロファイル |
+| `results/mimura_bacterial_colony_section4.png` | Section 4 形態 A–E |
 | `results/mimura_bacterial_colony_A.gif` … `_E.gif` | 各 2D ケースの形成過程 |
 
 ## 実行
