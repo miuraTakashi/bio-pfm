@@ -5,7 +5,7 @@ End users can start from [`README.md`](README.md).
 
 ## Status values
 
-Defined in [`../Pattern_Formation_Model_Atlas/List_of_Pattern_Formation_Models.xlsx`](../Pattern_Formation_Model_Atlas/List_of_Pattern_Formation_Models.xlsx):
+Defined in `List_of_Pattern_Formation_Models.xlsx` in the private Lab atlas repository:
 
 | Status | Meaning | In Lab atlas | In bio-pfm |
 |--------|---------|--------------|------------|

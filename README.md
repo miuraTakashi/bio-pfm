@@ -72,11 +72,8 @@ Install as a package (optional): `python -m pip install -e .`
 
 ## Provenance
 
-BPFM is maintained alongside the Lab atlas
-[`Pattern_Formation_Model_Atlas`](../Pattern_Formation_Model_Atlas/).
-The authoritative inclusion list is
-[`List_of_Pattern_Formation_Models.xlsx`](../Pattern_Formation_Model_Atlas/List_of_Pattern_Formation_Models.xlsx)
-(Status column). Maintainer workflow: [`STATUS.md`](STATUS.md).
+BPFM is exported from a private lab research repository, which keeps the
+authoritative model list (Status column). Maintainer workflow: [`STATUS.md`](STATUS.md).
 
 ## License
 
