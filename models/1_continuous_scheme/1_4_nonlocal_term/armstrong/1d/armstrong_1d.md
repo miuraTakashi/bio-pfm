@@ -1,5 +1,7 @@
 # Armstrong 型非局所接着モデル 1D（2 種細胞の混合・選別・包み込み）
 
+> **原モデル**: Armstrong, Painter & Sherratt (2006)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![armstrong_1d の代表的な出力](figures/armstrong_1d_fig12.png)
 
 **同梱スクリプト**

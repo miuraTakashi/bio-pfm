@@ -1,5 +1,7 @@
 # Kernel-based Turing 2D（非局所カーネルによる斑点・縞パターン、Kondo 2017）
 
+> **原モデル**: Kondo (2017)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![kt の代表的な出力](figures/kt__kernel_case-7b__alpha-0p35__r_star-0p45__field-u__case-fig7b.png)
 
 **同梱スクリプト**: [`kt.py`](kt.py)（**Kuramoto–Tsuzuki の略称 KT とは無関係**）。

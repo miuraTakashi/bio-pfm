@@ -1,5 +1,7 @@
 # 1D 興奮性媒質（FitzHugh–Nagumo＋拡散、進行パルス）
 
+> **原モデル**: FitzHugh (1961); Nagumo, Arimoto & Yoshizawa (1962)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![fhn_excitable_media_1d の代表的な出力](figures/fhn_excitable_media_1d_numerical.png)
 
 対応スクリプト: [`fhn_excitable_media_1d.py`](fhn_excitable_media_1d.py)。拡散なしの FHN（位相平面・Hopf 分岐・閾値）は [`fitz_hugh_nagumo.md`](../../../../0_ode/fitz_hugh_nagumo/fitz_hugh_nagumo.md)。

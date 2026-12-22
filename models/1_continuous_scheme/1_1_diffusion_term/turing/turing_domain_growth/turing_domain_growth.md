@@ -1,5 +1,7 @@
 # turing_domain_growth — 1D Turing 型反応拡散の領域成長（Neumann 境界、成長中の波長変化）
 
+> **原モデル**: Turing (1952); Gierer & Meinhardt (1972); Kondo & Asai (1995)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![turing_domain_growth の代表的な出力](figures/turing_domain_growth.png)
 
 対応スクリプト: [`turing_domain_growth.py`](turing_domain_growth.py)。静領域版は [`turing_1d.md`](../turing_1d/turing_1d.md)。

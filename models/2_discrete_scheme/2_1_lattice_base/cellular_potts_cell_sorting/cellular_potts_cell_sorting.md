@@ -1,5 +1,7 @@
 # Cellular Potts 2D 細胞選別（差次接着による選別、Graner & Glazier 1992 Fig. 1）
 
+> **原モデル**: Graner & Glazier (1992)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![cellular_potts_cell_sorting の代表的な出力](figures/cellular_potts_cell_sorting__temperature-10__field-cell_type__case-sorted-mcs-400.png)
 
 対応スクリプト:

@@ -1,5 +1,7 @@
 # mimura_bacterial_colony — Mimura 細菌コロニー反応拡散 1D / 2D（進行波・振動パルスと DLA・Eden・同心円・円盤・DBM 形態）
 
+> **原モデル**: Mimura, Sakaguchi & Matsushita (2000)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![mimura_bacterial_colony の代表的な出力](figures/mimura_bacterial_colony__v0-0p25__d-0p25__field-b_equals_u_plus_w__case-d-disk-like.png)
 
 対応スクリプト: [`mimura_bacterial_colony.py`](mimura_bacterial_colony.py)。

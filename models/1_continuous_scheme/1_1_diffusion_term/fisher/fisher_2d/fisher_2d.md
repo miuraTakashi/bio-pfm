@@ -1,5 +1,7 @@
 # Fisher–KPP 2D（中心刺激からの円形進行波面）
 
+> **原モデル**: Fisher (1937); Kolmogorov, Petrovskii & Piskunov (1937)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![fisher_2d の代表的な出力](figures/fisher_2d__d-2__field-u__case-radial-front.png)
 
 対応スクリプト: [`fisher_2d.py`](fisher_2d.py)

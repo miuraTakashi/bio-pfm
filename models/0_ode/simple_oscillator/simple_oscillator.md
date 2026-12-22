@@ -1,5 +1,7 @@
 # 単振動子（2 変量 ODE・調和振動子の積分法比較）
 
+> **原モデル**: classical harmonic oscillator (textbook result)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 対応スクリプト: [`simple_oscillator.py`](simple_oscillator.py)。
 
 ## モデルの導出（現象論）

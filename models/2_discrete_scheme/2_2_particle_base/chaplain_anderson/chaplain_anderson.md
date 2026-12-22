@@ -1,5 +1,7 @@
 # Chaplain–Anderson（2D 血管新生：バイアス付きランダムウォーク＋分枝）
 
+> **原モデル**: Anderson & Chaplain (1998)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![chaplain_anderson の代表的な出力](figures/chaplain_anderson__chemotaxis-0p006__branch_prob-0p008__field-vessel_path__case-angiogenic-network.png)
 
 **同梱スクリプト**: [`chaplain_anderson.py`](chaplain_anderson.py)

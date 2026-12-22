@@ -1,5 +1,7 @@
 # Amari 二層神経場 1D（側抑制型カーネルによる進行パルス, Fig. 10）
 
+> **原モデル**: Amari (1977)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![amari_neural_field の代表的な出力](figures/amari_neural_field_pulse_nucleation_check.png)
 
 **同梱ファイル**

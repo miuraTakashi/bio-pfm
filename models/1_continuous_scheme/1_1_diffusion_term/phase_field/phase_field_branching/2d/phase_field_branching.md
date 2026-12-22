@@ -1,5 +1,7 @@
 # phase_field_branching — 2D 分枝形態形成フェーズフィールド（2 場、円形シードからの枝分かれ成長）
 
+> **原モデル**: Kobayashi (1993)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 対応スクリプト: [`phase_field_branching.py`](phase_field_branching.py)。3D 版（球＋摂動、皺／枝の予測と検証、GPU 高速化）は [`../3d/phase_field_branching_3d.md`](../3d/phase_field_branching_3d.md)。
 
 ## モデルの導出（現象論）

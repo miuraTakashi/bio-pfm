@@ -1,5 +1,7 @@
 # Swift–Hohenberg 2D（二次項による縞–斑点パターン選択）
 
+> **原モデル**: Swift & Hohenberg (1977)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![swift_hohenberg_2d の代表的な出力](figures/swift_hohenberg_2d__q-1__r-0p1__field-u__case-q-1.png)
 
 **同梱スクリプト**: [`swift_hohenberg_2d.py`](swift_hohenberg_2d.py)。1D 版は [`swift_hohenberg_1d`](../swift_hohenberg_1d/swift_hohenberg_1d.md)、3D 版は [`swift_hohenberg_3d`](../swift_hohenberg_3d/swift_hohenberg_3d.md)。

@@ -1,5 +1,7 @@
 # Euler–Bernoulli 梁 1D（軸圧縮・成長による座屈と再編成、4 段）
 
+> **原モデル**: Euler–Bernoulli beam theory; morphoelastic rods after Goldstein & Goriely (2006)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![euler_bernoulli_buckling の代表的な出力](figures/euler_bernoulli_buckling_hierarchy.png)
 
 対応スクリプト: [`euler_bernoulli_buckling.py`](euler_bernoulli_buckling.py)。

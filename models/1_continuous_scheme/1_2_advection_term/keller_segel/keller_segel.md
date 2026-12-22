@@ -1,5 +1,7 @@
 # 修正 Keller–Segel 1D（走化性による細胞凝集）
 
+> **原モデル**: Keller & Segel (1970)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![keller_segel の代表的な出力](figures/keller_segel.png)
 
 **同梱スクリプト**: [`keller_segel.py`](keller_segel.py)

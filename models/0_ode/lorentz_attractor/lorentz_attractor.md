@@ -1,5 +1,7 @@
 # Lorenz 方程式（3 変量 ODE・カオス・アトラクター）
 
+> **原モデル**: Lorenz (1963)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 対応スクリプト: [`lorentz_attractor.py`](lorentz_attractor.py)。補足ノート: [`lorentz_attractor_noise_vs_chaos_notes.md`](lorentz_attractor_noise_vs_chaos_notes.md)（時系列だけからノイズかカオスかを見分ける手順）。
 
 **綴りについて**: 方程式の名前は **Lorenz**（Edward N. Lorenz）が正しい。フォルダ名・ファイル名の `lorentz_attractor` は移植元 Mathematica ノート（`ChaosLorentzAttractor.nb`）以来の歴史的な綴りで、ギャラリー・PPT 生成・Mathematica 側・移植元表などから参照されているため、そのままにしている。

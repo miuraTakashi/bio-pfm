@@ -1,5 +1,7 @@
 # Gray–Scott 1D（自己複製パルス）
 
+> **原モデル**: Gray–Scott model; 1D dynamics after Nishiura & Ueyama (1999)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![gray_scott_1d の代表的な出力](figures/gray_scott_1d_pattern_verify.png)
 
 **同梱スクリプト**: [`gray_scott_1d.py`](gray_scott_1d.py)

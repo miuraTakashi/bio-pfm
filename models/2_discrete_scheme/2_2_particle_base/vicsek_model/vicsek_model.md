@@ -1,5 +1,7 @@
 # Vicsek モデル（2D 自己駆動粒子、ノイズによる配向秩序–無秩序転移）
 
+> **原モデル**: Vicsek et al. (1995)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![vicsek_model の代表的な出力](figures/vicsek_model__eta-0p5__field-particle_heading__case-near-critical.png)
 
 対応スクリプト: [`vicsek_model.py`](vicsek_model.py)。

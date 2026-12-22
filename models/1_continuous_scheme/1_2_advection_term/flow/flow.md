@@ -1,5 +1,7 @@
 # 2D 非圧縮流（MAC スタガード格子、障害物まわりの圧力駆動流）
 
+> **原モデル**: Navier–Stokes equations; scheme after Harlow & Welch (1965) and Chorin (1968)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![flow の代表的な出力](figures/flow.png)
 
 対応スクリプト: [`flow.py`](flow.py)。

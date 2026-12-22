@@ -1,5 +1,7 @@
 # Swift–Hohenberg 1D（波数選択による周期パターン）
 
+> **原モデル**: Swift & Hohenberg (1977)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![swift_hohenberg_1d の代表的な出力](figures/swift_hohenberg_1d.png)
 
 **同梱スクリプト**: [`swift_hohenberg_1d.py`](swift_hohenberg_1d.py)

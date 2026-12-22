@@ -1,5 +1,7 @@
 # turing_3d — 3D Turing パターン（周期箱、FHN・Brusselator・Gray–Scott のラメラ・gyroid・BCC/FCC; Shoji et al. 2007）
 
+> **原モデル**: Turing (1952); 3D patterns after Shoji et al. (2007)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 対応スクリプト: [`turing_3d.py`](turing_3d.py)（幾何プライマ図は [`turing_3d_geometry_primer.py`](turing_3d_geometry_primer.py)）。原著は下記「出典」の Shoji et al. (2007)。
 
 3 次元周期箱上で **FitzHugh–Nagumo**・**Brusselator**・**Gray–Scott** の 2 成分反応–拡散を数値積分し、ラメラ・gyroid・BCC/FCC などの定常 Turing 構造を再現する（[`turing_2d`](../turing_2d/turing_2d.md) と同型の **半陰式 FFT**）。

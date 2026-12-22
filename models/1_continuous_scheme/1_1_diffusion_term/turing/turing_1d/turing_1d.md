@@ -1,5 +1,7 @@
 # turing_1d — 1D Turing 型反応拡散（周期境界、均一状態からの周期パターン形成）
 
+> **原モデル**: Turing (1952); Gierer & Meinhardt (1972)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![turing_1d の代表的な出力](figures/turing_1d.png)
 
 対応スクリプト: [`turing_1d.py`](turing_1d.py)。

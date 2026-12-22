@@ -1,5 +1,7 @@
 # L システム（2D 再帰二分岐による植物様樹形の生成）
 
+> **原モデル**: Lindenmayer (1968)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![l_system の代表的な出力](figures/l_system__left_angle-m60__right_angle-60__scale_left-0p8__scale_right-0p8__field-branches__case-wide-60.png)
 
 対応スクリプト: [`l_system.py`](l_system.py)。

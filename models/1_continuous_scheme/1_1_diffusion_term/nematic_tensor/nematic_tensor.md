@@ -1,5 +1,7 @@
 # nematic_tensor — 2D ネマティック秩序テンソル場の緩和（Landau–de Gennes 型勾配流）
 
+> **原モデル**: Landau–de Gennes theory (de Gennes & Prost 1993)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![nematic_tensor の代表的な出力](figures/nematic_tensor__k-0p1__field-director__case-streamlines.png)
 
 対応スクリプト: [`nematic_tensor.py`](nematic_tensor.py)。  

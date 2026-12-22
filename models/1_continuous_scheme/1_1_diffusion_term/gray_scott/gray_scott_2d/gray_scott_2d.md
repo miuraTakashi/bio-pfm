@@ -1,5 +1,7 @@
 # Gray–Scott 2D（Pearson 1993 の 12 パターン分類 α–μ）
 
+> **原モデル**: Gray–Scott model; 2D classification after Pearson (1993)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![gray_scott_2d の代表的な出力](figures/gray_scott_2d__f-0p026__k-0p061__field-u__case-lambda.png)
 
 **同梱スクリプト**: [`gray_scott_2d.py`](gray_scott_2d.py)

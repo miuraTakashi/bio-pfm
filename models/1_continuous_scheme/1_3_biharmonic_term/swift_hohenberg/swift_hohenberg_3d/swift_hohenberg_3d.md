@@ -1,5 +1,7 @@
 # Swift–Hohenberg 3D（ラメラ・立方・gyroid・HCP/FCC 型の 3 次元周期構造）
 
+> **原モデル**: Swift & Hohenberg (1977)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![swift_hohenberg_3d の代表的な出力](figures/swift_hohenberg_3d_gallery.png)
 
 対応スクリプト: [`swift_hohenberg_3d.py`](swift_hohenberg_3d.py)。1D 版は [`swift_hohenberg_1d`](../swift_hohenberg_1d/swift_hohenberg_1d.md)、2D 版は [`swift_hohenberg_2d`](../swift_hohenberg_2d/swift_hohenberg_2d.md)。

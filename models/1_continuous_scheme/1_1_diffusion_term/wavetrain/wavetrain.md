@@ -1,5 +1,7 @@
 # wavetrain — 1D 波列（3 変数反応拡散の離散時間マップ、周期境界で進行する波列）
 
+> **原モデル**: Kawamura et al. (2021)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![wavetrain の代表的な出力](figures/wavetrain.png)
 
 対応スクリプト: [`wavetrain.py`](wavetrain.py)。移植元（補助）: `1.1.2.精子形成とWavetrain.nb` の 3 変数マップ（ノートブック In[30]）。

@@ -17,7 +17,7 @@ Defined in `List_of_Pattern_Formation_Models.xlsx` in the private Lab atlas repo
 
 1. Biological pattern-formation relevance is clear (Application / Section in the spreadsheet).
 2. `{model_id}.py` and `{model_id}.md` run outside the Lab tree (or list dependencies).
-3. Original model is citable; no bundled third-party PDF.
+3. Original model is citable and listed in `ORIGINAL_MODELS` of the export script; no bundled third-party PDF.
 4. Default run is reasonable (or documents a `QUICK` / smoke mode).
 5. Excel Status set to `published`, then re-export (below).
 

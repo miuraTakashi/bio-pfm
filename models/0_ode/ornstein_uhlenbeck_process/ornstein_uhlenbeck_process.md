@@ -1,5 +1,7 @@
 # Ornstein–Uhlenbeck（OU）過程（1 変量 SDE・平均回帰する確率過程）
 
+> **原モデル**: Uhlenbeck & Ornstein (1930)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 対応スクリプト: [`ornstein_uhlenbeck_process.py`](ornstein_uhlenbeck_process.py)。パラメータ表はソースの既定値に準拠（変更時はコードと併せて更新してください）。
 
 ## モデルの導出（現象論）

@@ -1,5 +1,7 @@
 # Kawasaki–Ising 2D 細胞選別（差次接着＋ランダム運動による選別、Mochizuki–Iwasa–Takeda モデル）
 
+> **原モデル**: Mochizuki, Iwasa & Takeda (1996)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![kawasaki_ising_cell_sorting の代表的な出力](figures/kawasaki_ising_cell_sorting__a_over_m-4__field-cell_type__case-a-over-m-4.png)
 
 対応スクリプト: [`kawasaki_ising_cell_sorting.py`](kawasaki_ising_cell_sorting.py)（Fig. 3 再現）。

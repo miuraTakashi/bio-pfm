@@ -1,5 +1,7 @@
 # 初等セルオートマトン 1D（Wolfram 256 規則の時空パターン）
 
+> **原モデル**: Wolfram (1983)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![cellular_automata の代表的な出力](figures/cellular_automata__rule-30__field-spacetime__case-rule-30.png)
 
 対応スクリプト: [`cellular_automata.py`](cellular_automata.py)。

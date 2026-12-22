@@ -1,5 +1,7 @@
 # FitzHugh–Nagumo（拡散なし 2 変量 ODE・興奮性と振動）
 
+> **原モデル**: FitzHugh (1961); Nagumo, Arimoto & Yoshizawa (1962)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 | スクリプト | 内容 |
 |------------|------|
 | [`fitz_hugh_nagumo.py`](fitz_hugh_nagumo.py) | 主デモ: 興奮型（$I=0$）と振動型（$I=0.5$）の位相平面・時系列 |

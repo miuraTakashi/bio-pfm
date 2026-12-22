@@ -1,5 +1,7 @@
 # ブラウン運動粒子（2D ランダムウォーク・拡散）
 
+> **原モデル**: Einstein (1905)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![diffusion_particle の代表的な出力](figures/diffusion_particle.png)
 
 対応スクリプト: [`diffusion_particle.py`](diffusion_particle.py)。移植元: `Mathematica/2_discrete_scheme/2_2_particle_base/diffusion_particle/DiffusionVisual.nb`。

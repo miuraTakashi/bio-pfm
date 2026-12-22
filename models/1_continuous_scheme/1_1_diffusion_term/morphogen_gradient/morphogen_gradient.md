@@ -1,5 +1,7 @@
 # モルフォゲン勾配 1D（SDD・source–sink の定常勾配とスケール不変性）
 
+> **原モデル**: Wolpert (1969)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![morphogen_gradient の代表的な出力](figures/morphogen_gradient_scale_invariance.png)
 
 1 次元のモルフォゲン勾配を、**拡散＋分解（SDD）** と **純拡散の source–sink（両端ディリクレ）** の 2 通りで実装し、領域長 $L$ を変えたときの形状の違い（スケール不変性の有無）を比較する。

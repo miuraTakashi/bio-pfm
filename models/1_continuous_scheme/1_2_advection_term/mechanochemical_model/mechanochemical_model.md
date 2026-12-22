@@ -1,5 +1,7 @@
 # メカノケミカルモデル 1D（変位–密度連成による周期パターン形成）
 
+> **原モデル**: mechanochemical model framework (Murray 2003)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 対応スクリプト: [`mechanochemical_model.py`](mechanochemical_model.py)。
 
 ## モデルの導出（現象論）

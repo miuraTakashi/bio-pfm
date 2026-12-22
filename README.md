@@ -8,6 +8,14 @@ It is **not** a complete atlas of every model we study. BPFM holds a **selected,
 public-ready subset** chosen for biological pattern formation and for reuse in
 downstream work (teaching, comparison, and building phenomenon-specific models).
 
+## Credit to the original authors
+
+The models in BPFM were devised by their original authors: most by other
+researchers, a few in our own published work. BPFM provides Python
+re-implementations, numerical demos, and explanatory notes on their mathematical
+analysis. The original model behind each entry is listed in [`CATALOG.md`](CATALOG.md)
+and at the top of its `{model_id}.md`, with full references in that file.
+
 ## What this collection is for
 
 - Reproduce classic **biological pattern-formation** models in Python

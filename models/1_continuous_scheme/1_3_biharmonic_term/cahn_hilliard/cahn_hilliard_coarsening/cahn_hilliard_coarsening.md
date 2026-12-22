@@ -1,5 +1,7 @@
 # Cahn–Hilliard 1D + 2D（スピノーダル分解による相分離と粗化）
 
+> **原モデル**: Cahn & Hilliard (1958)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![cahn_hilliard_coarsening の代表的な出力](figures/cahn_hilliard_coarsening__u_mean-0p2__epsilon-0p5__field-phi__case-spinodal.png)
 
 対応スクリプト:

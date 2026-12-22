@@ -1,5 +1,7 @@
 # Edwards–Wilkinson 1+1 次元（加法ノイズによる界面の粗化）
 
+> **原モデル**: Edwards & Wilkinson (1982)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![edwards_wilkinson の代表的な出力](figures/edwards_wilkinson.png)
 
 対応スクリプト: [`edwards_wilkinson.py`](edwards_wilkinson.py)。線形拡散と空間時間白色ノイズによる界面高さを計算する。関連: [KPZ](../kpz/kpz.md)。

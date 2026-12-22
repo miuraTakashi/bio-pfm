@@ -1,5 +1,7 @@
 # 群れ振動子（2D、位相と位置の結合による集合パターン A–M）
 
+> **原モデル**: Iwasa, Iida & Tanaka (2012)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![swarm_oscillators の代表的な出力](figures/swarm_oscillators__c1-1__c2-1__field-particle_phase__case-phase-f.png)
 
 対応スクリプト: [`swarm_oscillators.py`](swarm_oscillators.py)（本体）、[`parameter_sweep.py`](parameter_sweep.py)（$(c_1,c_2)$ スイープ用の補助スクリプト）。

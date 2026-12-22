@@ -1,5 +1,7 @@
 # 本多型頂点動力学（2D 上皮 vertex model、周期境界・T1 転移による細胞配置の緩和）
 
+> **原モデル**: Nagai & Honda (2001)。このページはその再実装と解説です（文献は出典の節を参照）。
+
 ![honda_vertex_dynamics の代表的な出力](figures/honda_vertex_dynamics__topology-vertex__field-cell_edges__case-epithelial-relaxation.png)
 
 対応スクリプト: [`honda_vertex_dynamics.py`](honda_vertex_dynamics.py)。周期境界・T1 転移を含む。**詳細な式とアルゴリズム**は 2_3_edge_base/README.md（索引） を参照。
