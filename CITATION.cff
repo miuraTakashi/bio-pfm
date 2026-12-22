@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If BPFM is useful in your research or teaching, we would appreciate a citation. Please also cite the original papers for each model, listed in its .md file."
+title: "Biological Pattern Formation Models (BPFM)"
+type: software
+authors:
+  - family-names: Miura
+    given-names: Takashi
+version: 0.1.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/miuraTakashi/bio-pfm"
+keywords:
+  - pattern formation
+  - morphogenesis
+  - reaction-diffusion
+  - mathematical biology

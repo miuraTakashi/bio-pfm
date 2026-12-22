@@ -75,6 +75,12 @@ Install as a package (optional): `python -m pip install -e .`
 BPFM is exported from a private lab research repository, which keeps the
 authoritative model list (Status column). Maintainer workflow: [`STATUS.md`](STATUS.md).
 
+## How to cite
+
+If BPFM is useful in your research or teaching, we would appreciate a citation
+(see [`CITATION.cff`](CITATION.cff)). Please also cite the original papers for
+each model, listed in its `.md`.
+
 ## License
 
 Code is released under the [MIT License](LICENSE). The original models belong to
