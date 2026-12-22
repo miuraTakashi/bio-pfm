@@ -7,7 +7,7 @@
     + Σ_cells [ (K_A/2)(A_α − A₀)² + (K_P/2)(P_α − P₀)² ]
     + (K_vol/2)(Σ_α A_α − L_x L_y)²
 
-の勾配に比例する過阻尼運動で頂点位置を更新する。周期境界は最小像ベクトルを
+の勾配に比例するオーバーダンプ運動で頂点位置を更新する。周期境界は最小像ベクトルを
 (-L/2, L/2]（床関数版）で取り、座標は [0,L) に折り返す。
 
 面積項・周長項・大域体積項の勾配を用いる。∂A/∂r は最小像隣接頂点公式、
@@ -605,7 +605,7 @@ def make_gif(
     max_frames=200,
 ):
     if filename is None:
-        filename = (Path(__file__).resolve().parent / "results" / "honda_vertex_dynamics.gif")
+        filename = Path(__file__).resolve().parent / "results" / "honda_vertex_dynamics.gif"
     Lx, Ly = meta["Lx"], meta["Ly"]
     fig, ax = plt.subplots(figsize=(6, 6))
     total = len(snapshots)
@@ -655,7 +655,7 @@ def main():
         f"Final: {n1} cells (T1 transitions)",
     )
     plt.tight_layout()
-    out_png = (Path(__file__).resolve().parent / "results" / "honda_vertex_dynamics.png")
+    out_png = Path(__file__).resolve().parent / "results" / "honda_vertex_dynamics.png"
     plt.savefig(out_png, dpi=150)
     plt.close()
     print(f"Saved {out_png}")

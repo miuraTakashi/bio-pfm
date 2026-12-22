@@ -15,10 +15,19 @@ Edwards-Wilkinson 確率的表面成長（Mathematica/1_continuous_scheme/1_5_st
 """
 from __future__ import annotations
 
+import os
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+
+for _directory in Path(__file__).resolve().parents:
+    if (_directory / "atlas_runtime.py").is_file():
+        sys.path.insert(0, str(_directory))
+        break
+from atlas_runtime import output_path, require_finite, write_run_metadata
 
 
 def simulate_edwards_wilkinson(
@@ -30,6 +39,7 @@ def simulate_edwards_wilkinson(
     record_every: int = 400,
     n_realizations: int = 100,
     seed: int = 42,
+    dt: float | None = None,
 ) -> tuple[np.ndarray, np.ndarray, float, int, float, float, int]:
     """
     Returns
@@ -38,13 +48,21 @@ def simulate_edwards_wilkinson(
     profiles : (n_realizations, n)
     dt, n, dx, L, record_every
     """
+    if nu <= 0 or sigma < 0 or L <= 0 or dx <= 0:
+        raise ValueError("nu, L, dx must be positive and sigma nonnegative")
+    if n_steps < 0 or record_every < 1 or n_realizations < 1:
+        raise ValueError("invalid step, recording, or realization count")
     rng = np.random.default_rng(seed)
     n = int(round(L / dx))
+    if n < 3:
+        raise ValueError("at least three grid points are required")
     if abs(n * dx - L) > 1e-9 * max(L, 1.0):
         raise ValueError("L must be approximately divisible by dx")
 
     # 陽式熱方程式の安定性: dt ≤ dx² / (2ν)（1D 中心差分）
-    dt = dx**2 / (4.0 * nu)
+    dt = dx**2 / (4.0 * nu) if dt is None else dt
+    if not 0 < dt <= dx**2 / (2 * nu):
+        raise ValueError("dt violates the explicit diffusion CFL condition")
 
     all_widths: list[list[float]] = []
     final_profiles: list[np.ndarray] = []
@@ -59,7 +77,9 @@ def simulate_edwards_wilkinson(
             noise = sigma * np.sqrt(dt / dx) * rng.standard_normal(n)
             h = h + dt * nu * lap + noise
 
-            if (step + 1) % record_every == 0:
+            if (step + 1) % record_every == 0 or step + 1 == n_steps:
+                require_finite("edwards_wilkinson", step + 1,
+                               dict(nu=nu, sigma=sigma, L=L, dx=dx, seed=seed), h=h)
                 w = float(np.sqrt(np.mean((h - h.mean()) ** 2)))
                 widths.append(w)
 
@@ -95,13 +115,15 @@ def _fit_t_quarter_reference(t: np.ndarray, w: np.ndarray, i0: int, i1: int) -> 
 
 def main() -> None:
     nu, sigma = 0.01, 0.08
-    widths, profiles, dt, n, dx, L, record_every = simulate_edwards_wilkinson(
-        nu=nu, sigma=sigma
-    )
+    quick = os.environ.get("EW_QUICK", "").strip().lower() in ("1", "true", "yes")
+    parameters = dict(nu=nu, sigma=sigma, L=12.0, dx=0.12 if quick else 0.03,
+                      n_steps=800 if quick else 60000, record_every=40 if quick else 400,
+                      n_realizations=4 if quick else 100, seed=42)
+    widths, profiles, dt, n, dx, L, record_every = simulate_edwards_wilkinson(**parameters)
     n_realizations = widths.shape[0]
     x = (np.arange(n, dtype=float) + 0.5) * dx
 
-    t_arr = np.arange(widths.shape[1], dtype=float) * float(record_every) * dt
+    t_arr = np.minimum(np.arange(widths.shape[1]) * record_every, parameters["n_steps"]) * dt
     mean_w = widths.mean(axis=0)
 
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
@@ -146,9 +168,15 @@ def main() -> None:
         rf"$N_{{\mathrm{{avg}}}}={n_realizations}$)"
     )
     plt.tight_layout()
-    out_path = Path(__file__).with_suffix(".png")
+    out_path = output_path(__file__, "edwards_wilkinson.png", quick=quick)
     plt.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close()
+    data_path = out_path.with_suffix(".npz")
+    np.savez_compressed(data_path, times=t_arr, widths=widths, profiles=profiles)
+    write_run_metadata(out_path.with_suffix(".json"), model="edwards_wilkinson",
+                       parameters={**parameters, "dt": dt, "n": n, "t_end": parameters["n_steps"] * dt},
+                       mode="quick" if quick else "full", outputs=[out_path.name, data_path.name],
+                       diagnostics={"mean_final_width": float(mean_w[-1])})
     print(f"Saved {out_path}")
 
 

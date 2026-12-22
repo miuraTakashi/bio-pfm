@@ -110,6 +110,7 @@ def pattern_metrics(delta: np.ndarray) -> dict[str, float]:
 
 def run_verification() -> None:
     out_dir = Path(__file__).resolve().parent
+    (out_dir / "results").mkdir(parents=True, exist_ok=True)
     alphas_test = [2.0, 2.5, 3.5, 5.0]
     n = 128
     n_steps = 3000

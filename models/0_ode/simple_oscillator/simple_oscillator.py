@@ -84,7 +84,7 @@ def main():
 
     fig.suptitle("Simple harmonic oscillator: Euler vs RK4")
     plt.tight_layout()
-    out = (Path(__file__).resolve().parent / "results" / "simple_oscillator.png")
+    out = Path(__file__).resolve().parent / "results" / "simple_oscillator.png"
     plt.savefig(out, dpi=150)
     plt.close()
     print(f"Saved {out}")

@@ -1,34 +1,26 @@
-# Kawasaki–Ising 細胞選別（Mochizuki–武田モデル）
+# Kawasaki–Ising 2D 細胞選別（差次接着＋ランダム運動による選別、Mochizuki–Iwasa–Takeda モデル）
 
 対応スクリプト: [`kawasaki_ising_cell_sorting.py`](kawasaki_ising_cell_sorting.py)（Fig. 3 再現）。
 
-## 出典
-
-- Mochizuki, A., Iwasa, Y., & Takeda, Y. (1996). A stochastic model for cell sorting and measuring cell–cell adhesion. *Journal of Theoretical Biology*, 179(2), 129–146. <https://doi.org/10.1006/jtbi.1996.0054>
-- PDF: [`Mochizuki et al. 1996 - J. Theor. Biol_.pdf`](Mochizuki%20et%20al.%201996%20-%20J.%20Theor.%20Biol_.pdf)
-- Steinberg, M. S. (1962). On the mechanism of tissue reconstruction by dissociated cells, I. Population kinetics, differential adhesiveness, and the absence of directed migration. *Proceedings of the National Academy of Sciences of the United States of America*, 48(9), 1577–1582. <https://doi.org/10.1073/pnas.48.9.1577>
-- Mochizuki, A., Wada, N., Ide, H., & Iwasa, Y. (1998). Cell-cell adhesion in limb-formation, estimated from photographs of cell sorting experiments based on a spatial stochastic model. *Developmental Dynamics*, 211(3), 204–214. <https://doi.org/10.1002/(SICI)1097-0177(199803)211:3%3C204::AID-AJA2%3E3.0.CO;2-L>
-
 Steinberg (1962) の **差次接着仮説**（differential adhesion）に、細胞の **ランダム運動** を明示的に組み込んだ格子確率モデル。数学的には **スピン交換型 Ising 模型**（Kawasaki dynamics）と等価。
-
----
 
 ## モデルの導出（現象論）
 
 Steinberg (1962) の **差次接着仮説**（differential adhesion）: 同型接触を増やす配置が安定。
 
-Mochizuki–Iwasa–Takeda は、細胞の **ランダム運動** を Kawasaki 型スピン交換で明示し、接着エネルギー $E$ と詳細つり合いから遷移確率を導く（下記 `## モデル設定` 以降の Hamiltonian → $\Delta E$ → 率）。
+Mochizuki–Iwasa–Takeda は、細胞の **ランダム運動** を Kawasaki 型スピン交換で明示し、接着エネルギー $E$ と詳細つり合いから遷移確率を導く（次節の Hamiltonian → $\Delta E$ → 率）。
 
-## モデル設定
+## 支配方程式
 
-- 2 次元正方格子（Neumann 近傍, 配位数 $z=4$）。各格子点に黒細胞 $B$ または白細胞 $W$ が **1 個**（空サイトなし）。
-- 細胞数 $N = N_B + N_W$ は保存。黒細胞比率 $r_B = N_B/N$ は時間不変。
+連続時間マルコフ過程（スピン交換型）として定式化する。
+
+### 格子と状態
+
+- 2 次元正方格子 $L\times L$（von Neumann 近傍, 配位数 $z=4$）。各格子点に黒細胞 $B$ または白細胞 $W$ が **1 個**（空サイトなし）。
+- 細胞数 $N = N_B + N_W = L^2$ は保存。黒細胞比率 $r_B = N_B/N$ は時間不変。
 - **周期境界**（境界効果除去）。
 - 隣接 2 細胞が位置を交換。B–B または W–W の交換は配置を変えないため、**B–W 近接ペアのみ** が状態を更新する。
-
----
-
-## 支配方程式（連続時間マルコフ過程）
+- **初期条件**: $N_B=\mathrm{round}(r_B L^2)$ 個の黒細胞を一様ランダムに配置（ランダム IC）。
 
 ### 接着エネルギー
 
@@ -78,13 +70,48 @@ $$
 
 **独立パラメータは $A$ と $m$ の 2 つのみ**。平衡は $A/m$ だけに依存し、緩和速度のスケールは $m$ が決める。
 
----
+## 出典（原著・標準文献）
 
-## Ising 模型との対応
+- Mochizuki, A., Iwasa, Y., & Takeda, Y. (1996). A stochastic model for cell sorting and measuring cell–cell adhesion. *Journal of Theoretical Biology*, 179(2), 129–146. <https://doi.org/10.1006/jtbi.1996.0054>
+- PDF（手元）: `References/kawasaki_ising_cell_sorting/Mochizuki et al. 1996 - J. Theor. Biol_.pdf`
+- Steinberg, M. S. (1962). On the mechanism of tissue reconstruction by dissociated cells, I. Population kinetics, differential adhesiveness, and the absence of directed migration. *Proceedings of the National Academy of Sciences of the United States of America*, 48(9), 1577–1582. <https://doi.org/10.1073/pnas.48.9.1577>
+- Mochizuki, A., Wada, N., Ide, H., & Iwasa, Y. (1998). Cell-cell adhesion in limb-formation, estimated from photographs of cell sorting experiments based on a spatial stochastic model. *Developmental Dynamics*, 211(3), 204–214. <https://doi.org/10.1002/(SICI)1097-0177(199803)211:3%3C204::AID-AJA2%3E3.0.CO;2-L>
+
+## 数値計算スキーム
+
+[`kawasaki_ising_cell_sorting.py`](kawasaki_ising_cell_sorting.py) では連続時間過程を離散試行で近似する:
+
+- **1 試行**: 格子点 $(i,j)$ と 4 方向の 1 つを一様に選び、隣接ペアを作る（周期境界）。同色ペアなら何もしない。B–W ペアなら $n_B(B)$（相手 W を除く黒近傍数）から $\Delta E=A(n_W(B)-n_B(B))$、$n_W(B)=3-n_B(B)$ を計算し、一様乱数 $u\lt 2m/(1+e^{-\Delta E/m})$ なら交換する。既定 $m=0.5$ では $2m=1$ なので受理確率は $\min\bigl(1,\,2m/(1+e^{-\Delta E/m})\bigr)$ と同じ。
+- **時間単位**: 1 時間単位 $= L^2$ 回の試行（同色ペアの試行も数える）。既定で $L=100$、10 000 時間単位。
+- 各 $A/m$ は独立な乱数列（シード `RNG_SEED + i × 10007`）で、$A = (A/m)\cdot m$ として実行する。
+- 乱数は最大 `CHUNK_ATTEMPTS` 個ずつまとめて生成し、Numba があれば JIT カーネル `_kawasaki_batch_nb`（`KAWASAKI_USE_NUMBA=0` で純 Python）で逐次更新する。
+- スナップショットは対数間隔の時間単位（0, 1, 2, 5, 10, …, 5000, 7500, 10000）で中央クロップ $40\times40$ を記録し、$q_{B/B}$ と IBC は全格子で計算する。
+
+## パラメータ一覧
+
+モジュール定数（`main()` → `run_fig3()` の既定。環境変数で一部上書き可）。
+
+| 識別子 | 記号 | 既定値 | 単位 | 意味 |
+|--------|------|--------|------|------|
+| `LATTICE_SIZE` | $L$ | 100 | 格子 | 格子一辺（細胞数 $N=L^2$） |
+| `FRACTION_BLACK` | $r_B$ | 0.5 | — | 黒細胞比率 |
+| `MOTILITY` | $m$ | 0.5 | — | 運動性 |
+| `TIME_UNITS` | — | 10000 | 時間単位 | シミュレーション長（1 単位 $=L^2$ 試行） |
+| `A_OVER_M_VALUES` | $A/m$ | (−2, −1, 0, 0.6, 1.2, 2, 4, 6) | — | Fig. 3 各パネル (a)–(h) の差次接着性 |
+| `CROP_SIZE` | — | 40 | 格子 | 表示用中央クロップ |
+| `GIF_FPS` | — | 4 | fps | GIF のフレームレート |
+| `CHUNK_ATTEMPTS` | — | 2000000 | 回 | 乱数をまとめて生成する試行数 |
+| `RNG_SEED` | — | 42 | — | 乱数シード |
+
+短縮実行（`KAWASAKI_FIG3_QUICK=1`）は $L=40$、500 時間単位、クロップ 24。
+
+## 数理解析
+
+### Ising 模型との対応
 
 2 成分スピン $\sigma_i \in \{+1,-1\}$（$+1\leftrightarrow B$, $-1\leftrightarrow W$）の **スピン交換型 Ising** と同型。
 
-$\lambda_{BB}=\lambda_{WW}$ のとき、耦合定数 $J$ と $A=J$、温度 $k_BT = m$ の対応:
+$\lambda_{BB}=\lambda_{WW}$ のとき、結合定数 $J$ と $A=J$、温度 $k_BT = m$ の対応:
 
 $$
 \frac{A}{m} = \frac{J}{k_BT}.
@@ -92,9 +119,7 @@ $$
 
 近傍交換は Kawasaki dynamics（粒子数＝各スピン数保存）に相当。
 
----
-
-## 巨視的相転移（粗粒化セグリゲーション）
+### 巨視的相転移（粗粒化セグリゲーション）
 
 Appendix A より、系を $n$ 個の部分領域に分け、各領域の黒比率 $x_i$ で記述したとき、平衡確率の最尤配置は一様 $x_i=r_B$ **または** 領域間で密度が分離する配置。
 
@@ -106,19 +131,17 @@ r_B(1-r_B) \lessgtr \frac{m}{4A}
 \frac{A}{m} \lessgtr \frac{1}{4\,r_B(1-r_B)}.
 $$
 
-| $r_B$ | 臨界 $A/m$ |
+| $r_B$ | 臨界 $A/m=1/(4r_B(1-r_B))$ |
 |-------|-----------|
-| 0.1 | 25 |
-| 0.3 | 3.57 |
+| 0.1 | 2.78 |
+| 0.3 | 1.19 |
 | 0.5 | **1** |
 
 $r_B=0.5$ では $A/m \gtrsim 1$ で **粗粒化セグリゲーション**（黒優勢域と白優勢域への分離）が起こる。Fig. 3 でも $A/m \gtrsim 1$ で大きなクラスターが観察される。
 
----
+### ミクロ秩序変数
 
-## ミクロscopic 秩序変数
-
-### $q_{B/B}$（最近接相関）
+#### $q_{B/B}$（最近接相関）
 
 ランダムに選んだ黒細胞の近傍が黒である条件付き確率:
 
@@ -134,7 +157,7 @@ $$
 
 物理学では Bethe の **order of neighbors**、生態学では Lloyd の **mean crowding** に相当。
 
-### IBC（isolated black cells）
+#### IBC（isolated black cells）
 
 黒細胞のうち、黒近傍を 1 つも持たない個数。選別が進むほど IBC は減少。ペア近似:
 
@@ -142,11 +165,9 @@ $$
 \mathrm{IBC} \approx N\,r_B\,(1-q_{B/B})^{z}.
 $$
 
----
+### ペア近似による平衡解析
 
-## ペア近似による平衡解析
-
-### 局所密度の関係（Appendix B）
+#### 局所密度の関係（Appendix B）
 
 $r_B$ と $q_{B/B}$ から他の条件付き密度を表せる:
 
@@ -158,13 +179,15 @@ $$
 
 ダブレット密度は $r_{BB}+2r_{BW}+r_{WW}=1$。
 
-### 総接着と $q_{B/B}$
+#### 総接着と $q_{B/B}$
 
 式 (8):
 
 $$
-E = \frac{z}{2}\,N A\, r_B\, q_{B/B} + \text{（$q_{B/B}$ に依存しない項）}.
+E = \frac{z}{2}\,N A\, r_B\, q_{B/B} + \mathrm{const}.
 $$
+
+（const は $q_{B/B}$ に依存しない項。）
 
 平衡における $q_{B/B}$ の分布（式 9）:
 
@@ -175,7 +198,7 @@ $$
 
 $V(q_{B/B})$ はその $q_{B/B}$ を持つ配置数（2 次元では組合せ爆発のため実用上は 1 次元で厳密計算, Appendix C）。
 
-### 平衡条件 $\mathrm{d}q_{B/B}/\mathrm{d}t = 0$
+#### 平衡条件 $\mathrm{d}q_{B/B}/\mathrm{d}t = 0$
 
 B–W ボンド率 $2r_{BW}$。交換による $r_{BB}$ の期待変化率（式 10）:
 
@@ -195,19 +218,11 @@ $$
 
 この正の解 $q_{B/B}^*$ が Fig. 5 の理論曲線。**1 次元ではペア近似 ≈ 厳密解**（Fig. 6）。
 
----
+### 非平衡性と Fig. 3 の挙動
 
-## 非平衡性と Fig. 3 の挙動
+#### Fig. 3 のパラメータと観察
 
-### 数値スキーム（本リポジトリ）
-
-[`kawasaki_ising_cell_sorting.py`](kawasaki_ising_cell_sorting.py) では:
-
-- 格子 $100\times100$, $r_B=0.5$, $m=0.5$, **10 000 時間単位**
-- 1 時間単位 = $N^2$ 回のランダム近接ペア交換試行
-- 受理確率 $\min\!\bigl(1,\; 2m/(1+e^{-\Delta E/m})\bigr)$
-
-### Fig. 3 のパラメータと観察
+本実装の $q_{B/B}$ は `results/kawasaki_ising_cell_sorting_fig3.png` 各パネルの値（全格子で計算。表示は中央クロップ）。
 
 | パネル | $A/m$ | パターン | 論文 $q_{B/B}$ | 本実装 $q_{B/B}$ |
 |--------|-------|----------|----------------|-----------------|
@@ -217,17 +232,17 @@ $$
 | (g) | 4 | 大ドメイン | — | 0.917 |
 | (h) | 6 | ドメイン再細分化 | — | 0.866 |
 
-### 非単調性（$A/m$ が大きいとき）
+#### 非単調性（$A/m$ が大きいとき）
 
 平衡では $q_{B/B}^*$ は $A/m$ の増加関数だが、**有限時間のシミュレーション** では $A/m \gtrsim 2$ で
 
-1. 平衡への緩和が極めて遅い（Kawasaki 动力学の critical slowing down）
+1. 平衡への緩和が極めて遅い（Kawasaki 動力学の critical slowing down）
 2. 初期条件（ランダム vs 塊状）依存が残る
 3. **ランダム初期条件** では $q_{B/B}$ が平衡値より低く、クラスターサイズが再び小さくなる（Fig. 3 (f)→(h)）
 
 一方 **IBC** は $q_{B/B}$ より速く平衡に近づく（Fig. 4）。$A/m$ に対して単調減少しやすい。
 
-### 平衡 vs シミュレーションの目安
+#### 平衡 vs シミュレーションの目安
 
 | $A/m$ の範囲 | ペア近似 vs シミュレーション |
 |-------------|---------------------------|
@@ -235,35 +250,34 @@ $$
 | $1 \lesssim A/m \lesssim 2$ | おおむね一致 |
 | $A/m \gtrsim 2$ | 非平衡；$q_{B/B}$ は平衡予測から乖離 |
 
----
-
-## パラメータ一覧（Fig. 3）
-
-| 識別子 | 既定値 | 意味 |
-|--------|--------|------|
-| `LATTICE_SIZE` | 100 | 格子一辺 $N$ |
-| `FRACTION_BLACK` | 0.5 | $r_B$ |
-| `MOTILITY` | 0.5 | $m$ |
-| `TIME_UNITS` | 10 000 | シミュレーション時間単位数 |
-| `A_OVER_M_VALUES` | −2,…,6 | $A/m$（Fig. 3 各パネル） |
-| `CROP_SIZE` | 40 | 表示クロップ |
-| `RNG_SEED` | 42 | 乱数シード |
-
-環境変数: `KAWASAKI_FIG3_QUICK=1`（小格子・短時間）, `KAWASAKI_N`, `KAWASAKI_TIME`, `KAWASAKI_SEED`。
-
----
-
 ## 出力
 
-- `results/kawasaki_ising_cell_sorting_fig3.png` — Fig. 3 相当（8 パネル, $A/m$ スイープ）
+- `results/kawasaki_ising_cell_sorting_fig3.png` — Fig. 3 相当（8 パネル, $A/m$ スイープ。各パネルに $q_{B/B}$）
+- `results/kawasaki_ising_cell_sorting_am{値}.gif` — $A/m$ ごとの時系列 GIF（例: `am0p6` は $A/m=0.6$、`am_m2` は $A/m=-2$）
 
----
+## 実行
+
+```bash
+cd python/2_discrete_scheme/2_1_lattice_base/kawasaki_ising_cell_sorting
+python3 kawasaki_ising_cell_sorting.py
+```
+
+| 環境変数 | 既定 | 意味 |
+|----------|------|------|
+| `KAWASAKI_FIG3_QUICK` | 未設定 | `1` で短縮実行（$L=40$、500 時間単位、クロップ 24）。下の 3 変数より優先 |
+| `KAWASAKI_N` | 100 | 格子一辺 $L$ |
+| `KAWASAKI_TIME` | 10000 | 時間単位数 |
+| `KAWASAKI_CROP` | 40 | 表示クロップ |
+| `KAWASAKI_SEED` | 42 | 乱数シード |
+| `KAWASAKI_GIF_AM` | `A_OVER_M_VALUES` 全部 | GIF を作る $A/m$（カンマ区切り） |
+| `KAWASAKI_GIF_FPS` | 4 | GIF のフレームレート |
+| `KAWASAKI_USE_NUMBA` | `1` | Numba があれば交換試行を JIT（`0` で純 Python） |
 
 ## 関連モデル（Atlas 内）
 
 | モデル | 違い |
 |--------|------|
 | [Cellular Potts](../cellular_potts_cell_sorting/cellular_potts_cell_sorting.py) (Graner & Glazier 1992) | 界面エネルギー最小化・可変細胞形状 |
-| [Armstrong](../1_4_nonlocal_term/armstrong_2d/) (連続非局所) | PDE 型の非局所選別 |
+| [Armstrong](../../../1_continuous_scheme/1_4_nonlocal_term/armstrong/2d/) (連続非局所) | PDE 型の非局所選別 |
 
 Kawasaki–Ising モデルは **離散・格子・確率平衡** の最小構成として、$q_{B/B}$ と IBC により **$A/m$ を実験パターンから推定** する枠組みを与える（J. Theor. Biol. 1996; Dev. Dyn. 1998 への応用）。

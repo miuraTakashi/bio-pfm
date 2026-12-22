@@ -4,7 +4,7 @@ FitzHugh-Nagumo equation（移植元: Mathematica/0_ode/fitz_hugh_nagumo/FitzHug
 dv/dt = v - v^3/3 - w + I,  dw/dt = (v + a - b*w)/tau
 
 外部電流 I を変えると興奮 (Excitable) と振動 (Oscillatory) の
-2つのレジームが現れる。Hopf 分岐点は I ≈ 0.29 付近。
+2つのレジームが現れる。Hopf 分岐点は I ≈ 0.34 付近（v* < 0 の平衡点枝）。
 
 Excitable では、平衡点からの v の摂動が閾値を超えると大きな発火が起こり、
 閾値以下では小さな応答のみで定常点に戻る（両方を同じ図に重ねて表示）。
@@ -114,7 +114,7 @@ def main():
 
     fig.suptitle("FitzHugh-Nagumo: Excitable vs Oscillatory", fontsize=13)
     plt.tight_layout()
-    out = (Path(__file__).resolve().parent / "results" / "fitz_hugh_nagumo.png")
+    out = Path(__file__).resolve().parent / "results" / "fitz_hugh_nagumo.png"
     plt.savefig(out, dpi=150)
     plt.close()
     print(f"Saved {out}")

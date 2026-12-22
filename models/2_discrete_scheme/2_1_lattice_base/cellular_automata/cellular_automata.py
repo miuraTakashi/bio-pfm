@@ -86,7 +86,7 @@ def main():
         ax.axis("off")
 
     plt.tight_layout()
-    out = (Path(__file__).resolve().parent / "results" / "cellular_automata.png")
+    out = Path(__file__).resolve().parent / "results" / "cellular_automata.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out, dpi=100)
     plt.close()

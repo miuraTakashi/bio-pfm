@@ -1,0 +1,969 @@
+% !TEX program = lualatex
+% !TEX encoding = UTF-8
+%
+% コンパイル（LuaLaTeX + Japanese）:
+%   lualatex euler_bernoulli_buckling_notes.tex
+%   lualatex euler_bernoulli_buckling_notes.tex
+% Overleaf: Menu → Compiler を LuaLaTeX にし、本ファイルをメインにする。
+% 図 results/euler_bernoulli_buckling_hierarchy.png が同じ相対パスにあること。
+%
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{luatexja}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,patterns}
+\geometry{margin=25mm}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!40!black
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{定義}[section]
+\newtheorem{remark}{注意}[section]
+\theoremstyle{plain}
+\newtheorem{proposition}{命題}[section]
+\newtheorem{exercise}{演習}[section]
+
+\title{Euler--Bernoulli 軸方向座屈の\\4段階モデル：学部生向け解説}
+\author{Pattern Formation Model Atlas\\
+\texttt{euler\_bernoulli\_buckling}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+細い弾性棒（あるいは薄い管）を両端からゆっくり押しつぶすと、ある荷重を超えた瞬間から
+横方向に波打つ。これが\emph{座屈}（buckling）である。
+本ノートは、アトラスのスクリプト
+\texttt{euler\_bernoulli\_buckling.py}
+が実装する 1 次元・4 段階モデルを、
+大学学部の力学・微分方程式の知識だけで読めるように解説する。
+出発点は線形の Euler--Bernoulli 梁、
+次に基盤（Winkler）、成長による圧縮の飽和、
+最後に「無負荷形状」が現在のたわみに追いつく再編成（morphoelastic remodeling）
+を順に足していく。
+各段で「何が変わり、何が変わらないか」を線形安定性解析で確認し、
+数値計算の結果図の読み方までつなげる。
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{はじめに：何を説明したいのか}
+%==============================================================================
+
+\subsection{日常のイメージ}
+定規を両手でそっと押し込むと、ある力を超えたところで急に曲がる。
+この「押し続けると、突然横に逃げる」現象が座屈である。
+生物では、腸のしわ、植物の茎の曲がり、血管のねじれや波打ちなど、
+\emph{成長しながら余った長さをどこかに逃がす}過程で、似た現象が繰り返し現れる。
+
+本モデルが扱うのは、次のような状況である。
+
+\begin{itemize}[leftmargin=*]
+  \item 1 次元の「線」上に、横変位（たわみ）$h(x,t)$ がある。
+  \item 軸方向に圧縮力 $P$ が働くと、たわみが\emph{増幅}される。
+  \item 曲げ剛性 $EI$ は、曲がりすぎを\emph{抑える}。
+  \item 必要なら、周囲の柔らかい支持（基盤）や、成長・除荷も入れる。
+\end{itemize}
+
+\subsection{本ノートの方針}
+方程式をいきなり書かず、次の順で組み立てる。
+
+\begin{enumerate}[leftmargin=*]
+  \item Euler--Bernoulli 梁の局所モーメント・力の釣り合い（物理）
+  \item 定数圧縮の線形方程式と、フーリエモードの成長率（数学）
+  \item 段 1$\to$2$\to$3$\to$4 と、項を一つずつ足す（モデル階層）
+  \item FFT 半陰解法と図の読み方（数値）
+\end{enumerate}
+
+記号はアトラスの実装と揃える。長さの単位は $[\mathrm{mm}]$、時間は $[\mathrm{year}]$
+（生物・成長の時間尺度を想定したデモ用の選択で、力学そのものには本質的でない）。
+
+%==============================================================================
+\section{Euler--Bernoulli 梁の復習}
+%==============================================================================
+
+\subsection{何を近似しているか}
+細い棒の変形を扱う古典理論が Euler--Bernoulli 梁である。
+核心の近似は次の二つである。
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{平面断面の仮定}: 変形前に軸に垂直だった断面は、
+        変形後も平面のまま、変形した軸にほぼ垂直。
+  \item \textbf{小傾きの近似}: たわみ角が小さく、$|\partial_x h|\ll 1$。
+        このとき曲率はおよそ $\kappa\approx \partial_{xx}h$ と書ける。
+\end{enumerate}
+
+実装では、\emph{力のバランス式}では小傾きを使い、
+\emph{曲線の長さだけ}は $\sqrt{1+h_x^2}$ を残す（段 3・4）。
+これは「幾何の非線形は長さの勘定にだけ入れる」という、よくあるハイブリッドである。
+
+\subsection{力のモーメント（高校物理の復習）}
+梁の議論に入る前に、\emph{モーメント}を高校物理の言葉で押さえる。
+
+一点 O のまわりに、力 $\mathbf{F}$ が働くとする。
+O から力の作用点までの位置ベクトルを $\mathbf{r}$ とすると、
+力のモーメント（回転させる効果）は
+\begin{equation}
+  \boldsymbol{\tau}=\mathbf{r}\times\mathbf{F}
+\end{equation}
+である。大きさだけ書けば
+\begin{equation}
+\label{eq:momentHS}
+  \tau=r_{\perp}F=r F\sin\theta
+\end{equation}
+である。ここで $r_{\perp}$ は力の作用線までの\emph{腕の長さ}（垂線の長さ）、
+$\theta$ は $\mathbf{r}$ と $\mathbf{F}$ のなす角である（図~\ref{fig:momentHS}a）。
+単位は $[\mathrm{N\cdot m}]$（本ノートの mm 系なら $[\mathrm{N\cdot mm}]$）。
+
+直感は次のとおりである。
+\begin{itemize}[leftmargin=*]
+  \item 同じ力でも、支点から遠いほど回りやすい（ドアノブを端に付ける理由）。
+  \item 力を支点に向かって押しても回らない（$\sin\theta=0$）。
+  \item 剛体が回転しないとき、ある点のまわりのモーメントの和はゼロ
+        （力の釣り合いに加えて、\emph{モーメントの釣り合い}が必要）。
+\end{itemize}
+
+棒や梁では、断面に働く内部の力も「回そうとする効果」を持つ。
+その断面についての回転効果をまとめた量が\emph{曲げモーメント} $M$ である
+（図~\ref{fig:momentHS}b）。
+断面の上下で伸び・縮みの応力が逆向きに働き、対になって断面を曲げようとする、
+と考えてよい。単位はやはり力$\times$長さである。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+]
+  % (a) lever / moment of a force
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=north] at (2.3,3.5) {\textbf{(a)} 力のモーメント};
+    % pivot
+    \fill[gray!70] (1.0,1.0) circle (0.08);
+    \node[below] at (1.0,0.85) {O（支点）};
+    % rod
+    \draw[thick, blue!60!black] (1.0,1.0) -- (4.2,2.3);
+    % force downward at end
+    \draw[->, very thick, red!70!black] (4.2,2.3) -- (4.2,1.35)
+      node[midway, right] {$F$};
+    % r vector
+    \draw[->, thick, violet!70!black] (1.0,1.0) -- (4.05,2.22)
+      node[midway, above left] {$\mathbf{r}$};
+    % perpendicular arm
+    \draw[dashed, gray] (1.0,1.0) -- (1.0,2.3);
+    \draw[dashed, gray] (1.0,2.3) -- (4.2,2.3);
+    \draw[<->, teal!55!black, thick] (1.15,1.0) -- (1.15,2.3)
+      node[midway, left, font=\footnotesize] {$r_{\perp}$};
+    \node[font=\footnotesize] at (2.4,0.35)
+      {$\tau=r_{\perp}F$};
+  \end{scope}
+
+  % (b) bending moment on a beam section
+  \begin{scope}[shift={(6.0,0)}]
+    \node[anchor=north] at (2.5,3.5) {\textbf{(b)} 曲げモーメント};
+    % beam
+    \fill[blue!12] (0.3,1.15) rectangle (4.5,2.15);
+    \draw[thick, blue!60!black] (0.3,1.15) rectangle (4.5,2.15);
+    \draw[thick, blue!60!black] (0.3,1.65) -- (4.5,1.65);
+    \node[font=\footnotesize, blue!60!black] at (1.3,1.85) {中立面};
+    % cut face
+    \draw[orange!70!black, line width=1.2pt] (2.5,1.15) -- (2.5,2.15);
+    \node[orange!70!black, font=\footnotesize] at (2.5,2.45) {断面};
+    % stress arrows: tension top, compression bottom (for sagging)
+    \draw[->, thick, red!65!black] (2.55,2.00) -- (3.25,2.00);
+    \draw[->, thick, red!65!black] (2.55,1.85) -- (3.05,1.85);
+    \draw[->, thick, teal!55!black] (3.15,1.45) -- (2.55,1.45);
+    \draw[->, thick, teal!55!black] (3.35,1.30) -- (2.55,1.30);
+    \node[red!65!black, font=\footnotesize] at (3.9,2.00) {引張};
+    \node[teal!55!black, font=\footnotesize] at (3.9,1.30) {圧縮};
+    % curved M
+    \draw[->, very thick, violet!70!black]
+      (2.15,2.35) arc (110:250:0.35);
+    \node[violet!70!black] at (1.55,2.55) {$M$};
+    \node[font=\footnotesize] at (2.4,0.45)
+      {断面の応力が作る回転効果};
+  \end{scope}
+\end{tikzpicture}
+\caption{（a）支点 O まわりの力のモーメント $\tau=r_{\perp}F$。
+（b）梁断面に働く曲げモーメント $M$。上下で逆向きの軸応力が、
+断面を回そうとする（曲げようとする）効果を与える。}
+\label{fig:momentHS}
+\end{figure}
+
+\subsection{微小要素の局所釣り合い}
+区間 $[x,x+\mathrm{d}x]$ の微小要素を考える（図~\ref{fig:fbd}）。
+要素の左端に作用する量を
+\begin{itemize}[leftmargin=*]
+  \item 曲げモーメント $M(x)$
+        （前節の「断面を回す効果」。本ノートの符号では、
+        正の $M$ が正の曲率 $\partial_{xx}h$ と同じ向き）、
+  \item せん断力 $Q(x)$（断面を上下にずらす力。上向き正）、
+  \item 軸力は圧縮を正として一様な $P$（$P>0$）
+\end{itemize}
+と書き、要素に働く横方向の分布外力密度を $q(x)$（上向き正）とする。
+
+回転が加速しない（回転慣性を無視する）とき、
+微小要素についての\emph{モーメントの釣り合い}が成り立つ。
+左右の $M$ の差を、せん断 $Q$ が腕の長さ $\mathrm{d}x$ で受け持つ、と読むと
+\begin{equation}
+\label{eq:moment}
+  Q=-\partial_x M
+\end{equation}
+となる（$M=EI\partial_{xx}h$ とするときの古典的な符号）。
+高校物理流に言えば、「回そうとする $M$ の不均一を、力 $Q$ が打ち消す」関係である。
+
+次に\emph{横方向の力の釣り合い}を書く。
+軸力が一様でも、わずかに傾いた要素では軸力の向きが場所ごとに違う。
+小傾き線形化では、軸力の横成分の差が単位長さあたり $-P\,\partial_{xx}h$ となり、
+\begin{equation}
+\label{eq:force}
+  \partial_x Q-P\,\partial_{xx}h+q=0
+\end{equation}
+を得る。式 \eqref{eq:moment} を代入すると
+\begin{equation}
+\label{eq:local}
+  -\partial_{xx}M-P\,\partial_{xx}h+q=0.
+\end{equation}
+これが本ノート全体の出発点である（エネルギー変分は使わない）。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+  beam/.style={line width=1.1pt, blue!60!black},
+  force/.style={->, thick, red!70!black},
+  mom/.style={->, thick, violet!70!black},
+]
+  % axis
+  \draw[->] (-0.15,0.2) -- (5.2,0.2) node[right] {$x$};
+  \draw[->] (-0.15,0.2) -- (-0.15,2.55) node[above] {$h$};
+  % centerline (slightly curved, slope changes = curvature)
+  \draw[beam] (0.15,1.15) .. controls (1.5,1.75) and (3.1,0.65) .. (4.85,1.15);
+  % element highlight (thin strip along centerline)
+  \fill[orange!30, opacity=0.9]
+    (1.5,0.95) -- (1.5,1.65) -- (3.15,1.25) -- (3.15,0.55) -- cycle;
+  \draw[orange!70!black, thick]
+    (1.5,0.95) -- (1.5,1.65) -- (3.15,1.25) -- (3.15,0.55) -- cycle;
+  \draw[beam] (1.5,1.30) .. controls (2.1,1.45) and (2.6,0.95) .. (3.15,0.90);
+  \coordinate (L) at (1.5,1.30);
+  \coordinate (R) at (3.15,0.90);
+  % shears: force ON the element (both drawn in +h sense of the resultant Q)
+  \draw[force] ($(L)+(0,-0.65)$) -- ($(L)+(0,-0.05)$)
+    node[midway, left] {$Q$};
+  \draw[force] ($(R)+(0,-0.05)$) -- ($(R)+(0,0.55)$)
+    node[midway, right] {$Q+\mathrm{d}Q$};
+  % axial compression into the element
+  \draw[force] ($(L)+(-0.9,0.18)$) -- ($(L)+(-0.08,0.02)$)
+    node[midway, above] {$P$};
+  \draw[force] ($(R)+(0.9,-0.12)$) -- ($(R)+(0.08,0.0)$)
+    node[midway, above] {$P$};
+  % moments
+  \draw[mom] ($(L)+(-0.42,0.35)$) arc (100:260:0.30)
+    node[pos=0.55, left] {$M$};
+  \draw[mom] ($(R)+(0.42,0.28)$) arc (-80:80:0.30)
+    node[pos=0.5, right] {$M+\mathrm{d}M$};
+  % distributed load q (upward positive)
+  \foreach \x/\y in {1.75/1.25, 2.15/1.20, 2.55/1.05, 2.90/0.95} {
+    \draw[->, thick, green!50!black] (\x,\y) -- ++(0,0.55);
+  }
+  \node[green!50!black] at (2.35,2.0) {$q\,\mathrm{d}x$（上向き正）};
+  % dx brace
+  \draw[<->, gray] (1.5,-0.1) -- (3.15,-0.1)
+    node[midway, below] {$\mathrm{d}x$};
+  \node[orange!70!black] at (2.35,0.4) {微小要素};
+\end{tikzpicture}
+\caption{区間 $[x,x+\mathrm{d}x]$ の自由体図。
+せん断 $Q$（上向き正）、モーメント $M$、圧縮 $P$、分布外力 $q$。
+モーメント釣り合いから $Q=-\partial_x M$、
+横方向釣り合いから式 \eqref{eq:force} を得る。}
+\label{fig:fbd}
+\end{figure}
+
+\subsection{構成則とは何か}
+前節の釣り合い式 \eqref{eq:local} は、
+モーメント $M$・せん断 $Q$・外力 $q$ のあいだの関係だけを述べている。
+これだけでは $h$ の方程式にはならない。
+\emph{材料がどれだけ変形すると、どれだけの力・モーメントを返すか}
+という情報が足りないからである。
+
+その欠けた関係を与えるのが\emph{構成則}（constitutive relation）である。
+ばねの Hooke の法則
+\begin{equation}
+  F=kx
+\end{equation}
+が典型例で、「伸び $x$」と「力 $F$」を材料定数 $k$ で結ぶ。
+連続体では同様に、\emph{ひずみ}（変形の度合い）と\emph{応力}（単位面積あたりの力）を結ぶ。
+等方で線形な弾性体の一次元版が
+\begin{equation}
+\label{eq:hooke}
+  \sigma=E\,\varepsilon
+\end{equation}
+である。ここで $\varepsilon$ は軸方向ひずみ、$\sigma$ は軸方向応力、
+$E$ はヤング率（Young's modulus；$[\mathrm{N/mm^2}]$）である。
+$E$ が大きいほど、同じひずみに対して大きな応力が出る（硬い）。
+
+\subsection{曲げの構成則 $M=EI\partial_{xx}h$}
+棒を曲げると、中立面（長さが変わらない面）の外側の繊維は伸び、
+内側は縮む（図~\ref{fig:constitutive}a）。
+中立面から断面内の高さ $z$ の位置では、小変形で
+\begin{equation}
+\label{eq:epskappa}
+  \varepsilon(z)=-z\,\kappa,
+  \qquad
+  \kappa\approx\partial_{xx}h
+\end{equation}
+となる（符号は「正の曲率で $z>0$ 側が圧縮」とする本ノートの流儀）。
+式 \eqref{eq:hooke} より応力は $\sigma(z)=E\varepsilon(z)=-E z\kappa$ である。
+この応力を断面 $S$ でモーメントに換算する。
+断面二次モーメントを
+\begin{equation}
+  I=\int_S z^2\,dA
+\end{equation}
+とし、正の $M$ が正の曲率と同じ向きになるようモーメントを定義すると
+\begin{equation}
+\label{eq:Mkappa}
+  M=EI\,\kappa\approx EI\,\partial_{xx}h
+\end{equation}
+を得る（図~\ref{fig:constitutive}a）。
+積 $EI$ を曲げ剛性（flexural rigidity）と呼ぶ。
+$E$ は材料の硬さ、$I$ は断面の「厚みの効き方」である
+（同じ材料でも、厚い・幅の広い断面ほど $I$ が大きく、曲がりにくい）。
+
+\begin{remark}
+式 \eqref{eq:Mkappa} は「釣り合い」ではなく「材料の応答」である。
+ばね定数 $k$ を測るように、$EI$ も材料と断面で決まる定数（または既知の関数）として与える。
+\end{remark}
+
+\subsection{力密度としての曲げと圧縮}
+構成則 \eqref{eq:Mkappa} を局所釣り合い \eqref{eq:local} に代入すると
+\begin{equation}
+\label{eq:static}
+  EI\,\partial_{xxxx}h+P\,\partial_{xx}h=q.
+\end{equation}
+内部の曲げ・圧縮が要素に及ぼす横方向力密度を
+\begin{equation}
+\label{eq:fbendcomp}
+  f_{\mathrm{bend}}=-EI\,\partial_{xxxx}h,
+  \qquad
+  f_{\mathrm{comp}}=-P\,\partial_{xx}h
+\end{equation}
+と書けば、式 \eqref{eq:local} は
+$f_{\mathrm{bend}}+f_{\mathrm{comp}}+q=0$
+と同値である（図~\ref{fig:constitutive}b）。
+曲げは空間 4 階微分を生む。これがアトラスで
+「双調和項（biharmonic）」の階層に置かれる理由である。
+圧縮項は「すでに少し凹んでいる場所を、さらに押し広げる」不安定化項であり、
+$P$ が大きいほど強い。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+]
+  % ---- (a) bent beam + fiber strain ----
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=north] at (2.5,3.7) {\textbf{(a)} 曲げとひずみ};
+    % beam as thick curved band
+    \fill[blue!12]
+      (0.35,1.05) .. controls (1.4,2.55) and (3.4,2.55) .. (4.45,1.05)
+      -- (4.45,1.55) .. controls (3.4,3.05) and (1.4,3.05) .. (0.35,1.55)
+      -- cycle;
+    \draw[thick, blue!60!black]
+      (0.35,1.30) .. controls (1.4,2.80) and (3.4,2.80) .. (4.45,1.30);
+    % neutral axis label
+    \node[blue!60!black, font=\footnotesize] at (2.4,2.95) {中立面};
+    % outer fiber stretch / inner compress marks
+    \draw[->, thick, red!65!black] (3.55,2.55) -- (4.15,2.25);
+    \node[red!65!black, font=\footnotesize, align=left] at (4.55,2.55)
+      {外側:\\伸び $\varepsilon>0$};
+    \draw[->, thick, teal!55!black] (3.55,1.55) -- (3.05,1.35);
+    \node[teal!55!black, font=\footnotesize, align=left] at (2.0,1.05)
+      {内側: 縮み};
+    % curvature
+    \draw[violet!70!black, thick] (1.85,2.55) arc (210:330:0.7);
+    \node[violet!70!black, font=\footnotesize] at (1.15,2.15)
+      {$\kappa\approx\partial_{xx}h$};
+    \node[font=\footnotesize] at (2.4,0.45)
+      {$\varepsilon=-z\kappa,\quad \sigma=E\varepsilon,\quad M=EI\kappa$};
+  \end{scope}
+
+  % ---- (b) force densities on a mode ----
+  \begin{scope}[shift={(6.6,0)}]
+    \node[anchor=north] at (2.4,3.85) {\textbf{(b)} 力密度の向き};
+    \draw[->] (0.3,1.55) -- (4.5,1.55) node[right] {$x$};
+    \draw[->] (0.3,1.55) -- (0.3,3.25) node[above] {$h$};
+    % 峰 x=1.2, 谷 x=3.2
+    \draw[thick, blue!60!black, domain=0.4:4.15, samples=90]
+      plot (\x, {1.55+0.72*sin(90*(\x-0.2))});
+    % 力矢印（曲線の近傍だけ。軸下のラベル帯には入れない）
+    \draw[->, very thick, red!70!black] (1.2,2.35) -- (1.2,3.10);
+    \draw[->, very thick, red!70!black] (3.2,0.75) -- (3.2,0.25);
+    \draw[->, very thick, teal!60!black] (1.85,2.20) -- (1.85,1.80);
+    \draw[->, very thick, teal!60!black] (2.55,0.92) -- (2.55,1.32);
+    % 峰・谷は図の最下段（矢印・曲線の下）
+    \node[blue!60!black, font=\footnotesize] at (1.2, -0.05) {峰};
+    \node[blue!60!black, font=\footnotesize] at (3.2, -0.05) {谷};
+    % 凡例（図の上余白）
+    \node[teal!60!black, font=\footnotesize] at (3.3,3.35)
+      {$f_{\mathrm{bend}}$（平滑化）};
+    \node[red!70!black, font=\footnotesize] at (3.3,3.05)
+      {$f_{\mathrm{comp}}$（増幅）};
+  \end{scope}
+\end{tikzpicture}
+\caption{（a）曲げでは外側が伸び・内側が縮み、
+Hooke の法則 $\sigma=E\varepsilon$ を断面で積分すると $M=EI\kappa$ になる。
+（b）正弦的なたわみに対する力密度の模式図。
+圧縮 $f_{\mathrm{comp}}$ は振幅を増やし、曲げ $f_{\mathrm{bend}}$ は曲率をならす。}
+\label{fig:constitutive}
+\end{figure}
+
+\begin{remark}[エネルギーとの対応]
+上記の $f_{\mathrm{bend}}$ は、曲げエネルギー密度
+$\mathcal{E}_{\mathrm{bend}}=\tfrac{EI}{2}(\partial_{xx}h)^2$
+の変分からも同じ式が出る。本ノートでは局所釣り合いを主とし、
+エネルギーは検算用の同値表現とみなす。
+\end{remark}
+
+\subsection{オーバーダンプ近似}
+慣性 $m\partial_{tt}h$ を残すと波動・振動になる。
+生物組織や粘性の強い基盤の上では、しばしば慣性より粘性抵抗が支配的である。
+粘性抵抗を $-\mu\partial_t h$（上向き正の力密度）と書き、
+外力にこれを含めて
+$q=-\mu\partial_t h+f_{\mathrm{other}}$
+とする。式 \eqref{eq:fbendcomp} との釣り合い
+$f_{\mathrm{bend}}+f_{\mathrm{comp}}+q=0$
+から
+\begin{equation}
+  \mu\,\partial_t h
+  =-P\,\partial_{xx}h-EI\,\partial_{xxxx}h+f_{\mathrm{other}}
+\end{equation}
+という\emph{オーバーダンプ}（強い減衰）形になる。
+$\mu>0$ の単位は $[\mathrm{N\cdot year/mm^2}]$ である。
+時間発展は「合力の向きにゆっくり流れる」一階のダイナミクスである。
+
+\begin{remark}
+Abramian ら (2021) の論文は減衰振動を含むより一般の設定である。
+アトラス実装はそれを周期境界・オーバーダンプに簡略化したデモである。
+\end{remark}
+
+%==============================================================================
+\section{段 1：瞬間荷重の線形 Euler--Bernoulli}
+%==============================================================================
+
+\subsection{方程式}
+基盤なし、無負荷形状は平坦（$h_0=0$）、圧縮は定数 $P_0$ とする。
+\begin{equation}
+\label{eq:stage1}
+  \mu\,\partial_t h
+  =-P_0\,\partial_{xx}h-EI\,\partial_{xxxx}h.
+\end{equation}
+これが段 1 である。線形・定数係数なので、フーリエ解析が完全に効く。
+
+\subsection{モード分解と成長率}
+周期境界 $x\in[0,L)$ を仮定し、
+\begin{equation}
+  h(x,t)=\hat h_k(t)\,e^{ikx}+\mathrm{c.c.},
+  \qquad
+  k=\frac{2\pi n}{L}\ (n\in\mathbb{Z})
+\end{equation}
+を代入する（$\mathrm{c.c.}$ は複素共役）。
+$\partial_{xx}\mapsto -k^2$、$\partial_{xxxx}\mapsto k^4$ なので
+\begin{equation}
+\label{eq:sigma1}
+  \mu\,\dot{\hat h}_k
+  =\bigl(P_0 k^2-EI k^4\bigr)\hat h_k.
+\end{equation}
+したがって振幅は $\hat h_k(t)=\hat h_k(0)\,e^{\sigma(k)t}$ で、成長率は
+\begin{equation}
+\label{eq:sigma1def}
+  \sigma(k)=\frac{1}{\mu}\bigl(P_0 k^2-EI k^4\bigr).
+\end{equation}
+
+\begin{proposition}[段 1 の線形安定性]
+$k\neq 0$ に対し $\sigma(k)>0$ となる必要十分条件は
+\begin{equation}
+  0<k^2<\frac{P_0}{EI}
+\end{equation}
+である。最も速く育つ波数は
+\begin{equation}
+\label{eq:kmax1}
+  k_{\max}^2=\frac{P_0}{2EI},
+  \qquad
+  \sigma_{\max}=\frac{P_0^2}{4EI\mu}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+$\sigma(k)=(1/\mu)k^2(P_0-EI k^2)$。
+$k^2>0$ のとき括弧が正なら成長。
+$u=k^2$ とおいて $f(u)=P_0 u-EI u^2$ を最大化すると $u=P_0/(2EI)$。
+\end{proof}
+
+\subsection{古典的 Euler 座屈との関係}
+有限長・両端支持の棒では、最低次モード $k=\pi/L$ に対する臨界圧縮が
+有名な Euler 荷重 $P_E=\pi^2 EI/L^2$ である。
+周期境界・連続スペクトルの設定では「領域全体の最低 $k$」が
+$2\pi/L$ になり、基盤なしでは長波長ほど不安定になりやすい。
+段 1 は「定数圧縮の下で、ノイズから波が指数成長する」デモであり、
+振幅を有限に止める非線形はない。
+
+\begin{remark}[実装での $P_0$ の決め方]
+コードは、純粋梁の $\sigma_{\max}\,t_{\mathrm{end}}=\texttt{TARGET\_EFOLDS}$（既定 11）
+となるよう $P_0=\sqrt{4EI\mu\,\sigma_{\max}}$ を選ぶ。
+終端振幅が数 mm 程度になるよう調整したデモ用の規則である。
+\end{remark}
+
+%==============================================================================
+\section{段 2：Winkler 基盤を足す}
+%==============================================================================
+
+\subsection{方程式}
+周囲の柔らかい支持を、変位に比例する復元力 $-k_s h$ で表す
+（Winkler 基盤；図~\ref{fig:winkler}）。
+イメージは「梁の下に独立したばねがびっしり並んでいる」模型である。
+各点のばねは隣とつながず、その直上のたわみ $h$ だけに反応する。
+上向き正の力密度としては
+\begin{equation}
+  f_{\mathrm{found}}=-k_s h
+\end{equation}
+である（$h>0$ なら下向きに引き戻す）。段 1 にこれを足すと
+\begin{equation}
+\label{eq:stage2}
+  \mu\,\partial_t h
+  =-P_0\,\partial_{xx}h-EI\,\partial_{xxxx}h-k_s h.
+\end{equation}
+$k_s$ の単位は $[\mathrm{N/mm^3}]$ である
+（力密度 $[\mathrm{N/mm^2}]$ を変位 $[\mathrm{mm}]$ で割ったもの）。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+  beam/.style={line width=1.2pt, blue!60!black},
+]
+  % ground
+  \fill[brown!18] (0,-0.35) rectangle (7.6,0.25);
+  \draw[brown!55!black] (0,0.25) -- (7.6,0.25);
+  \foreach \x in {0.1,0.4,...,7.4} {
+    \draw[brown!40!black, thin] (\x,0.25) -- ++(0.2,-0.25);
+  }
+  \node[brown!50!black, font=\footnotesize] at (3.8,-0.2) {基盤};
+
+  % springs at x = 0.6,1.2,...,7.0 ; h = 1.0+0.7*sin(90*(x-0.6))
+  % peak x=1.6 (h=1.7), trough x=3.6 (h=0.3), peak x=5.6 (h=1.7)
+  \foreach \x in {0.6,1.2,1.6,2.2,2.8,3.6,4.4,5.0,5.6,6.2,7.0} {
+    \pgfmathsetmacro{\hy}{1.0+0.7*sin(90*(\x-0.6))}
+    \draw[teal!55!black, thick]
+      (\x,0.25)
+      -- ++(0.00,0.06)
+      -- ++(0.10,0.06) -- ++(-0.20,0.06)
+      -- ++(0.20,0.06) -- ++(-0.20,0.06)
+      -- ++(0.20,0.06) -- ++(-0.10,0.06)
+      -- (\x,\hy);
+  }
+  % beam
+  \draw[beam, domain=0.4:7.2, samples=100]
+    plot (\x, {1.0+0.7*sin(90*(\x-0.6))});
+  \node[blue!60!black, font=\footnotesize] at (0.55,1.85) {$h(x)$};
+  \node[teal!50!black, font=\footnotesize] at (0.85,0.7) {ばね};
+
+  % restoring forces at peak / trough
+  \draw[->, very thick, red!70!black] (1.6,1.78) -- (1.6,1.15);
+  \draw[->, very thick, red!70!black] (3.6,0.22) -- (3.6,0.85);
+  \draw[->, very thick, red!70!black] (5.6,1.78) -- (5.6,1.15);
+  \node[red!70!black, align=center, font=\footnotesize] at (8.55,1.55)
+    {$f_{\mathrm{found}}=-k_s h$\\[-1pt]
+     {\scriptsize 変位と逆向き}};
+
+  \node[blue!60!black, font=\footnotesize] at (1.6,-0.7) {峰：押し下げ};
+  \node[blue!60!black, font=\footnotesize] at (3.6,-0.7) {谷：押し上げ};
+\end{tikzpicture}
+\caption{Winkler 基盤の模式図。
+梁の下の独立ばねが、局所変位 $h$ に比例する復元力 $-k_s h$ を与える。
+峰では下向き、谷では上向きに働き、長波長の大きな押し込みほど高くつく。}
+\label{fig:winkler}
+\end{figure}
+
+\subsection{成長率の変化}
+同様にモード展開すると
+\begin{equation}
+\label{eq:sigma2}
+  \sigma(k)=\frac{1}{\mu}\bigl(P_0 k^2-EI k^4-k_s\bigr).
+\end{equation}
+一様な $k_s$ は、\emph{すべてのモードの成長率から定数 $k_s/\mu$ を引く}。
+
+\begin{proposition}[臨界荷重と特徴波数]
+$\max_k\sigma(k)=0$ となる最小の圧縮（onset）は
+\begin{equation}
+\label{eq:Pc}
+  P_c=2\sqrt{EI\,k_s},
+\end{equation}
+そのときの波数は
+\begin{equation}
+\label{eq:kstar}
+  k_*=\bigl(k_s/EI\bigr)^{1/4}.
+\end{equation}
+ステップ荷重 $P_0$ を固定して最速成長する波数は、段 1 と同じ
+$k_{\max}^2=P_0/(2EI)$ である（$k_s$ は $\sigma$ を上下にずらすだけ）。
+\end{proposition}
+
+\begin{proof}
+$g(u)=P_0 u-EI u^2-k_s$（$u=k^2$）。
+$\partial_u g=P_0-2EI u=0\Rightarrow u=P_0/(2EI)$。
+onset では $\max g=0$。$P$ を変数と見ると
+$\max_u(Pu-EI u^2)=P^2/(4EI)$ なので
+$P^2/(4EI)=k_s\Rightarrow P_c=2\sqrt{EI k_s}$。
+そのときの $u=\sqrt{k_s/EI}$。
+\end{proof}
+
+\subsection{直感}
+基盤があると、長波長（ほぼ平行移動に近いたわみ）は高くつく。
+曲げは短波長を嫌い、圧縮は中間波長を好む。
+三つの効果のバランスが $k_*$ を選ぶ。
+段 2 では荷重が一定のままなので、不安定なら振幅はやはり指数成長する。
+パターン波長がはっきり「選ばれる」様子が見やすいのは、
+荷重が臨界をゆっくり横切る段 3 である。
+
+%==============================================================================
+\section{段 3：成長と、曲線長による圧縮の飽和}
+%==============================================================================
+
+\subsection{物理的な設定}
+投影長（両端の距離）$L$ を固定したまま、棒の「余った長さ」$\Delta L$ を
+時間とともに増やす。
+\begin{equation}
+  \Delta L(t)=\nu t
+\end{equation}
+（$\nu$ は伸長速度）。たわみがなければ、余長はそのまま圧縮ひずみになる。
+たわむと、曲線に沿った長さ
+\begin{equation}
+  L_{\mathrm{arc}}=\int_0^L\sqrt{1+(\partial_x h)^2}\,dx
+\end{equation}
+が増え、余長の一部を「波の振幅」として吸収する。
+
+軸剛性を $ES$（$S$ は断面積）とし、無負荷の基準長が投影長 $L$ のとき
+\begin{equation}
+\label{eq:Pstage3}
+  P(t)=\frac{ES}{L}\Bigl(\Delta L(t)-\bigl(L_{\mathrm{arc}}-L\bigr)\Bigr)
+\end{equation}
+とおく。傾きが小さい極限では
+\begin{equation}
+  L_{\mathrm{arc}}-L\approx\frac12\int_0^L(\partial_x h)^2\,dx
+\end{equation}
+である。たわみのない仮想荷重
+\begin{equation}
+  \bar P(t)=\frac{ES}{L}\Delta L(t)
+\end{equation}
+も図に重ねて描く。
+
+横変位の方程式は段 2 と同じ形で、$P_0$ を $P(t)$ に置き換えたものになる。
+\begin{equation}
+\label{eq:stage3}
+  \mu\,\partial_t h
+  =-P(t)\,\partial_{xx}h-EI\,\partial_{xxxx}h-k_s h.
+\end{equation}
+
+\subsection{何が新しいか}
+\begin{itemize}[leftmargin=*]
+  \item $P(t)$ は\emph{未知の関数}で、$h$ に依存する（大域的・非局所的なフィードバック）。
+  \item $L_{\mathrm{arc}}$ が増えると $P$ が下がるので、無限成長が抑えられ、
+        有限振幅の座屈パターンに落ち着きうる。
+  \item 荷重が $P_c$ を下からゆっくり超えると、onset の波数 $k_*$ が選ばれやすい。
+\end{itemize}
+
+\begin{remark}
+$P$ の式の弧長フィードバックは、Abramian らの論文そのものではなく、
+階層デモのための拡張である（アトラスの md にも明記）。
+\end{remark}
+
+%==============================================================================
+\section{段 4：無負荷形状 $h_0$ の再編成}
+%==============================================================================
+
+\subsection{ねらい}
+ゴムの棒を曲げて手を離すと、ほぼ元に戻る（弾性）。
+一方、成長する生物組織では、「今の曲がり」が時間とともに
+\emph{新しい自然な形}として記憶されることがある。
+段 4 はその最小モデルである。金属の降伏や塑性ヒンジとは別系統で、
+文献では morphoelastic remodeling（形態弾性の再編成）と呼ばれる。
+
+\subsection{方程式}
+無負荷形状を $h_0(x,t)$ とする。曲げと基盤は「現在の形と自然な形の差」に働く。
+\begin{equation}
+\label{eq:stage4h}
+  \mu\,\partial_t h
+  =-P(t)\,\partial_{xx}h
+  -EI\,\partial_{xxxx}(h-h_0)
+  -k_s(h-h_0).
+\end{equation}
+$h_0$ 自身は、現在の $h$ へ緩和する。
+\begin{equation}
+\label{eq:stage4h0}
+  \partial_t h_0=\frac{1}{\tau_p}(h-h_0).
+\end{equation}
+$\tau_p$ が再編成の時定数である。$\tau_p\to\infty$ なら $h_0$ は動かず、弾性に戻る。
+
+軸力の基準長さは、平坦な投影長ではなく、無負荷形状の曲線長
+\begin{equation}
+  L_0=\int_0^L\sqrt{1+(\partial_x h_0)^2}\,dx
+\end{equation}
+にとる。$h_0=0$ なら $L_0=L$ で段 3 に一致する。
+\begin{equation}
+  P(t)=\frac{ES}{L_0}\Bigl(\Delta L(t)-\bigl(L_{\mathrm{arc}}(h)-L_0\bigr)\Bigr)
+  \quad(t<t_{\mathrm{release}}).
+\end{equation}
+時刻 $t_{\mathrm{release}}$ 以降は除荷して $P=0$ とする。
+
+\subsection{除荷後に何が残るか}
+$P=0$ の平衡は $h=h_0$ である（差がゼロなら曲げも基盤もゼロ）。
+したがって、
+
+\begin{itemize}[leftmargin=*]
+  \item $h_0$ が座屈形状に追いついていれば、除荷後も波が\emph{残る}。
+  \item $h_0\equiv 0$ のまま（$\tau_p=\infty$）なら、除荷後は平坦へ\emph{戻る}。
+\end{itemize}
+これが段 4 の図で、$h_0$ と「弾性除荷」の曲線を重ねる理由である。
+
+\begin{remark}[固有曲率との関係]
+小傾きでは $\kappa\approx\partial_{xx}h$、$\kappa_0\approx\partial_{xx}h_0$。
+式 \eqref{eq:stage4h0} は
+$\partial_t\kappa_0\approx(\kappa-\kappa_0)/\tau_p$
+となり、Goldstein \& Goriely (2006) や Moulton ら (2013) の
+固有曲率緩和 $\dot{\hat\kappa}=\eta(\kappa-\hat\kappa)$ の一次元・小傾き版である。
+\end{remark}
+
+弾性ひずみを $e=h-h_0$ と書くと、
+\begin{equation}
+  \partial_t e=\partial_t h-\frac{e}{\tau_p}
+\end{equation}
+であり、曲げ・基盤は $e$ に比例する。$e$ は Maxwell 型に減衰する。
+
+%==============================================================================
+\section{4 段のまとめ表}
+%==============================================================================
+
+\begin{table}[htbp]
+\centering
+\caption{各段で有効な項。前段に一つだけ足す。}
+\label{tab:hierarchy}
+\begin{tabular}{@{}llll@{}}
+\toprule
+段 & 追加したもの & $P$ & $h_0$ \\
+\midrule
+1 & （基本）線形梁 & 定数 $P_0$ & $0$ \\
+2 & Winkler $k_s$ & 定数 $P_0$ & $0$ \\
+3 & 成長＋弧長フィードバック & 式 \eqref{eq:Pstage3} & $0$ \\
+4 & 再編成 $\tau_p$、除荷 & $L_0$ 基準、$t\ge t_{\mathrm{release}}$ で $0$ & 緩和 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+横変位の一般形は常に
+\begin{equation}
+  \mu\,\partial_t h
+  =-P\,\partial_{xx}h
+  -EI\,\partial_{xxxx}(h-h_0)
+  -k_s(h-h_0)
+\end{equation}
+である。段 1--3 は $h_0=0$ の特別な場合にすぎない。
+
+%==============================================================================
+\section{数値計算法（FFT 半陰式）}
+%==============================================================================
+
+\subsection{なぜスペクトル法か}
+周期境界で定数係数の線形空間作用素
+（$\partial_{xx}$、$\partial_{xxxx}$）は、フーリエ空間で掛け算になる。
+アトラスの他の半陰式モデルと同じ思想である。
+
+\subsection{更新式}
+時刻 $t_n=n\Delta t$ で $P^n=P(t_n)$ と $h_0^n$ を既知とし、$h^{n+1}$ を陰的に解く。
+角波数 $k$ について
+\begin{equation}
+\label{eq:semi}
+  \hat h^{n+1}
+  =\frac{
+    \hat h^{n}+(\Delta t/\mu)\,(EI k^4+k_s)\,\hat h_0^{n}
+  }{
+    1+(\Delta t/\mu)\,(EI k^4+k_s-P^n k^2)
+  }.
+\end{equation}
+$h_0=0$ なら分子の第二項が消え、従来の線形半陰式に戻る。
+その後 $h_0$ を陰的に緩和する。
+\begin{equation}
+  h_0^{n+1}
+  =\frac{h_0^n+(\Delta t/\tau_p)\,h^{n+1}}{1+\Delta t/\tau_p}.
+\end{equation}
+
+\begin{remark}
+圧縮項 $-P\partial_{xx}h$ は成長を生むので、完全陰にすると分母が小さくなりうる。
+実装では $P$ を時刻 $n$ で凍結する半陰式とし、
+$\Delta t\,\sigma$ が大きくなりすぎないよう $P_0$ 側でも制限をかけている。
+\end{remark}
+
+\subsection{主な既定パラメータ（デモ）}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+記号 & 意味 & 既定 \\
+\midrule
+$L$ & 領域長 & $100\,\mathrm{mm}$ \\
+$N$ & 格子点数 & $1000$ \\
+$\Delta t$ & 時間刻み & $0.05\,\mathrm{year}$ \\
+$t_{\mathrm{end}}$ & 終了時刻 & $60\,\mathrm{year}$ \\
+$k_s$ & 基盤剛性 & $0.001\,\mathrm{N/mm^3}$ \\
+$\nu$ & 伸長速度 & $0.612\,\mathrm{mm/year}$ \\
+$\tau_p$ & 再編成時定数 & $2\,\mathrm{year}$ \\
+$t_{\mathrm{release}}$ & 除荷時刻 & $52\,\mathrm{year}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+管断面の幾何（内半径・壁厚）から $I$ と $S$ を計算し、$E=1\,\mathrm{N/mm^2}$ などと組み合わせて $EI$、$ES$ を得る。詳細はソース先頭を参照。
+
+%==============================================================================
+\section{計算結果の読み方}
+%==============================================================================
+
+スクリプトを実行すると、主に次の図が出る。
+
+\begin{itemize}[leftmargin=*]
+  \item \texttt{results/euler\_bernoulli\_buckling\_hierarchy.png}
+        --- 4 段を縦に並べた比較図
+  \item \texttt{results/euler\_bernoulli\_buckling.png}
+        --- 段 3 の拡大
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{results/euler_bernoulli_buckling_hierarchy.png}
+\caption{4 段階層の数値結果。各行が一段。左：時空図 $h(x,t)$（下が $t=0$）。
+中：いくつかの時刻の断面。右：荷重 $P(t)$（破線はたわみなしの $\bar P$）。
+段 4 の破線は除荷時刻。}
+\label{fig:hierarchy}
+\end{figure}
+
+\subsection{段ごとの見どころ}
+\begin{description}[style=nextline,leftmargin=0pt]
+  \item[段 1]
+    定数圧縮。ノイズから波が指数成長し、振幅は止まりにくい。
+  \item[段 2]
+    同じ $P_0$ でも $k_s$ が全モードを安定側へずらすため、振幅は段 1 より小さい。
+  \item[段 3]
+    $\bar P$ は単調増。実際の $P$ は座屈が発達すると頭打ち・低下し、
+    有限振幅の規則的な波が残る。
+  \item[段 4]
+    再編成で $h_0$ が $h$ に近づく。$t_{\mathrm{release}}$ で $P=0$ にしても波が残り、
+    弾性対照（$h_0=0$）は平坦に戻る。
+\end{description}
+
+%==============================================================================
+\section{よくある質問}
+%==============================================================================
+
+\paragraph{$h$ の符号は？}
+上下の区別は線形理論では対称である。図の符号は初期ノイズの偶然で決まる。
+
+\paragraph{なぜ時間が「年」なのか？}
+成長・再編成のデモとして長い時間尺度を選んでいる。
+$\mu$ や $\nu$、$\tau_p$ をまとめ直せば、別の単位系にも読み替えられる。
+
+\paragraph{金属塑性と何が違うのか？}
+金属の塑性は応力が降伏曲面を超えたときの不可逆変形である。
+ここでの $h_0$ は「自然な形が現在の形へ緩和する」モデルで、
+閾値条件を持たない。用語が紛らわしいので、コードコメントの
+「塑性」は morphoelastic remodeling の意味で読むこと。
+
+\paragraph{Swift--Hohenberg と似ている？}
+同じ階層に置かれる Swift--Hohenberg 方程式も
+$(\partial_{xx}+k_0^2)^2$ 型の 4 階項で波長選択をする。
+ただし SH は位相場・パターン形成の標準形で、
+梁の軸圧縮という力学的導出とはストーリーが異なる。
+
+%==============================================================================
+\section{理解度チェック}
+%==============================================================================
+
+\begin{exercise}
+式 \eqref{eq:sigma1def} から $\sigma_{\max}$ と $k_{\max}$ を自分で導け。
+\end{exercise}
+
+\begin{exercise}
+段 2 で $P_0=P_c$ のとき、$\sigma(k)$ のグラフ（横軸 $k^2$）を描け。
+最大値がちょうど 0 になることを確認せよ。
+\end{exercise}
+
+\begin{exercise}
+小傾き近似 $L_{\mathrm{arc}}-L\approx\tfrac12\int h_x^2\,dx$ を、
+$\sqrt{1+u}=1+u/2+O(u^2)$（$u=h_x^2$）から導け。
+\end{exercise}
+
+\begin{exercise}
+段 4 で $P=0$、定常（$\partial_t=0$）とする。
+$h=h_0$ が解であることを示せ。また $h_0=0$ 固定なら $h=0$ のみ安定であることを、
+線形化 $\sigma(k)=-(EI k^4+k_s)/\mu<0$ から説明せよ。
+\end{exercise}
+
+\begin{exercise}
+（発展）周期境界ではなく両端単純支持 $h=\partial_{xx}h=0$ on $x=0,L$
+のとき、基盤なしの臨界荷重が $P_E=\pi^2 EI/L^2$ になることを示せ。
+\end{exercise}
+
+%==============================================================================
+\section{文献とコード}
+%==============================================================================
+
+\begin{itemize}[leftmargin=*]
+  \item Abramian, A.~K.\ et al.\ (2021).
+    Dynamics and buckling loads for a vibrating damped Euler--Bernoulli beam
+    connected to an inhomogeneous foundation.
+    \textit{Archive of Applied Mechanics} \textbf{91}, 1291--1308.
+  \item Goldstein, R.~E.\ \& Goriely, A.\ (2006).
+    Dynamic buckling of morphoelastic filaments.
+    \textit{Physical Review E} \textbf{74}, 010901.
+  \item Moulton, D.~E., Lessinnes, T.\ \& Goriely, A.\ (2013).
+    Morphoelastic rods. Part~I.
+    \textit{Journal of the Mechanics and Physics of Solids} \textbf{61}, 398--427.
+\end{itemize}
+
+文献 PDF はリポジトリルートの \texttt{References/euler\_bernoulli\_buckling/}
+（git 管理外）、実装は
+\texttt{euler\_bernoulli\_buckling.py}、要約は
+\texttt{euler\_bernoulli\_buckling.md}
+を併読するとよい。
+
+\begin{verbatim}
+cd python/1_continuous_scheme/1_3_biharmonic_term/euler_bernoulli_buckling
+python3 euler_bernoulli_buckling.py
+# 短縮: EULER_BUCKLING_STEPS=200 python3 euler_bernoulli_buckling.py
+\end{verbatim}
+
+%==============================================================================
+\section*{まとめ}
+%==============================================================================
+
+\begin{enumerate}[leftmargin=*]
+  \item 座屈は「圧縮がたわみを増やし、曲げが短波長を抑え、基盤が長波長を抑える」競争である。
+  \item 段 1--2 は線形で、振幅は原理的に指数成長する。
+  \item 段 3 の弧長フィードバックが、成長駆動の圧縮を有限振幅で飽和させる。
+  \item 段 4 の $h_0$ 緩和は、除荷後も形が残る（形態弾性）。弾性対照は戻る。
+  \item 数値は周期 FFT の半陰式で、アトラスの他モデルと同じ流儀である。
+\end{enumerate}
+
+\end{document}

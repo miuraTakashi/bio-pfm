@@ -7,6 +7,11 @@ L-system — 再帰的分枝構造（Mathematica/2_discrete_scheme/2_3_edge_base
 """
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path as _Path
+
+_HERE = _Path(__file__).resolve().parent
+_RESULTS = _HERE / "results"
+_RESULTS.mkdir(exist_ok=True)
 from matplotlib.collections import LineCollection
 
 
@@ -157,7 +162,7 @@ def main():
 
     fig.suptitle(f"L-system — Branching Variations ({n_gen} generations)", fontsize=14)
     plt.tight_layout()
-    plt.savefig("results/l_system.png", dpi=150)
+    plt.savefig(_RESULTS / "l_system.png", dpi=150)
     plt.close()
     print("Saved l_system.png")
 
@@ -181,7 +186,7 @@ def main():
     ax.grid(True, which="both", alpha=0.3)
     ax.legend(frameon=False, fontsize=8)
     plt.tight_layout()
-    plt.savefig("results/l_system_thickness_count_loglog.png", dpi=150)
+    plt.savefig(_RESULTS / "l_system_thickness_count_loglog.png", dpi=150)
     plt.close()
     print("Saved l_system_thickness_count_loglog.png")
 

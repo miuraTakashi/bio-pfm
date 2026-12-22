@@ -6,7 +6,7 @@ KPZ 方程式（Kardar-Parisi-Zhang）— 非線形確率的表面成長
   ∂h/∂t = ν * ∂²h/∂x² + (λ/2) * (∂h/∂x)² + η(x,t)
 
 パラメータ: dx=0.01, ν=du=0.1, dt=dx²/ν/4, noiseAmp=0.000002, λ=2, domain=10
-周期境界条件。分散（Variance）の時間発展で KPZ スケーリング則を確認する。
+周期境界条件。固定格子のノイズ規約で界面粗化を示す。単一実現の傾きは普遍指数の検証ではない。
 
 出力:
   kpz.png — カイモグラフ・時刻別プロファイル・平均高さの進行、分散・スケーリング
@@ -28,6 +28,7 @@ for _d in Path(__file__).resolve().parents:
 else:
     raise ImportError("atlas_plotting.py not found above " + str(__file__))
 import atlas_plotting as ap
+from atlas_runtime import output_path, require_finite, write_run_metadata
 
 
 def simulate_kpz(
@@ -38,6 +39,8 @@ def simulate_kpz(
     n_steps: int = 10000,
     n_saves: int = 50,
     seed: int = 42,
+    dx: float = 0.01,
+    dt: float | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float, float]:
     """
     KPZ 方程式シミュレーション。
@@ -47,10 +50,17 @@ def simulate_kpz(
     times, variances, h_final, history, dx, L
     history : (n_records, n) 記録された h(x)（t=0 含む）
     """
+    if D <= 0 or domain_size <= 0 or dx <= 0 or noise_amp < 0:
+        raise ValueError("D, domain_size, dx must be positive and noise_amp nonnegative")
+    if n_steps < 0 or n_saves < 1:
+        raise ValueError("invalid step or save count")
     rng = np.random.default_rng(seed)
-    dx = 0.01
-    dt = dx**2 / D / 4.0
+    dt = dx**2 / D / 4.0 if dt is None else dt
+    if not 0 < dt <= dx**2 / (2 * D):
+        raise ValueError("dt violates the explicit diffusion CFL condition")
     n = int(round(domain_size / dx))
+    if n < 3 or not np.isclose(n * dx, domain_size, rtol=1e-9, atol=1e-12):
+        raise ValueError("domain_size must be divisible by dx, with at least three grid points")
     L = n * dx
 
     h = np.zeros(n)
@@ -66,7 +76,9 @@ def simulate_kpz(
         eta = noise_amp / np.sqrt(dt) * rng.uniform(-1, 1, n)
         h = h + dt * (D * lap + nonlinear + eta)
 
-        if (step + 1) % save_every == 0:
+        if (step + 1) % save_every == 0 or step + 1 == n_steps:
+            require_finite("kpz", step + 1, dict(D=D, lam=lam, noise_amp=noise_amp,
+                           dx=dx, dt=dt, seed=seed), h=h)
             variances.append(float(np.var(h)))
             times.append((step + 1) * dt)
             history.append(h.copy())
@@ -98,7 +110,9 @@ def main() -> None:
     n_steps = 3000 if quick else 10000
     n_saves = 30 if quick else 50
 
-    times, variances, h_final, history, dx, L = simulate_kpz(n_steps=n_steps, n_saves=n_saves)
+    parameters = dict(domain_size=10.0, D=0.1, lam=2.0, noise_amp=0.000002,
+                      n_steps=n_steps, n_saves=n_saves, seed=42, dx=0.01)
+    times, variances, h_final, history, dx, L = simulate_kpz(**parameters)
     x = np.arange(history.shape[1], dtype=np.float64) * dx
     t_max = float(times[-1]) if times.size else 0.0
     mean_h = history.mean(axis=1)
@@ -186,9 +200,14 @@ def main() -> None:
         rf"KPZ equation ($\nu=0.1$, $\lambda=2$, noiseAmp$=2\times10^{{-6}}$, $L={L:g}$)",
         fontsize=12,
     )
-    out_path = (Path(__file__).resolve().parent / "results" / "kpz.png")
+    out_path = output_path(__file__, "kpz.png", quick=quick)
     fig.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close(fig)
+    data_path = out_path.with_suffix(".npz")
+    np.savez_compressed(data_path, times=times, variances=variances, history=history)
+    write_run_metadata(out_path.with_suffix(".json"), model="kpz",
+                       parameters={**parameters, "dt": dx**2 / parameters["D"] / 4, "t_end": t_max},
+                       mode="quick" if quick else "full", outputs=[out_path.name, data_path.name])
     print(f"Saved {out_path}")
 
 

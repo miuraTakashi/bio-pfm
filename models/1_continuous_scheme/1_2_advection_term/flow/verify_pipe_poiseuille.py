@@ -1,7 +1,7 @@
 """
 pipe.raw マスクでの定圧流れを平面 Poiseuille（ハーゲン–ポワズイユ流の 2D 版）と比較する。
 
-出力: results/pipe_poiseuille_verification.png
+出力: results/flow_pipe_poiseuille_verification.png
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from flow import MMHG_TO_PA, load_flow_params
 
 HERE = Path(__file__).resolve().parent
 OUT_DIR = HERE / "results"
-OUT_PNG = OUT_DIR / "pipe_poiseuille_verification.png"
+OUT_PNG = OUT_DIR / "flow_pipe_poiseuille_verification.png"
 PIPE_MASK = "masks/pipe.raw"
 
 

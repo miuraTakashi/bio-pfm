@@ -1,4 +1,4 @@
-# 2D 非圧縮流（MAC スタガード格子、mask 障害物）
+# 2D 非圧縮流（MAC スタガード格子、障害物まわりの圧力駆動流）
 
 対応スクリプト: [`flow.py`](flow.py)。
 
@@ -6,7 +6,7 @@
 
 - **現象**: 粘性が優勢な低 Reynolds 数流れで、圧力差により流体が移動する。
 - **仮説**: 非圧縮（$\nabla\cdot\mathbf{u}=0$）、密度一定、ニュートン流体。
-- **境界**: 上下壁は no-slip、左（上流）/右（下流）は定圧境界。
+- **境界**: 上下壁は no-slip、左（上流）/右（下流）は定圧境界（左右境界上の接線速度 $v$ も 0 に固定）。
 - **障害物**: [`masks/maskS.raw`](masks/maskS.raw)（ImageJ raw, uint8）を固体マスクとして使い、流速 0（no-flow）を課す。
 
 ## フォルダ構成
@@ -18,7 +18,7 @@ flow/
   flow.md
   results/
     flow.png                         # 出力（障害物付き流れ）
-    pipe_poiseuille_verification.png # 出力（検証用）
+    flow_pipe_poiseuille_verification.png # 出力（検証用）
   masks/
     maskS.raw                      # 障害物マスク（既定）
     pipe.raw                       # 上壁のみ（検証用）
@@ -59,40 +59,36 @@ $$
 
 ## 数値計算スキーム
 
-- **格子**: 128x128 セル中心圧力、速度はスタガード配置（`u`: x-face, `v`: y-face）。
-- **Poisson**: 左右は Dirichlet（`p_left`, `p_right`）、上下は Neumann（$\partial p/\partial n=0$）。
-- **固体境界（mask）**: 面フラックスを無効化し、障害物をまたぐ速度面を 0 に固定。
-- **時間刻み**: 粘性安定条件 `dt ~ O(h^2 / nu)` を使用。
+- **格子**: 既定 128×128 セル。圧力はセル中心、速度はスタガード配置（`u`: x-face, `v`: y-face）。
+- **時間**: 陽的オイラーの分数ステップ。粘性項のみで $\mathbf{u}^*$ を作り（移流項は省略）、圧力 Poisson を解いて投影する。時間刻みは粘性安定条件 $\Delta t=0.2\,\min(\Delta x,\Delta y)^2/\nu$。
+- **Poisson**: Jacobi 反復（`pressure_poisson`）。左右は Dirichlet（`p_left`, `p_right`、境界 u-face は半セルの片側差分）、上下は Neumann（$\partial p/\partial n=0$）。反復は最大 `poisson_iter` 回、更新量の最大値が $10^{-7}$ 未満で打ち切り。前ステップの $p$ を初期値に使う。
+- **速度境界**（`apply_velocity_bc`）: 上下壁で $u=v=0$（no-slip）、左右境界上の接線速度 $v=0$。法線速度 $u$ は左右境界で圧力差から決まる。
+- **固体境界（mask）**: 固体セルに接する速度面を非活性として 0 に固定し、固体セルの圧力は 0。マスクは ImageJ raw（uint8）を読み、サイズが合わなければ最近傍で `nx×ny` にリサイズ。既定では 127 より大きい画素を固体とする。
 
-## 物理条件（既定）
+## パラメータ一覧
 
-| 量 | 値 |
-|----|-----|
-| 流体 | 水（20 °C 付近） |
-| 密度 $\rho$ | 998 kg/m³ |
-| 粘度 $\mu$ | $1.002\times10^{-3}$ Pa·s |
-| 動粘性係数 $\nu=\mu/\rho$ | $\approx 1.004\times10^{-6}$ m²/s |
-| 流路長 $L_x$ | 1 mm |
-| 流路高さ $L_y$ | 1 mm |
-| 圧力差 $\Delta p$ | 10 mmHg ($\approx 1333$ Pa) |
+`run_simulation()` の引数既定値。`main()` は下記の環境変数（[実行](#実行)）から値を読む。
 
-左右境界: $p_\mathrm{left}=\Delta p$, $p_\mathrm{right}=0$（ゲージ圧）。
+| 識別子 | 記号 | 既定値 | 単位 | 意味 |
+|--------|------|--------|------|------|
+| `nx`, `ny` | $N_x$, $N_y$ | 128, 128 | — | 格子数 |
+| `lx`, `ly` | $L_x$, $L_y$ | $10^{-3}$, $10^{-3}$ | m | 流路長・流路高さ（1 mm） |
+| `rho` | $\rho$ | 998 | kg/m³ | 密度（水、20 °C 付近） |
+| `mu`（`FlowParams`） | $\mu$ | $1.002\times10^{-3}$ | Pa·s | 粘度 |
+| `nu` | $\nu=\mu/\rho$ | $\approx 1.004\times10^{-6}$ | m²/s | 動粘性係数 |
+| `p_left` | $p_{\mathrm{left}}$ | $\Delta p\approx 1333.22$ | Pa | 左境界圧力（10 mmHg、ゲージ圧） |
+| `p_right` | $p_{\mathrm{right}}$ | 0 | Pa | 右境界圧力 |
+| `n_steps` | — | 50000 | — | 時間ステップ数 |
+| `poisson_iter` | — | 350 | — | 圧力 Poisson の最大反復回数 |
+| `print_every` | — | 25 | — | 進捗表示間隔（ステップ） |
+| `mask_name` | — | `masks/maskS.raw` | — | 障害物マスク（`flow/` からの相対パス） |
 
-## パラメータ一覧（環境変数）
+## 出力
 
-| 変数 | 既定値 | 意味 |
-|------|--------|------|
-| `FLOW_NX`, `FLOW_NY` | `128`, `128` | 格子数 |
-| `FLOW_LX`, `FLOW_LY` | `1e-3`, `1e-3` | ドメインサイズ [m] |
-| `FLOW_RHO` | `998` | 密度 [kg/m³] |
-| `FLOW_MU` | `1.002e-3` | 粘度 [Pa·s] |
-| `FLOW_DP` | `1333.22` | 圧力差 [Pa]（10 mmHg） |
-| `FLOW_P_LEFT`, `FLOW_P_RIGHT` | `FLOW_DP`, `0` | 左右境界圧力 [Pa] |
-| `FLOW_N_STEPS` | `50000` | 時間ステップ数 |
-| `FLOW_POISSON_ITER` | `350` | 圧力 Poisson 反復回数 |
-| `FLOW_MASK_NAME` | `masks/maskS.raw` | 使用するマスクファイル（`flow/` からの相対パス） |
-| `FLOW_MASK_SOLID_IS_DARK` | `0` | `1`: 暗画素を固体扱い |
-| `FLOW_PRINT_EVERY` | `25` | 進捗表示間隔 |
+- [`results/flow.png`](results/flow.png): 速度大きさ、圧力、ベクトル場、流線場（`flow.py`）。
+- [`results/flow_pipe_poiseuille_verification.png`](results/flow_pipe_poiseuille_verification.png): `masks/pipe.raw` での速度場、$x$ 中央断面の速度プロファイルと平面 Poiseuille 解析解の比較、正規化形状誤差（`verify_pipe_poiseuille.py`）。
+
+実行中は `[flow] ...` 行で進捗（% / 残り時間見積り / 発散ノルム）を標準出力に表示する。
 
 ## 実行
 
@@ -101,14 +97,29 @@ cd python/1_continuous_scheme/1_2_advection_term/flow
 python3 flow.py
 ```
 
-出力: [`results/flow.png`](results/flow.png)（速度大きさ、圧力、ベクトル場、流線場）。
-
 Poiseuille 検証:
 
 ```bash
+cd python/1_continuous_scheme/1_2_advection_term/flow
 python3 verify_pipe_poiseuille.py
 ```
 
-出力: [`results/pipe_poiseuille_verification.png`](results/pipe_poiseuille_verification.png)。
+| 環境変数 | 既定 | 意味 |
+|----------|------|------|
+| `FLOW_NX`, `FLOW_NY` | `128`, `128` | 格子数 |
+| `FLOW_LX`, `FLOW_LY` | `1e-3`, `1e-3` | ドメインサイズ [m] |
+| `FLOW_RHO` | `998` | 密度 [kg/m³] |
+| `FLOW_MU` | `1.002e-3` | 粘度 [Pa·s] |
+| `FLOW_DP` | `1333.22` | 圧力差 [Pa]（10 mmHg） |
+| `FLOW_P_RIGHT` | `0` | 右境界圧力 [Pa] |
+| `FLOW_P_LEFT` | `FLOW_P_RIGHT + FLOW_DP` | 左境界圧力 [Pa] |
+| `FLOW_N_STEPS` | `50000` | 時間ステップ数（両スクリプト） |
+| `FLOW_POISSON_ITER` | `350`（`verify_pipe_poiseuille.py` では `800`） | 圧力 Poisson 最大反復回数 |
+| `FLOW_MASK_NAME` | `masks/maskS.raw` | 使用するマスクファイル（`flow/` からの相対パス。検証スクリプトは常に `masks/pipe.raw`） |
+| `FLOW_MASK_SOLID_IS_DARK` | `0` | `1`: 暗画素（$\lt 128$）を固体扱い |
+| `FLOW_PRINT_EVERY` | `25` | 進捗表示間隔（`flow.py` のみ。検証は `n_steps // 10`） |
 
-実行中は `[flow] ...` 行で進捗（% / 残り時間見積り / 発散ノルム）を標準出力に表示する。
+
+## 2D pattern stock
+- 流線表示、圧力表示を50%ずつ
+

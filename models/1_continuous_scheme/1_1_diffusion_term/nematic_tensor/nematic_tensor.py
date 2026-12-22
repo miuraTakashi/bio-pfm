@@ -4,8 +4,8 @@ nematic_tensor — 2D nematic tensor デモ（フォルダ名 `nematic_tensor` �
 元ノート: nematicTensor2D.ipynb
 
 出力は次の 2 つのみ（`results/` 以下）:
-  - streamlines_linewidth_timeseries.png
-  - streamlines_linewidth.gif
+  - nematic_tensor_streamlines_linewidth_timeseries.png
+  - nematic_tensor_streamlines_linewidth.gif
 
 実時間の終端は T。各保存フレーム k の時刻は t_out[k]。
 (q11,q12) を streamplot に渡しているのはテンソル成分の可視化用（速度場ではない）。
@@ -152,7 +152,7 @@ print(
 )
 
 # ============================================================================
-# Visualization（streamlines_linewidth_timeseries.png と .gif のみ保存）
+# Visualization（nematic_tensor_streamlines_linewidth_timeseries.png と .gif のみ保存）
 # ============================================================================
 def _streamlines_linewidth_on_ax(ax, t_idx):
     """Draw streamlines (linewidth ∝ |Q|) on *ax* for time index *t_idx*."""
@@ -185,7 +185,7 @@ def _streamlines_linewidth_on_ax(ax, t_idx):
 
 def save_streamlines_linewidth_timeseries_png(
     time_indices=None,
-    filename: str = "streamlines_linewidth_timeseries.png",
+    filename: str = "nematic_tensor_streamlines_linewidth_timeseries.png",
 ):
     """One figure: selected time steps in a single horizontal row."""
     if time_indices is None:
@@ -222,9 +222,9 @@ def save_streamlines_linewidth_timeseries_png(
 save_streamlines_linewidth_timeseries_png()
 
 # ============================================================================
-# streamlines_linewidth.gif
+# nematic_tensor_streamlines_linewidth.gif
 # ============================================================================
-def save_streamlines_linewidth_gif(filename='streamlines_linewidth.gif', frames=None, fps=10):
+def save_streamlines_linewidth_gif(filename='nematic_tensor_streamlines_linewidth.gif', frames=None, fps=10):
     """
     Save streamline plots with linewidth as a GIF animation
     Parameters:
@@ -317,14 +317,14 @@ def save_streamlines_linewidth_gif(filename='streamlines_linewidth.gif', frames=
     finally:
         plt.close(fig)
 
-save_streamlines_linewidth_gif(filename="streamlines_linewidth.gif", frames=range(nOutput), fps=10)
+save_streamlines_linewidth_gif(filename="nematic_tensor_streamlines_linewidth.gif", frames=range(nOutput), fps=10)
 
 print("\n=== Output (2 files only) ===")
 _k_last = nOutput - 1
 _mid = max(1, _k_last // 2)
-print(f"  - {results_dir / 'streamlines_linewidth_timeseries.png'}")
+print(f"  - {results_dir / 'nematic_tensor_streamlines_linewidth_timeseries.png'}")
 print(
     f"      panels: k = 0, {_mid}, {_k_last}; "
     f"t = {t_out[0]:.5g}, {t_out[_mid]:.5g}, {t_out[_k_last]:.5g}; T = {T}"
 )
-print(f"  - {results_dir / 'streamlines_linewidth.gif'}")
+print(f"  - {results_dir / 'nematic_tensor_streamlines_linewidth.gif'}")

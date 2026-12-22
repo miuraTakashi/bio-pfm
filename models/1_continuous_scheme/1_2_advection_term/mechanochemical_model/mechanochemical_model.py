@@ -23,12 +23,14 @@ import numpy as np
 
 _SCRIPT = Path(__file__)
 # メイン図: 時空間 + 最終プロファイル
-_OUT_MAIN_PNG = _SCRIPT.with_suffix(".png")
+_RESULTS = _SCRIPT.resolve().parent / "results"
+_OUT_MAIN_PNG = _RESULTS / f"{_SCRIPT.stem}.png"
 
 
 def _artifact(suffix: str) -> Path:
     """例: suffix='_linear_compare.png' → '<stem>_linear_compare.png'"""
-    return _SCRIPT.parent / f"{_SCRIPT.stem}{suffix}"
+    _RESULTS.mkdir(parents=True, exist_ok=True)
+    return _RESULTS / f"{_SCRIPT.stem}{suffix}"
 
 
 def first_derivative_central_periodic(values: np.ndarray, dx: float) -> np.ndarray:

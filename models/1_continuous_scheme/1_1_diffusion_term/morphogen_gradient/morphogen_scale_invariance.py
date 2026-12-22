@@ -2,7 +2,7 @@
 Source–sink と SDD の定常勾配を L と 2L で比較し、
 source–sink（純拡散・両端ディリクレ）のスケール不変性 u(x)/u_s = (L-x)/L を可視化する。
 
-出力: morphogen_scale_invariance.png
+出力: results/morphogen_gradient_scale_invariance.png
 """
 from __future__ import annotations
 
@@ -140,7 +140,7 @@ def main() -> None:
         fontsize=12,
     )
     fig.tight_layout()
-    out = Path(__file__).resolve().parent / "results/morphogen_scale_invariance.png"
+    out = Path(__file__).resolve().parent / "results/morphogen_gradient_scale_invariance.png"
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")

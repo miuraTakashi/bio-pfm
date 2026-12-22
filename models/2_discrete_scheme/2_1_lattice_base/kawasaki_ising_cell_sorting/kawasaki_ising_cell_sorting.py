@@ -11,9 +11,9 @@ Spin-exchange Ising (Kawasaki) dynamics on a 2D square lattice (Neumann, z=4):
 Fig. 3 settings: 100×100, r_B=0.5, m=0.5, 10 000 time units, random IC,
 A/m ∈ {−2, −1, 0, 0.6, 1.2, 2, 4, 6}; display central 40×40 crop.
 
-Outputs (this directory):
+Outputs (results/):
   kawasaki_ising_cell_sorting_fig3.png
-  kawasaki_ising_cell_sorting_Am*.gif  — one time series per A/m (Fig. 3 conditions)
+  kawasaki_ising_cell_sorting_am*.gif  — one time series per A/m (Fig. 3 conditions)
 """
 from __future__ import annotations
 
@@ -24,6 +24,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
+
+try:
+    from numba import njit
+
+    _HAS_NUMBA = True
+except Exception:
+    _HAS_NUMBA = False
 
 for _d in Path(__file__).resolve().parents:
     if (_d / "atlas_plotting.py").is_file():
@@ -96,6 +103,94 @@ def _count_black_excluding_partner(
     return nb
 
 
+def _want_numba() -> bool:
+    return _HAS_NUMBA and os.environ.get("KAWASAKI_USE_NUMBA", "1").strip().lower() not in (
+        "0",
+        "false",
+        "no",
+    )
+
+
+def _kawasaki_batch_py(
+    lattice: np.ndarray,
+    ri: np.ndarray,
+    rj: np.ndarray,
+    rd: np.ndarray,
+    ru: np.ndarray,
+    adhesion: float,
+    motility: float,
+) -> None:
+    n = lattice.shape[0]
+    for k in range(ri.shape[0]):
+        i = int(ri[k])
+        j = int(rj[k])
+        di, dj = DIRS[int(rd[k])]
+        ni = (i + di) % n
+        nj = (j + dj) % n
+        if lattice[i, j] == lattice[ni, nj]:
+            continue
+        if lattice[i, j] == BLACK:
+            bi, bj, wi, wj = i, j, ni, nj
+        else:
+            bi, bj, wi, wj = ni, nj, i, j
+        nb = _count_black_excluding_partner(lattice, bi, bj, wi, wj, n)
+        nw = 3 - nb
+        delta_e = adhesion * (nw - nb)
+        prob = 2.0 * motility / (1.0 + np.exp(-delta_e / motility))
+        if ru[k] < prob:
+            lattice[bi, bj] = WHITE
+            lattice[wi, wj] = BLACK
+
+
+if _HAS_NUMBA:
+
+    @njit(cache=True)
+    def _kawasaki_batch_nb(
+        lattice: np.ndarray,
+        ri: np.ndarray,
+        rj: np.ndarray,
+        rd: np.ndarray,
+        ru: np.ndarray,
+        adhesion: float,
+        motility: float,
+        dirs: np.ndarray,
+    ) -> None:
+        n = lattice.shape[0]
+        for k in range(ri.shape[0]):
+            i = int(ri[k])
+            j = int(rj[k])
+            d = int(rd[k])
+            di = int(dirs[d, 0])
+            dj = int(dirs[d, 1])
+            ni = (i + di) % n
+            nj = (j + dj) % n
+            if lattice[i, j] == lattice[ni, nj]:
+                continue
+            if lattice[i, j] == 1:
+                bi, bj, wi, wj = i, j, ni, nj
+            else:
+                bi, bj, wi, wj = ni, nj, i, j
+            nb = 0
+            for t in range(4):
+                qi = (bi + int(dirs[t, 0])) % n
+                qj = (bj + int(dirs[t, 1])) % n
+                if qi == wi and qj == wj:
+                    continue
+                if lattice[qi, qj] == 1:
+                    nb += 1
+            nw = 3 - nb
+            delta_e = adhesion * float(nw - nb)
+            prob = 2.0 * motility / (1.0 + np.exp(-delta_e / motility))
+            if ru[k] < prob:
+                lattice[bi, bj] = 0
+                lattice[wi, wj] = 1
+
+else:
+
+    def _kawasaki_batch_nb(*_args, **_kwargs) -> None:
+        raise RuntimeError("numba is not available")
+
+
 def run_kawasaki(
     lattice: np.ndarray,
     adhesion: float,
@@ -103,34 +198,24 @@ def run_kawasaki(
     n_attempts: int,
     rng: np.random.Generator,
 ) -> None:
-    """In-place Kawasaki updates (hot loop, no per-attempt Python calls)."""
+    """In-place Kawasaki updates. Numba batch kernel when KAWASAKI_USE_NUMBA=1."""
     n = lattice.shape[0]
-    remaining = n_attempts
+    remaining = int(n_attempts)
+    use_nb = _want_numba()
     while remaining > 0:
         batch = min(CHUNK_ATTEMPTS, remaining)
-        ri = rng.integers(0, n, batch)
-        rj = rng.integers(0, n, batch)
-        rd = rng.integers(0, 4, batch)
+        ri = rng.integers(0, n, batch, dtype=np.int32)
+        rj = rng.integers(0, n, batch, dtype=np.int32)
+        rd = rng.integers(0, 4, batch, dtype=np.int32)
         ru = rng.random(batch)
-        for k in range(batch):
-            i = int(ri[k])
-            j = int(rj[k])
-            di, dj = DIRS[int(rd[k])]
-            ni = (i + di) % n
-            nj = (j + dj) % n
-            if lattice[i, j] == lattice[ni, nj]:
-                continue
-            if lattice[i, j] == BLACK:
-                bi, bj, wi, wj = i, j, ni, nj
-            else:
-                bi, bj, wi, wj = ni, nj, i, j
-            nb = _count_black_excluding_partner(lattice, bi, bj, wi, wj, n)
-            nw = 3 - nb
-            delta_e = adhesion * (nw - nb)
-            prob = 2.0 * motility / (1.0 + np.exp(-delta_e / motility))
-            if ru[k] < prob:
-                lattice[bi, bj] = WHITE
-                lattice[wi, wj] = BLACK
+        if use_nb:
+            _kawasaki_batch_nb(
+                lattice, ri, rj, rd, ru, float(adhesion), float(motility), DIRS
+            )
+        else:
+            _kawasaki_batch_py(
+                lattice, ri, rj, rd, ru, float(adhesion), float(motility)
+            )
         remaining -= batch
 
 
@@ -199,12 +284,12 @@ def central_crop(lattice: np.ndarray, crop: int) -> np.ndarray:
 
 
 def am_gif_filename(a_over_m: float) -> str:
-    """Filesystem-safe GIF name, e.g. Am_m2 (A/m=-2), Am0p6 (A/m=0.6)."""
+    """Filesystem-safe GIF name, e.g. am_m2 (A/m=-2), am0p6 (A/m=0.6)."""
     if a_over_m < 0:
         body = f"{abs(a_over_m):g}".replace(".", "p")
-        return f"kawasaki_ising_cell_sorting_Am_m{body}.gif"
+        return f"kawasaki_ising_cell_sorting_am_m{body}.gif"
     body = f"{a_over_m:g}".replace(".", "p")
-    return f"kawasaki_ising_cell_sorting_Am{body}.gif"
+    return f"kawasaki_ising_cell_sorting_am{body}.gif"
 
 
 def _gif_am_values() -> tuple[float, ...]:
@@ -262,7 +347,7 @@ def run_fig3(
             flush=True,
         )
         if out_dir is not None and _write_gif(am):
-            out_gif = out_dir / am_gif_filename(am)
+            out_gif = out_dir / "results" / am_gif_filename(am)
             save_timeseries_gif(
                 frames,
                 labels,

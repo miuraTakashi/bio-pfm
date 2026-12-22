@@ -81,7 +81,8 @@ def main():
 
     fig.suptitle("Delta-Notch Lateral Inhibition Model (10×10 lattice)")
     plt.tight_layout()
-    out = (Path(__file__).resolve().parent / "results" / "delta_notch.png")
+    out = Path(__file__).resolve().parent / "results" / "delta_notch.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out, dpi=150)
     plt.close()
     print(f"Saved {out}")

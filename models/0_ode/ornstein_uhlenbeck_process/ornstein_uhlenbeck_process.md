@@ -1,15 +1,15 @@
-# Ornstein–Uhlenbeck（OU）過程
+# Ornstein–Uhlenbeck（OU）過程（1 変量 SDE・平均回帰する確率過程）
 
 対応スクリプト: [`ornstein_uhlenbeck_process.py`](ornstein_uhlenbeck_process.py)。パラメータ表はソースの既定値に準拠（変更時はコードと併せて更新してください）。
 
 ## モデルの導出（現象論）
 
-粒子の位置 $X_t$ が **ランダムウォーク＋復元力**（平均回帰）に従うと仮定する。
+Brown 粒子の速度（または位置）$X_t$ が **ランダムな衝突力＋復元力**（平均回帰）に従うと仮定する。
 
-- **仮説**: フラックス $J = -D
-abla u$ に加え、ポテンシャル勾配によるドリフト $-	heta X_t$（Ornstein–Uhlenbeck）。
-- **保存則**: 確率密度の Fokker–Planck から SDE $dX_t = -	heta X_t\,dt + \sigma\,dW_t$ が得られる。
-- 次節はその離散時間近似・数値実装。
+- **仮説**: 周囲の分子との衝突による力を、時間相関のない白色ノイズ $\sigma\,\xi(t)$（$\xi\,dt = dW_t$）で近似する。これに加え、平衡値 $\mu$ からのずれに比例して引き戻す力 $-\theta(X_t-\mu)$（速度なら粘性抵抗、位置なら調和ポテンシャル $U=\frac{\theta}{2}(x-\mu)^2$ の勾配）が働く。
+- **構成関係**: Langevin 方程式 $\dot X_t = -\theta(X_t-\mu) + \sigma\,\xi(t)$ を Itô 形で書くと、次節の SDE になる。
+- **確率密度**: 同じ SDE から、密度 $p(x,t)$ の Fokker–Planck 方程式 $\partial_t p = \partial_x[\theta(x-\mu)p] + \frac{\sigma^2}{2}\partial_x^2 p$ が導かれる（ドリフト＋拡散係数 $D=\sigma^2/2$）。
+- 次節はその連続時間 SDE、数値計算スキーム節で厳密な離散時間更新を与える。
 
 ## 支配方程式
 
@@ -20,7 +20,7 @@ dX_t = \theta(\mu - X_t)\,dt + \sigma\,dW_t,
 \qquad X_0 = x_0,
 $$
 
-ここで $\theta > 0$ は **平均回帰速度**、$\mu$ は **長期平均**、$\sigma > 0$ は **拡散係数**、$W_t$ は標準 **ウィーナー過程**（Brown 運動）である。ドリフト項 $\theta(\mu - X_t)$ により $X_t$ は $\mu$ 方向へ引き戻される（**平均回帰**、mean reversion）。拡散項 $\sigma\,dW_t$ がランダムな揺らぎを与える。
+ここで $\theta > 0$ は **平均回帰速度**、$\mu$ は **長期平均**、$\sigma > 0$ は **ノイズ強度**（拡散係数は $D=\sigma^2/2$）、$W_t$ は標準 **ウィーナー過程**（Brown 運動）である。ドリフト項 $\theta(\mu - X_t)$ により $X_t$ は $\mu$ 方向へ引き戻される（**平均回帰**、mean reversion）。拡散項 $\sigma\,dW_t$ がランダムな揺らぎを与える。
 
 **等価形**（定常 OU）:
 
@@ -32,10 +32,10 @@ $$
 
 ## 出典（原著・標準文献）
 
-- Uhlenbeck, G. E., & Ornstein, L. S. (1930). On the Theory of the Brownian Motion II. *Physical Review*, 36(5), 823–841. <https://doi.org/10.1103/PhysRev.36.823>
-- Gardiner, C. (2009). *Stochastic Methods: A Handbook for the Natural and Social Sciences* (4th ed.). Springer.（OU 過程・Fokker–Planck 方程式の標準的記述）
+- Uhlenbeck, G. E., & Ornstein, L. S. (1930). On the Theory of the Brownian Motion. *Physical Review*, 36(5), 823–841. <https://doi.org/10.1103/PhysRev.36.823>
+- Gardiner, C. (2009). *Stochastic Methods: A Handbook for the Natural and Social Sciences* (4th ed., Springer Series in Synergetics). Springer. <https://doi.org/10.1007/978-3-540-70713-4>（OU 過程・Fokker–Planck 方程式の標準的記述）
 - Øksendal, B. (2003). *Stochastic Differential Equations: An Introduction with Applications* (6th ed.). Springer. <https://doi.org/10.1007/978-3-642-14394-6>（Itô 積分・線形 SDE の解法）
-- 金融・時系列文脈: Vasicek, O. (1977). An equilibrium characterization of the term structure. *Journal of Financial Economics*, 5(2), 177–188.（金利モデルとしての OU / Vasicek モデル）
+- 金融・時系列文脈: Vasicek, O. (1977). An equilibrium characterization of the term structure. *Journal of Financial Economics*, 5(2), 177–188. <https://doi.org/10.1016/0304-405X(77)90016-2>（金利モデルとしての OU / Vasicek モデル）
 
 ## 数値計算スキーム
 
@@ -48,8 +48,8 @@ X_{t+\Delta t}\,\big|\,X_t \sim \mathcal{N}\!\left(
 \right).
 $$
 
-- **利点**: 離散化バイアスが Euler–Maruyama より小さい（$\Delta t$ が同じでも分散・自己相関の一致が良い）。
-- **実装**: `simulate_ou` が `n_paths` 本の独立パスを生成。各パネルで経験統計量と上記の解析式を比較する。
+- **利点**: 遷移分布が厳密なので **離散化バイアスはゼロ**（$\Delta t$ の大きさによらず、格子時刻での平均・分散・自己相関が理論値と一致する）。Euler–Maruyama では $\Delta t$ に比例するバイアスが生じる（例: 定常分散が $\sigma^2/(2\theta)$ でなく $\sigma^2/(\theta(2-\theta\Delta t))$ になる）。
+- **実装**: `simulate_ou` が `n_paths` 本の独立パスを生成。各図（**出力** 節の図 1–3）で経験統計量と上記の解析式を比較する。
 
 ## パラメータ一覧
 
@@ -57,13 +57,13 @@ $$
 |--------|------|--------|------|------|
 | `mu` | $\mu$ | 0.0 | — | 長期平均（定常分布の中心） |
 | `theta` | $\theta$ | 1.0 | 1/時間 | 平均回帰速度 |
-| `sigma` | $\sigma$ | 1.0 | — | 拡散係数（$dW_t$ に対する振幅） |
+| `sigma` | $\sigma$ | 1.0 | — | ノイズ強度（$dW_t$ に対する振幅。拡散係数は $D=\sigma^2/2$） |
 | `x0` | $x_0$ | 2.0 | — | 初期値（$\mu$ から離して平均回帰を可視化） |
 | `t_end` | — | 10.0 | — | シミュレーション終了時刻 |
 | `dt` | $\Delta t$ | 0.01 | — | 時間刻み |
 | `n_paths` | — | 200 | — | 独立サンプルパスの本数 |
 | `burn_in_steps` | — | 500 | — | 定常統計用に捨てる初期ステップ数（$5.0/\Delta t$） |
-| `check_times` | — | 0.5, 2.0, 10.0 | — | 周辺分布を比較する時刻（図 2） |
+| `check_times` | — | 0.5, 2.0, 10.0 | — | 周辺分布を比較する時刻（**出力** 節の図 2） |
 | `psd_t_end` | — | 200.0 | — | PSD 推定用シミュレーション長 |
 | `psd_burn_in` | — | 2000 | — | PSD 用 burn-in ステップ数（$20.0/\Delta t$） |
 
@@ -108,8 +108,10 @@ $v(t) = \mathbb{E}[X_t^2] - m(t)^2$ と $m(t)$ の ODE を組み合わせると
 
 $$
 \frac{dv}{dt} = -2\theta\,v + \sigma^2,
-\qquad v(0) = 0 \quad (x_0 \text{ 確定的}).
+\qquad v(0) = 0.
 $$
+
+（初期値 $x_0$ は確定的なので $v(0)=0$。）
 
 解は
 
@@ -137,7 +139,7 @@ $$
 
 本デモの既定値 ($\mu=0$, $\sigma=1$, $\theta=1$) では $\mathcal{N}(0,\,0.5)$。
 
-図 (d) では `burn_in_steps` 以降のサンプルをヒストグラム化し、上記 PDF と重ね合わせる。
+図 1(d) では `burn_in_steps` 以降のサンプルをヒストグラム化し、上記 PDF と重ね合わせる。
 
 ### 自己相関（定常状態）
 
@@ -151,7 +153,7 @@ $$
 - $\tau=0$ で 1、$|\tau|$ が増えると指数減衰。
 - **相関時間**の目安: $1/\theta$（$e^{-1}$ に減るラグ）。
 
-図 (c) では burn-in 後の各パスから経験的自己相関を計算し、パス平均と $e^{-\theta|\tau|}$ を比較する（`ou_autocorrelation`, `empirical_autocorrelation`）。
+図 1(c) では burn-in 後の各パスから経験的自己相関を計算し、パス平均と $e^{-\theta|\tau|}$ を比較する（`ou_autocorrelation`, `empirical_autocorrelation`）。
 
 ### パワースペクトル（定常状態）
 
@@ -179,9 +181,10 @@ $R(\tau)$ が偶関数 $e^{-\theta|\tau|}$ なので $S(\omega)$ も偶関数（
 $$
 \boxed{
 S(\omega) = \frac{\sigma^2}{\theta^2 + \omega^2}
-}
-\qquad\text{（Lorentz 型 / Cauchy 型）}.
+}.
 $$
+
+（Lorentz 型 / Cauchy 型。）
 
 コード: `ou_power_spectral_density`, `ou_autocovariance`。
 
@@ -194,7 +197,7 @@ $$
 | $\omega \gg \theta$ | $S(\omega) \approx \sigma^2/\omega^2$ | **$1/\omega^2$ 減衰**（高周波成分が強く抑えられる） |
 
 - **コーナー角周波数**（特性角周波数）: $\omega_c = \theta$。Hz 表記では $f_c = \theta/(2\pi)$。
-- **物理的解釈**: OU 過程は「白ノイズ $ \sigma\,dW_t$」を **1 次ローパスフィルタ**（時定数 $1/\theta$）で平滑化した信号とみなせる。平均回帰速度 $\theta$ が大きいほど高周波カットオフが上がり、時系列はより「白っぽく」揺れる。
+- **物理的解釈**: OU 過程は「白ノイズ $\sigma\,dW_t$」を **1 次ローパスフィルタ**（時定数 $1/\theta$）で平滑化した信号とみなせる。平均回帰速度 $\theta$ が大きいほど高周波カットオフが上がり、時系列はより「白っぽく」揺れる。
 
 #### 片側スペクトル・Hz 表記・分散との関係
 
@@ -206,7 +209,7 @@ P(f) = \frac{2\sigma^2}{\theta^2 + (2\pi f)^2},
 \int_0^{\infty} P(f)\,df = \mathrm{Var}(X_t) = \frac{\sigma^2}{2\theta}.
 $$
 
-コード: `ou_power_spectral_density_hz`。図 3 左パネルは burn-in 後の時系列に Welch 法を適用し、パス平均と上式を log–log で比較する。
+コード: `ou_power_spectral_density_hz`。図 3(a) は burn-in 後の時系列に Welch 法を適用し、パス平均と上式を log–log で比較する。
 
 #### 他のノイズとの比較
 
@@ -215,9 +218,10 @@ $$
 | **白ノイズ** | 定常 | 平坦 | 平坦 | $S(\omega) \sim \mathrm{const}$ |
 | **OU 過程** | 定常 | 平坦 ($\to \sigma^2/\theta^2$) | $\sim 1/\omega^2$ | Lorentz 型 |
 | **Brown 運動**（$dX = \sigma\,dW$） | 非定常 | $\sim 1/\omega^2$ | $\sim 1/\omega^2$ | スペクトル定義が別（増分は白） |
-| **赤ノイズ**（ランダムウォーク型） | 非定常 | 大 | — | 低周波支配 |
 
 OU は **有限分散の定常ガウス過程**であり、白ノイズより低周波が強く、Brown 運動のように分散が発散しない点がスペクトルにも現れる。
+
+**用語の注意（赤ノイズ）**: 「赤ノイズ」（red noise）は低周波が強いノイズの総称で、文献により **OU 過程・AR(1)**（気候学・時系列解析での慣用）を指す場合と、**Brown 運動**（$1/\omega^2$ 型の Brownian noise）を指す場合がある。前者なら OU そのもの、後者なら上表の Brown 運動の行に当たるため、本表では独立の行を設けない。
 
 #### 離散時間（AR(1)）との対応
 
@@ -225,9 +229,7 @@ OU は **有限分散の定常ガウス過程**であり、白ノイズより低
 
 #### 非定常初期区間
 
-$t$ が小さい区間（$x_0$ から平均・分散が定常値へ弛豫する間）は、厳密な PSD は時間依存であり、上記 $S(\omega)$ は **定常状態**（本デモでは burn-in 後）での式である。平均回帰の指数減衰 $e^{-\theta t}$ がスペクトルに現れるのは主に **低周波側のエネルギー過剰**としてであり、十分長い burn-in で除去する。
-
-![パワースペクトル（Welch 推定 vs 理論 Lorentz 型）](results/ornstein_uhlenbeck_psd.png)
+$t$ が小さい区間（$x_0$ から平均・分散が定常値へ緩和する間）は、厳密な PSD は時間依存であり、上記 $S(\omega)$ は **定常状態**（本デモでは burn-in 後）での式である。平均回帰の指数減衰 $e^{-\theta t}$ がスペクトルに現れるのは主に **低周波側のエネルギー過剰**としてであり、十分長い burn-in で除去する。
 
 ### 有限時刻の周辺分布（ガウス性）
 
@@ -240,11 +242,11 @@ X_t \sim \mathcal{N}\!\left(
 \right).
 $$
 
-図 2 (`results/ornstein_uhlenbeck_marginals.png`) では $t=0.5,\,2,\,10$ におけるヒストグラムと上記理論 PDF を比較する。$t$ が大きいほど平均は $\mu$ に、分散は $\sigma^2/(2\theta)$ に近づく。
+図 2 では $t=0.5,\,2,\,10$ におけるヒストグラムと上記理論 PDF を比較する。$t$ が大きいほど平均は $\mu$ に、分散は $\sigma^2/(2\theta)$ に近づく。
 
-### 遷移核（1 ステップ exact 更新の根拠）
+### 遷移カーネル（1 ステップ exact 更新の根拠）
 
-条件付き分布 $X_{t+\Delta t}\,|\,X_t=x$ もガウスである。オラクル SDE
+条件付き分布 $X_{t+\Delta t}\,|\,X_t=x$ もガウスである。時刻 $t$ から測った時間 $s\in[0,\Delta t]$ 上の SDE
 
 $$
 dZ_s = \theta(\mu - Z_s)\,ds + \sigma\,dW_s, \quad Z_0 = x,\; s\in[0,\Delta t]
@@ -266,27 +268,14 @@ $$
 
 これが `ou_transition_step` の更新式の理論的根拠である。
 
-### 本デモでの 4 パネルの読み方
-
-| パネル | 内容 | 理論と照合する量 |
-|--------|------|------------------|
-| (a) | サンプルパス、$\mathbb{E}[X_t]$、$\pm 1$ 標準偏差帯 | `ou_mean`, `ou_std` |
-| (b) | パス間の経験分散 vs 時間 | `ou_variance`, 定常値 $\sigma^2/(2\theta)$ |
-| (c) | burn-in 後の自己相関 | $e^{-\theta|\tau|}$ |
-| (d) | 定常区間のヒストグラム | $\mathcal{N}(\mu,\,\sigma^2/(2\theta))$ |
-
-![統計的性質の概要（パス・分散・自己相関・定常分布）](results/ornstein_uhlenbeck_process.png)
-
-![固定時刻における周辺分布（$t=0.5,\,2,\,10$）](results/ornstein_uhlenbeck_marginals.png)
-
 ### OU 過程の位置づけ（他モデルとの対比）
 
 | 性質 | OU 過程 | 幾何ブラウン運動 $dX=\mu X\,dt+\sigma X\,dW$ | 決定論 ODE（本 `0_ode` の他モデル） |
 |------|---------|-----------------------------------------------|--------------------------------------|
 | ランダム性 | あり（$dW_t$） | あり | なし |
 | 平均 | $\mu$ へ回帰 | ドリフトで発散しうる | 平衡点・周期軌道など |
-| 定常分布 | ガウス（有界分散） | 対数正規（境界で 0） | 軌道のみ |
-| 解析 | 1 次線形 SDE で閉形式 | 非線形 | 平衡点・線形化など |
+| 定常分布 | ガウス（有界分散） | なし（各時刻の周辺分布は対数正規） | 軌道のみ |
+| 解析 | 1 次線形 SDE で閉形式 | 線形 SDE（乗法的ノイズ）で閉形式 $X_t=X_0\exp\bigl((\mu-\sigma^2/2)t+\sigma W_t\bigr)$ | 平衡点・線形化など |
 
 パターン形成・反応拡散系では、**外部ノイズ**や **フィルタリングされた乱数源**として OU 過程（またはその離散版）が使われることがある。本アトラスでは **確率過程単体**の統計的性質を可視化する入門デモとして同梱している。
 
@@ -299,3 +288,37 @@ $$
 - **時間依存スペクトル**（非定常初期区間の evolutive PSD）
 
 必要なら上記の解析式を拡張して別スクリプトに追加できる。
+
+## 出力
+
+1 回の実行で 3 枚の図を生成する（いずれも乱数シード固定）。本文では「図 1(c)」のように **図番号＋パネル記号** で参照する。
+
+| 図 | ファイル | 内容 | 本文の対応箇所 |
+|----|----------|------|----------------|
+| 図 1 | `results/ornstein_uhlenbeck_process.png` | 2×2 図、パネル (a)–(d)（下表） | 「定常分布」「自己相関（定常状態）」「分散の時間発展」 |
+| 図 2 | `results/ornstein_uhlenbeck_process_marginals.png` | 1×3 図。$t=0.5,\,2,\,10$ における周辺分布のヒストグラムと理論 PDF | 「有限時刻の周辺分布（ガウス性）」 |
+| 図 3 | `results/ornstein_uhlenbeck_process_psd.png` | 1×2 図。(a) Welch 推定のパワースペクトルと理論 Lorentz 型（両対数）、(b) 同じ比較の線形表示 | 「パワースペクトル（定常状態）」 |
+
+**図 1 のパネル**
+
+| パネル | 内容 | 理論と照合する量 |
+|--------|------|------------------|
+| 1(a) | サンプルパス、$\mathbb{E}[X_t]$、$\pm 1$ 標準偏差帯 | `ou_mean`, `ou_std` |
+| 1(b) | パス間の経験分散 vs 時間 | `ou_variance`, 定常値 $\sigma^2/(2\theta)$ |
+| 1(c) | burn-in 後の自己相関 | $e^{-\theta\lvert\tau\rvert}$ |
+| 1(d) | 定常区間のヒストグラム | $\mathcal{N}(\mu,\,\sigma^2/(2\theta))$ |
+
+![図 1: 統計的性質の概要（パス・分散・自己相関・定常分布）](results/ornstein_uhlenbeck_process.png)
+
+![図 2: 固定時刻における周辺分布（$t=0.5,\,2,\,10$）](results/ornstein_uhlenbeck_process_marginals.png)
+
+![図 3: パワースペクトル（Welch 推定 vs 理論 Lorentz 型）](results/ornstein_uhlenbeck_process_psd.png)
+
+## 実行
+
+```bash
+cd python/0_ode/ornstein_uhlenbeck_process
+python3 ornstein_uhlenbeck_process.py   # 約 4 秒
+```
+
+短縮用の環境変数はない。[`regenerate_figures.sh`](../../scripts/regenerate_figures.sh) の補助枠で実行される。

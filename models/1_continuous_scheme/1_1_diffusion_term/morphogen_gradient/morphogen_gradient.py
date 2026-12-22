@@ -84,7 +84,7 @@ def main():
     ax.legend(fontsize=8)
     ax.grid(True, alpha=0.3)
     plt.tight_layout()
-    out = (Path(__file__).resolve().parent / "results" / "morphogen_gradient.png")
+    out = Path(__file__).resolve().parent / "results" / "morphogen_gradient.png"
     plt.savefig(out, dpi=150)
     plt.close()
     print(f"Saved {out}")

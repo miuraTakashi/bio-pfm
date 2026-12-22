@@ -178,7 +178,7 @@ def main():
         fontsize=11,
     )
     plt.tight_layout()
-    out_path = (Path(__file__).resolve().parent / "results" / "keller_segel.png")
+    out_path = Path(__file__).resolve().parent / "results" / "keller_segel.png"
     plt.savefig(out_path, dpi=150)
     plt.close()
     print(f"Saved {out_path}  u range final: [{traj_u[-1].min():.3f}, {traj_u[-1].max():.3f}]")
@@ -226,7 +226,7 @@ def main():
     )
     ax.legend(fontsize=8, loc="best")
     fig2.tight_layout()
-    out_disp = (Path(__file__).resolve().parent / "results" / "keller_segel_dispersion.png")
+    out_disp = Path(__file__).resolve().parent / "results" / "keller_segel_dispersion.png"
     fig2.savefig(out_disp, dpi=150, bbox_inches="tight")
     plt.close(fig2)
     print(f"Saved {out_disp}")

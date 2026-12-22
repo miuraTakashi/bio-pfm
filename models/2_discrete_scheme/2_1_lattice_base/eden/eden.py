@@ -19,6 +19,10 @@ else:
     raise ImportError("atlas_plotting.py not found above " + str(__file__))
 import atlas_plotting as ap
 
+_HERE = _Path(__file__).resolve().parent
+_RESULTS = _HERE / "results"
+_RESULTS.mkdir(exist_ok=True)
+
 from matplotlib.animation import FuncAnimation, PillowWriter
 
 
@@ -129,7 +133,7 @@ def main():
     ax.set_title("Eden Model (64×64, 1000 steps)")
     ax.axis("off")
     plt.tight_layout()
-    plt.savefig("results/eden.png", dpi=150)
+    plt.savefig(_RESULTS / "eden.png", dpi=150)
     plt.close()
     print("Saved eden.png")
 
@@ -153,7 +157,7 @@ def main():
         return im, title
 
     ani = FuncAnimation(fig, _update, frames=len(snapshots), interval=80, blit=False, repeat=True)
-    ani.save("results/eden.gif", writer=PillowWriter(fps=12))
+    ani.save(_RESULTS / "eden.gif", writer=PillowWriter(fps=12))
     plt.close()
     print("Saved eden.gif")
 
@@ -195,7 +199,7 @@ def main():
         else:
             ax.axis("off")
     fig.suptitle("Eden samples (box-counting fractal dimension)", fontsize=11)
-    fig.savefig("results/eden_samples.png", dpi=150, bbox_inches="tight")
+    fig.savefig(_RESULTS / "eden_samples.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
     print("Saved eden_samples.png")
 
@@ -227,12 +231,12 @@ def main():
     ax1.set_ylabel("count")
     ax1.grid(alpha=0.3)
 
-    fig.savefig("results/eden_boxcount.png", dpi=150, bbox_inches="tight")
+    fig.savefig(_RESULTS / "eden_boxcount.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
     print("Saved eden_boxcount.png")
 
     # 結果表（CSV）
-    with open("data/eden_fractal_dimensions.csv", "w", encoding="utf-8") as f:
+    with open(_HERE / "data" / "eden_fractal_dimensions.csv", "w", encoding="utf-8") as f:
         f.write("sample,seed,fractal_dimension\n")
         for i, (seed, d) in enumerate(zip(seeds, dims), start=1):
             d_txt = f"{d:.6f}" if np.isfinite(d) else "nan"

@@ -191,7 +191,7 @@ def main():
     )
     fig.suptitle("Ornstein–Uhlenbeck process: statistical properties\n" + param_text, fontsize=11)
     plt.tight_layout()
-    out_summary = (Path(__file__).resolve().parent / "results" / "ornstein_uhlenbeck_process.png")
+    out_summary = Path(__file__).resolve().parent / "results" / "ornstein_uhlenbeck_process.png"
     plt.savefig(out_summary, dpi=150, bbox_inches="tight")
     plt.close()
 
@@ -217,7 +217,7 @@ def main():
 
     fig2.suptitle("Marginal distribution at fixed times (OU is Gaussian at each t)")
     plt.tight_layout()
-    out_marginal = (Path(__file__).resolve().parent / "results" / "ornstein_uhlenbeck_marginals.png")
+    out_marginal = Path(__file__).resolve().parent / "results" / "ornstein_uhlenbeck_process_marginals.png"
     plt.savefig(out_marginal, dpi=150, bbox_inches="tight")
     plt.close()
 
@@ -268,7 +268,7 @@ def main():
         fontsize=11,
     )
     plt.tight_layout()
-    out_psd = (Path(__file__).resolve().parent / "results" / "ornstein_uhlenbeck_psd.png")
+    out_psd = Path(__file__).resolve().parent / "results" / "ornstein_uhlenbeck_process_psd.png"
     plt.savefig(out_psd, dpi=150, bbox_inches="tight")
     plt.close()
 

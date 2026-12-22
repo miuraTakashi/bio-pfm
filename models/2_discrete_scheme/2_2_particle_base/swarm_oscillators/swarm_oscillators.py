@@ -8,7 +8,7 @@
 既定の単一デモ: n=50, L=50, c1=1.5, c2=0.5, c3=2.0, α=0.5, dt=0.05
 
 相 A–M（13 種）の GIF は Iwasa et al., Phys. Lett. A 376 (2012) 2117–2121
-（Fig.1–5 の (c1, c2)；対照用 PDF は手元の References/SwarmOscillatorsPatterns.pdf 等）
+（Fig.1–5 の (c1, c2)；対照用 PDF は手元の References/swarm_oscillators/SwarmOscillatorsPatterns.pdf 等）
 と本文の L=10, N=50, c3=α=1.0 に合わせて生成する。
 """
 from __future__ import annotations
@@ -105,7 +105,7 @@ def make_gif(
     title_prefix: str = "Swarm Oscillators",
 ):
     if filename is None:
-        filename = Path(__file__).with_name("swarm_oscillators.gif")
+        filename = Path(__file__).resolve().parent / "results" / "swarm_oscillators.gif"
     fig, ax = plt.subplots(figsize=(6, 6))
 
     r0, psi0 = snapshots[0]
@@ -180,7 +180,7 @@ def generate_iwasa_et_al_phase_gifs(
             snapshot_interval=snapshot_interval,
             seed=seed,
         )
-        gif_path = out_dir / f"swarm_oscillators_phase_{letter}.gif"
+        gif_path = out_dir / "results" / f"swarm_oscillators_phase_{letter}.gif"
         title = f"Phase {letter} (c1={c1}, c2={c2})"
         make_gif(
             snapshots,

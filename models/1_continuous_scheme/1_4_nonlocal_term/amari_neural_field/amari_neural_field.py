@@ -433,7 +433,8 @@ def plot_pulse_nucleation_check(
 
 
 def main() -> None:
-    out_dir = Path(__file__).resolve().parent
+    out_dir = Path(__file__).resolve().parent / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
     wave = solve_traveling_wave()
     p = wave["params"]
     assert isinstance(p, AmariParams)

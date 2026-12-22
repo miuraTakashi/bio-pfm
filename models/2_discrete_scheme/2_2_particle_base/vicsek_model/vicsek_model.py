@@ -297,7 +297,7 @@ def main() -> None:
     save_regime_comparison(runs, out_dir / "results/vicsek_model.png", L=L)
 
     for run in runs:
-        gif_path = out_dir / f"vicsek_model_{run.case.slug}.gif"
+        gif_path = out_dir / "results" / f"vicsek_model_{run.case.slug}.gif"
         save_regime_gif(run, gif_path, L=L, quick=quick)
         if run.case.slug == "ordered":
             legacy = out_dir / "results/vicsek_model.gif"

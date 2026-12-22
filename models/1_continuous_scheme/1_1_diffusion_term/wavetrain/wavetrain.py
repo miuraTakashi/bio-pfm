@@ -360,18 +360,18 @@ def main():
         fontsize=11,
     )
     plt.tight_layout()
-    out_png = (Path(__file__).resolve().parent / "results" / "wavetrain.png")
+    out_png = Path(__file__).resolve().parent / "results" / "wavetrain.png"
     plt.savefig(out_png, dpi=150)
     plt.close()
     print(f"Saved {out_png}  |u|_max last = {np.max(np.abs(traj_u[-1])):.4f}")
 
-    out_disp = (Path(__file__).resolve().parent / "results" / "wavetrain_analysis_dispersion.png")
-    out_wave = (Path(__file__).resolve().parent / "results" / "wavetrain_analysis_wave.png")
+    out_disp = Path(__file__).resolve().parent / "results" / "wavetrain_analysis_dispersion.png"
+    out_wave = Path(__file__).resolve().parent / "results" / "wavetrain_analysis_wave.png"
     save_wavetrain_analysis_split(
         x, times, traj_u, out_dispersion=out_disp, out_wave=out_wave, du_coeff=0.01
     )
 
-    out_gif = Path(__file__).with_suffix(".gif")
+    out_gif = Path(__file__).resolve().parent / "results" / "wavetrain.gif"
     make_gif(x, times, traj_u, out_path=out_gif)
 
 

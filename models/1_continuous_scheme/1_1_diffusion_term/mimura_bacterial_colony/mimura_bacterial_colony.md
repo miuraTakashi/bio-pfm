@@ -1,4 +1,4 @@
-# Mimura 細菌コロニー反応–拡散（1D / 2D・形態図）
+# mimura_bacterial_colony — Mimura 細菌コロニー反応拡散 1D / 2D（進行波・振動パルスと DLA・Eden・同心円・円盤・DBM 形態）
 
 対応スクリプト: [`mimura_bacterial_colony.py`](mimura_bacterial_colony.py)。
 
@@ -6,7 +6,7 @@ Mimura–Sakaguchi–Matsushita (2000) の活性／不活性細菌＋栄養の�
 **Section 3** で 1D の進行波・振動パルス・クラスタ（Fig. 3.2 / 3.4）、**Section 4** で 2D 形態 A–E（DLA / Eden / 同心円 / 円盤 / DBM）を出力する。  
 Eden 以外の形態は論文キャプションの $(d,v_0)$ を基本とし、同心円（C）のみ正方形差分での再現のため 1D 振動帯側へわずかに寄せる（後述）。形態図そのもの（Fig. 3.1 / 4.7 の全面スイープ）は行わない。
 
-格子上の離散アナログ: [`dla`](../../../2_discrete_scheme/2_1_lattice_base/dla/dla.md)（形態 A）、[`eden`](../../../2_discrete_scheme/2_1_lattice_base/eden/eden.md)（形態 B）。1D 進行波の最小モデルは [`fisher_1d`](../fisher_1d/fisher_1d.md)。Mathematica 移植元はない（文献ベースの実装）。
+格子上の離散アナログ: [`dla`](../../../2_discrete_scheme/2_1_lattice_base/dla/dla.md)（形態 A）、[`eden`](../../../2_discrete_scheme/2_1_lattice_base/eden/eden.md)（形態 B）。1D 進行波の最小モデルは [`fisher_1d`](../fisher/fisher_1d/fisher_1d.md)。Mathematica 移植元はない（文献ベースの実装）。
 
 ## モデルの導出（現象論）
 
@@ -57,11 +57,11 @@ ODE 閾値 $a(0,v^*)=v^*$ より $v^*\approx 0.0872$。これより十分大き�
 
 ## 出典（原著・標準文献）
 
-- Mimura, M., Sakaguchi, H., & Matsushita, M. (2000). Reaction–diffusion modelling of bacterial colony patterns. *Physica A* **282**, 283–303. <https://doi.org/10.1016/S0378-4371(00)00085-6>
-- Matsushita, M., Wakita, J., Itoh, H., Ràfols, I., Matsuyama, T., Sakaguchi, H., & Mimura, M. (1998). Interface growth and pattern formation in bacterial colonies. *Physica A* **249**, 517–524. <https://doi.org/10.1016/S0378-4371(97)00511-6>（統一モデルの先行概要）
-- Hosono, Y., & Ilyas, B. (1995). Traveling waves for a simple diffusive epidemic model. *Mathematical Models and Methods in Applied Sciences* **5**, 935–966. <https://doi.org/10.1142/S0218202595000504>（定数不活性化率の進行波速度）
+- Mimura, M., Sakaguchi, H., & Matsushita, M. (2000). Reaction–diffusion modelling of bacterial colony patterns. *Physica A: Statistical Mechanics and its Applications* **282**(1–2), 283–303. <https://doi.org/10.1016/S0378-4371(00)00085-6>
+- Matsushita, M., Wakita, J., Itoh, H., Ràfols, I., Matsuyama, T., Sakaguchi, H., & Mimura, M. (1998). Interface growth and pattern formation in bacterial colonies. *Physica A: Statistical Mechanics and its Applications* **249**(1–4), 517–524. <https://doi.org/10.1016/S0378-4371(97)00511-6>（統一モデルの先行概要）
+- Hosono, Y., & Ilyas, B. (1995). Traveling waves for a simple diffusive epidemic model. *Mathematical Models and Methods in Applied Sciences* **5**(7), 935–966. <https://doi.org/10.1142/S0218202595000504>（定数不活性化率の進行波速度）
 
-同フォルダの PDF: [`Mimura et al. 2000 - Reaction-diffusion modelling of bacterial colony patterns.pdf`](Mimura%20et%20al.%202000%20-%20Reaction-diffusion%20modelling%20of%20bacterial%20colony%20patterns.pdf)
+手元 PDF: `References/mimura_bacterial_colony/Mimura et al. 2000 - Reaction-diffusion modelling of bacterial colony patterns.pdf`
 
 ## 数値計算スキーム
 
@@ -79,15 +79,15 @@ ODE 閾値 $a(0,v^*)=v^*$ より $v^*\approx 0.0872$。これより十分大き�
 
 `main()` / `run_section3` / `run_section4` の既定。無次元。
 
-| 識別子 | 記号 | 既定値 | 意味 |
-|--------|------|--------|------|
-| `A1` | $a_1$ | $1/2400$ | 不活性化の $u$ スケール |
-| `A2` | $a_2$ | $1/120$ | 不活性化の $v$ スケール |
-| `L` | $L$ | 500（1D）/ 480（2D） | 領域長 |
-| `dx` | $\Delta x$ | 0.5（1D）/ 2（2D；C は 1） | 格子間隔 |
-| `dt` | $\Delta t$ | ケース既定を CFL で制限 | 時間刻み（1D 実効 ≈0.025、2D 既定 0.1） |
-| `u0` | $u_0$ | 1.0（1D）/ 1.06（2D） | 接種振幅 |
-| `r0` | $r_0$ | 3（1D）/ 4（2D） | 接種半径 |
+| 識別子 | 記号 | 既定値 | 単位 | 意味 |
+|--------|------|--------|------|------|
+| `A1` | $a_1$ | $1/2400$ | — | 不活性化の $u$ スケール |
+| `A2` | $a_2$ | $1/120$ | — | 不活性化の $v$ スケール |
+| `L` | $L$ | 500（1D）/ 480（2D） | — | 領域長 |
+| `dx` | $\Delta x$ | 0.5（1D）/ 2（2D；C は 1） | — | 格子間隔 |
+| `dt` | $\Delta t$ | 0.05（`Section3Case`）/ 0.1（`ColonyCase`） | — | 時間刻みの上限。安定条件で制限され、1D 実効 0.025、2D は 0.1（C のみ約 0.084） |
+| `u0` | $u_0$ | 1.0（1D）/ 1.06（2D） | — | 接種振幅 |
+| `r0` | $r_0$ | 3（1D）/ 4（2D） | — | 接種半径 |
 
 $(a_1,a_2)$ と各図の $(d,v_0)$ は論文に合わせ固定する。
 
@@ -128,11 +128,12 @@ $(a_1,a_2)$ と各図の $(d,v_0)$ は論文に合わせ固定する。
 
 `MIMURA_QUICK=1`（`true` / `yes` 可）のとき。
 
-| 識別子 | 値 |
-|--------|-----|
-| `L`（1D / 2D） | 300 / 320（C は $L\le 360$, $\Delta x\ge 1.25$） |
-| `t_final` | 既定の $0.45$ 倍 |
-| GIF フレーム | 24（既定 40） |
+| 識別子 | 記号 | 既定値 | 単位 | 意味 |
+|--------|------|--------|------|------|
+| `L`（1D / 2D） | $L$ | 300 / 320 | — | 領域長（C は $L\le 360$, $\Delta x\ge 1.25$） |
+| `qscale` | — | 0.45 | — | `t_final` に掛ける倍率 |
+| `n_records`（1D） | — | 160（既定 320） | — | カイモグラフの記録本数 |
+| `n_gif_frames`（2D） | — | 24（既定 40） | — | GIF フレーム数 |
 
 ## 数理解析
 
@@ -156,9 +157,13 @@ cd python/1_continuous_scheme/1_1_diffusion_term/mimura_bacterial_colony
 python3 mimura_bacterial_colony.py
 ```
 
-| 環境変数 | 効果 |
-|----------|------|
-| `MIMURA_QUICK=1` | $L$・$t_{\mathrm{final}}$ を短縮（上表） |
-| `MIMURA_SECTION3_ONLY=1` | Section 3（1D）のみ |
+| 環境変数 | 既定 | 意味 |
+|----------|------|------|
+| `MIMURA_QUICK` | 未設定 | `1`/`true`/`yes` で $L$・$t_{\mathrm{final}}$ などを短縮（「クイック実行」表） |
+| `MIMURA_SECTION3_ONLY` | 未設定 | `1`/`true`/`yes` で Section 3（1D）のみ実行 |
 
 調整は `Section3Case` / `ColonyCase` の `t_final`, `chi0`, `dx`, `L`, `seed` など。
+
+
+## 2D pattern stock
+- パターンA-Eをそれぞれ20%ずつ、ことなるseedで生成する

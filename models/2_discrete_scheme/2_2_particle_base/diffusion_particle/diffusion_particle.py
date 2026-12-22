@@ -75,7 +75,7 @@ def main() -> None:
 
     fig.suptitle(f"Brownian random walk ({n_particles} particles, step_size={step_size})")
     plt.tight_layout()
-    out_path = Path(__file__).with_suffix(".png")
+    out_path = Path(__file__).resolve().parent / "results" / "diffusion_particle.png"
     plt.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close()
     print(f"Saved {out_path}")

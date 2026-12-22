@@ -1,16 +1,16 @@
-# メカノケミカル（機械）1D 連成モデル
+# メカノケミカルモデル 1D（変位–密度連成による周期パターン形成）
 
 対応スクリプト: [`mechanochemical_model.py`](mechanochemical_model.py)。
 
 ## モデルの導出（現象論）
 
-**メカノケミカル** モデルは、化学濃度 $c$ と機械変位 $\mathbf{u}$ が双方向に耦合する。
+**メカノケミカル** モデルは、化学濃度 $c$ と機械変位 $\mathbf{u}$ が双方向に結合する。
 
 - **仮説**: 走化性・収縮ストレスが細胞／基質変形を駆動；変形が $c$ の輸送を変える。
-- **構成**: 力の釣り合い＋質量保存＋Hook 型応力。
+- **構成**: 力の釣り合い＋質量保存＋Hooke 型応力。
 - 次節の連成 PDE は、形態形成のメカノケミカル現象論。
 
-## 支配方程式（コード docstring より）
+## 支配方程式
 
 周期境界上の 3 場 $n(x,t)$, $\rho(x,t)$, $u(x,t)$ について、輸送と弾性 Poisson 連成。
 
@@ -26,7 +26,7 @@
 | $\rho(x,t)$ | 第 2 密度場（例: 収縮性・活性度の相対値）。$n$ と同様 | —（無次元） |
 | $u(x,t)$ | 弾性変位（またはひずみに対応するスカラー場） | $\ell_0$ |
 | $\partial_t u$ | $u$ の時間変化率。**同時に** $n,\rho$ を移流させる速度場 | $\ell_0/\tau_0$ |
-| $\sigma$ | 活性応力 $n\rho+\gamma\,\partial_{xx}\rho$ | —（無次元；弾性モジュラスで除いた応力） |
+| $\Sigma$ | 活性応力 $n\rho+\gamma\,\partial_{xx}\rho$ | —（無次元；弾性モジュラスで除いた応力） |
 | $(n\,\partial_t u)_{i\pm 1/2}$ | 格子界面の物質フラックス（模式図） | $\ell_0/\tau_0$ |
 
 3 場は力学（$u$）→ 移流速度（$\partial_t u$）→ 密度再分布（$n,\rho$）→ 活性応力（$n\rho$）→ 力学、という **メカノケミカル（機械–化学）フィードバック** を形成する。
@@ -52,18 +52,18 @@ $$
 \mu\,\partial_t \partial_{xx} u + \partial_{xx} u + \tau\,\partial_x\bigl(n\rho + \gamma \partial_{xx}\rho\bigr) - s\,\rho\,u = 0
 $$
 
-活性応力 $\sigma = n\rho + \gamma\,\partial_{xx}\rho$ と書くと $\mu\,\partial_t \partial_{xx} u + \partial_{xx} u + \tau\,\partial_x\sigma - s\,\rho\,u = 0$ となる。
+活性応力 $\Sigma = n\rho + \gamma\,\partial_{xx}\rho$ と書くと $\mu\,\partial_t \partial_{xx} u + \partial_{xx} u + \tau\,\partial_x\Sigma - s\,\rho\,u = 0$ となる。
 
 | 項 | 記号 | 物理的役割 | 項の単位 | 係数の単位 |
 |----|------|------------|----------|------------|
-| 粘弾性慣性 | $\mu\,\partial_t \partial_{xx} u$ | $\partial_t u$ の空間曲率の時間変化に比例。Kelvin–Voigt 型 **粘弾性**（$\mu$ が大きいほど応答が遅れる） | $\ell_0^{-1}$ | $\mu$: $\tau_0$ |
+| 粘性（Kelvin–Voigt） | $\mu\,\partial_t \partial_{xx} u$ | $\partial_t u$ の空間曲率の時間変化に比例。Kelvin–Voigt 型 **粘弾性**（$\mu$ が大きいほど応答が遅れる） | $\ell_0^{-1}$ | $\mu$: $\tau_0$ |
 | 弾性復元 | $\partial_{xx} u$ | 線形弾性 **復元力**。$u$ の不均一を平滑化し短波長を安定化 | $\ell_0^{-1}$ | — |
-| 活性応力勾配 | $\tau\,\partial_x\sigma$ | メカノケミカル **駆動項**。密度の不均一から生じる応力勾配が $u$ を駆動 | $\ell_0^{-1}$ | $\tau$: — |
+| 活性応力勾配 | $\tau\,\partial_x\Sigma$ | メカノケミカル **駆動項**。密度の不均一から生じる応力勾配が $u$ を駆動 | $\ell_0^{-1}$ | $\tau$: — |
 | 摩擦・減衰 | $-s\,\rho\,u$ | 基質に対する **摩擦**（$\rho$ が大きいほど $u$ の減衰が強い） | $\ell_0^{-1}$ | $s$: $\ell_0^{-2}$ |
 
 力学式の **4 項はいずれも $\ell_0^{-1}$** で釣り合う。粘弾性項だけ見た目に $\partial_t$ が余分だが、$[\partial_t\partial_{xx}u]=\ell_0^{-1}\tau_0^{-1}$ なので係数 $\mu$（$\tau_0$）を掛けると他項と同次元になる。
 
-**活性応力 $\sigma$ の内訳**（$\sigma$ は無次元）
+**活性応力 $\Sigma$ の内訳**（$\Sigma$ は無次元。成長率 $\sigma(k)$ と区別する）
 
 - **$n\rho$** — 2 密度の積。局所 **収縮性・活性応力**（メカノケミカル結合項）。単位 —。
 - **$\gamma\,\partial_{xx}\rho$** — $\rho$ の空間 2 階微分。密度勾配・曲率に伴う **追加応力**（界面張力・剛性に相当）。$\gamma$ の単位 $\ell_0^2$。線形解析では $-k^4\gamma\tau$ となり短波長を抑制。
@@ -73,9 +73,9 @@ $$
 力学式は $\partial_t u$ について整理した Poisson 問題と等価である。実装では $\partial_t u$ を次の式の解として求める:
 
 $$
-\partial_{xx}(\partial_t u) = \frac{-\partial_{xx} u - \tau\,\partial_x\sigma + s\,\rho\,u}{\mu},
+\partial_{xx}(\partial_t u) = \frac{-\partial_{xx} u - \tau\,\partial_x\Sigma + s\,\rho\,u}{\mu},
 \qquad
-\sigma = n\rho + \gamma\,\partial_{xx}\rho
+\Sigma = n\rho + \gamma\,\partial_{xx}\rho
 $$
 
 （[`solve_poisson_periodic`](mechanochemical_model.py)）
@@ -102,23 +102,27 @@ $$
 
 - **空間**: 周期境界、中心差分または FFT 微分（`stress_derivative_method`）。
 - **$n,\rho$**: 風上フラックス形式の `upwind_step`。
-- **$\partial_t u$**: FFT で Poisson 求解後、適応時間刻み（CFL 型）で明示的更新。
+- **$\partial_t u$**: FFT で Poisson 求解後、適応時間刻み $\Delta t_{\mathrm{eff}}=\min(\Delta t,\ \mathrm{cfl}\cdot\Delta x/\max|\partial_t u|)$ で陽的オイラー更新。更新後 $n,\rho\ge 10^{-8}$ にクリップ。
 - **線形比較**: `linear_regime_compare` で分散関係 $\sigma(k)$ に基づく理論ゲインと数値を比較可能。
 - **説明専用図**: 解析・模式図は `explanatory_figures/` に保存（atlas ギャラリー/PPT 収集対象外）。
 
-## パラメータ一覧（`run_simulation` 既定の主なもの）
+## パラメータ一覧
+
+`run_simulation` の既定値。`main()` は `T=7.5`, `seed=0`, `symmetric_init=False` で呼ぶ（その他は既定）。
 
 | 識別子 | 記号 | 既定値 | 単位 | 意味 |
 |--------|------|--------|------|------|
 | `L` | $L$ | $8\pi$ | $\ell_0$ | 領域長 |
-| `T` | $T$ | 12.0 | $\tau_0$ | 終了時刻 |
+| `T` | $T$ | 12.0（`main()` では 7.5） | $\tau_0$ | 終了時刻 |
 | `nx` | — | 256 | — | 格子数 |
 | `dt` | $\Delta t$ | 1e-3 | $\tau_0$ | 時間刻み上限 |
 | `s` | $s$ | 1 | $\ell_0^{-2}$ | 摩擦係数 |
 | `tau` | $\tau$ | 3 | — | 活性応力–力学の結合強度 |
-| `mu` | $\mu$ | 1 | $\tau_0$ | 粘弾性時間（慣性） |
+| `mu` | $\mu$ | 1 | $\tau_0$ | 粘性時間（Kelvin–Voigt 粘性；慣性項ではない） |
 | `gamma` | $\gamma$ | 1 | $\ell_0^2$ | $\partial_{xx}\rho$ 項の応力係数 |
 | `noise_amp` | — | 2e-5 | — | 初期ノイズ振幅（$n,\rho$ の無次元摂動） |
+| `seed` | — | 0 | — | 乱数シード |
+| `symmetric_init` | — | `True`（`main()` では `False`） | — | 初期ノイズを左右対称化するか |
 | `cfl` | — | 0.3 | — | CFL 係数 |
 | `stress_derivative_method` | — | `"spectral"` | — | `"spectral"` / `"central"` |
 | `initial_condition` | — | `"unbiased_noise"` | — | 初期データ種別 |
@@ -154,21 +158,29 @@ $$
 | $+2k^2\tau$ | $\tau\partial_x(n\rho)$ の活性応力結合 | $\propto k^2$ | **不安定化**（$\tau$ が大きいほど強い） |
 | $-k^4\gamma\tau$ | $\gamma\partial_{xx}\rho$ の高次応力 | $\propto k^4$ | 短波長を追加安定化 |
 
-分母 $k^2\mu$ は粘弾性慣性 $\mu\partial_t\partial_{xx}u$ による **応答の遅れ** を表す（$\mu$ が大きいほど成長は遅れる）。
+分母 $k^2\mu$ は Kelvin–Voigt 粘性項 $\mu\partial_t\partial_{xx}u$ による **応答の遅れ** を表す（$\mu$ が大きいほど成長は遅れる）。
 
 ### 最不安定モードと波長
 
 $\sigma(k)$ は $k\to 0$ で $\sigma\sim -s/(k^2\mu)\to -\infty$（長波長は強く減衰）、$k\to\infty$ で $\sigma\sim -k^2\gamma\tau/\mu\to -\infty$（短波長も安定）。中間の $k$ で $\sigma(k)>0$ となれば **線形不安定** が起こる。
 
-既定パラメータ $s=\mu=\gamma=1$, $\tau=3$ では分子 $N(k)=-k^2-s+2k^2\tau-k^4\gamma\tau=5k^2-1-3k^4$ を最大化する波数は
+既定パラメータ $s=\mu=\gamma=1$, $\tau=3$ では
 
 $$
-k_*=\sqrt{\frac{5}{6}}\approx 0.91,
+\sigma(k)=\frac{5k^2-1-3k^4}{k^2}=5-\frac{1}{k^2}-3k^2 .
+$$
+
+$d\sigma/d(k^2)=k^{-4}-3=0$ より最不安定波数と最大成長率は
+
+$$
+k_*=3^{-1/4}\approx 0.760,
 \qquad
-\sigma_{\max}=\sigma(k_*)\approx 1.3\;\;(\tau_0^{-1})
+\sigma_{\max}=\sigma(k_*)=5-2\sqrt{3}\approx 1.54\;\;(\tau_0^{-1})
 $$
 
-周期 $L=8\pi$ では最不安定 **モード番号** $m_*=k_*L/(2\pi)=4\sqrt{5/6}\approx 3.7$（$m=3$ または $4$ 付近）。対応 **波長** $\lambda_*=2\pi/k_*\approx 6.9\,\ell_0$。
+（分子 $N(k)=5k^2-1-3k^4$ を最大化する $k=\sqrt{5/6}$ ではない点に注意。分母 $k^2\mu$ も $k$ に依存する）。
+
+周期 $L=8\pi$ では最不安定 **モード番号** $m_*=k_*L/(2\pi)=4\cdot 3^{-1/4}\approx 3.04$（$m=3$ 付近）。対応 **波長** $\lambda_*=2\pi/k_*\approx 8.3\,\ell_0$。
 
 用語: 線形理論の $k_*$ は **最不安定モード**、非線形数値の FFT ピークは **支配的モード**（[`GLOSSARY.md`](../../../GLOSSARY.md)）。
 
@@ -182,8 +194,30 @@ $$
 
 をフィットした $\sigma_{\mathrm{num}}$ と、上記 $\sigma(k_m)$ を比較する。出力 [`results/mechanochemical_model_linear_compare.png`](results/mechanochemical_model_linear_compare.png)（`main()` 実行時）。
 
-`stress_derivative_method="spectral"`（FFT 微分）の方が `"central"` より線形成長率に近い（[`compare_stress_derivative_methods`](mechanochemical_model.py)）。
+`stress_derivative_method="spectral"`（FFT 微分）の方が `"central"` より線形成長率に近い（[`compare_stress_derivative_methods`](mechanochemical_model.py)）。この比較図は `results/mechanochemical_model_stress_methods.png` に保存されるが、`main()` からは呼ばない。
 
 ### 非線形領域
 
-$\sigma(k)>0$ のモードが成長した後は移流・活性応力の非線形効果が支配し、**粗いモードへのエネルギー移動**（コアスニング）が起こる。`main()` 既定（`T=7.5`, `noise_amp=2e-5`）では $t\gtrsim 8$ 以降に支配的モードが $m=1$ へ移りやすいため、$m=3$ 付近が優勢な時間帯で打ち切っている。非線形パターンの詳細は数値実験に委ねる。
+$\sigma(k)>0$ のモードが成長した後は移流・活性応力の非線形効果が支配し、**粗いモードへのエネルギー移動**（粗化）が起こる。`main()` 既定（`T=7.5`, `noise_amp=2e-5`）では $t\gtrsim 8$ 以降に支配的モードが $m=1$ へ移りやすいため、$m=3$ 付近が優勢な時間帯で打ち切っている。非線形パターンの詳細は数値実験に委ねる。
+
+## 出力
+
+`main()` が `results/` に保存する。
+
+| ファイル | 内容 |
+|----------|------|
+| [`results/mechanochemical_model.png`](results/mechanochemical_model.png) | 上段: $n,\rho,u$ の $x$–$t$ 図、下段: 最終時刻のプロファイル |
+| [`results/mechanochemical_model_linear_compare.png`](results/mechanochemical_model_linear_compare.png) | 線形領域での成長率 $\sigma(k_m)$ の解析値と数値フィットの比較 |
+
+`compare_stress_derivative_methods()`（`main()` からは呼ばない）は `results/mechanochemical_model_stress_methods.png` を出力する。説明図は別スクリプト [`mechanochemical_transport_flux.py`](mechanochemical_transport_flux.py)・[`mechanochemical_transport_schematic.py`](mechanochemical_transport_schematic.py) が `explanatory_figures/` に出力する。
+
+## 実行
+
+```bash
+cd python/1_continuous_scheme/1_2_advection_term/mechanochemical_model
+python3 mechanochemical_model.py
+```
+
+
+## 2D pattern stock
+異なるシードで変位のx-t plotを100％

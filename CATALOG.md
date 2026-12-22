@@ -11,30 +11,30 @@ Count: **45** models.
 | `lorentz_attractor` | ODE | Chaos | `models/0_ode/lorentz_attractor` |
 | `ornstein_uhlenbeck_process` | ODE | Stochastic ODE | `models/0_ode/ornstein_uhlenbeck_process` |
 | `simple_oscillator` | ODE | Simple oscillator | `models/0_ode/simple_oscillator` |
-| `fhn_excitable_media_1d` | Diffusion term | Heart / nerve | `models/1_continuous_scheme/1_1_diffusion_term/fhn_excitable_media_1d` |
-| `fhn_excitable_media_2d` | Diffusion term | Heart | `models/1_continuous_scheme/1_1_diffusion_term/fhn_excitable_media_2d` |
-| `fisher_1d` | Diffusion term | Invasion | `models/1_continuous_scheme/1_1_diffusion_term/fisher_1d` |
-| `fisher_2d` | Diffusion term | Invasion | `models/1_continuous_scheme/1_1_diffusion_term/fisher_2d` |
-| `gray_scott_1d` | Diffusion term | Gray–Scott | `models/1_continuous_scheme/1_1_diffusion_term/gray_scott_1d` |
-| `gray_scott_2d` | Diffusion term | Gray–Scott | `models/1_continuous_scheme/1_1_diffusion_term/gray_scott_2d` |
+| `fhn_excitable_media_1d` | Diffusion term | Heart / nerve | `models/1_continuous_scheme/1_1_diffusion_term/fhn/fhn_excitable_media_1d` |
+| `fhn_excitable_media_2d` | Diffusion term | Heart | `models/1_continuous_scheme/1_1_diffusion_term/fhn/fhn_excitable_media_2d` |
+| `fisher_1d` | Diffusion term | Invasion | `models/1_continuous_scheme/1_1_diffusion_term/fisher/fisher_1d` |
+| `fisher_2d` | Diffusion term | Invasion | `models/1_continuous_scheme/1_1_diffusion_term/fisher/fisher_2d` |
+| `gray_scott_1d` | Diffusion term | Gray–Scott | `models/1_continuous_scheme/1_1_diffusion_term/gray_scott/gray_scott_1d` |
+| `gray_scott_2d` | Diffusion term | Gray–Scott | `models/1_continuous_scheme/1_1_diffusion_term/gray_scott/gray_scott_2d` |
 | `mimura_bacterial_colony` | Diffusion term | Bacterial colony | `models/1_continuous_scheme/1_1_diffusion_term/mimura_bacterial_colony` |
 | `morphogen_gradient` | Diffusion term | Morphogen gradient | `models/1_continuous_scheme/1_1_diffusion_term/morphogen_gradient` |
 | `nematic_tensor` | Diffusion term | Cytoskeleton | `models/1_continuous_scheme/1_1_diffusion_term/nematic_tensor` |
-| `phase_field_branching` | Diffusion term | Lung | `models/1_continuous_scheme/1_1_diffusion_term/phase_field_branching` |
-| `phase_field_interdigitation` | Diffusion term | Suture | `models/1_continuous_scheme/1_1_diffusion_term/phase_field_interdigitation` |
-| `turing_1d` | Diffusion term | Animal coat marking etc. | `models/1_continuous_scheme/1_1_diffusion_term/turing_1d` |
-| `turing_2d` | Diffusion term | Animal coat marking etc. | `models/1_continuous_scheme/1_1_diffusion_term/turing_2d` |
-| `turing_3d` | Diffusion term | Animal coat marking etc. | `models/1_continuous_scheme/1_1_diffusion_term/turing_3d` |
-| `turing_domain_growth` | Diffusion term | Domain growth | `models/1_continuous_scheme/1_1_diffusion_term/turing_domain_growth` |
+| `phase_field_branching` | Diffusion term | Lung | `models/1_continuous_scheme/1_1_diffusion_term/phase_field/phase_field_branching` |
+| `phase_field_interdigitation` | Diffusion term | Suture | `models/1_continuous_scheme/1_1_diffusion_term/phase_field/phase_field_interdigitation` |
+| `turing_1d` | Diffusion term | Animal coat marking etc. | `models/1_continuous_scheme/1_1_diffusion_term/turing/turing_1d` |
+| `turing_2d` | Diffusion term | Animal coat marking etc. | `models/1_continuous_scheme/1_1_diffusion_term/turing/turing_2d` |
+| `turing_3d` | Diffusion term | Animal coat marking etc. | `models/1_continuous_scheme/1_1_diffusion_term/turing/turing_3d` |
+| `turing_domain_growth` | Diffusion term | Domain growth | `models/1_continuous_scheme/1_1_diffusion_term/turing/turing_domain_growth` |
 | `wavetrain` | Diffusion term | Seminiferous tubule | `models/1_continuous_scheme/1_1_diffusion_term/wavetrain` |
 | `flow` | Advection term | Blood vessel / flow demo | `models/1_continuous_scheme/1_2_advection_term/flow` |
 | `keller_segel` | Advection term | Bacteria cluster | `models/1_continuous_scheme/1_2_advection_term/keller_segel` |
 | `mechanochemical_model` | Advection term | Limb skeletogenesis | `models/1_continuous_scheme/1_2_advection_term/mechanochemical_model` |
-| `cahn_hilliard_coarsening` | Biharmonic term | Phase separation | `models/1_continuous_scheme/1_3_biharmonic_term/cahn_hilliard_coarsening` |
+| `cahn_hilliard_coarsening` | Biharmonic term | Phase separation | `models/1_continuous_scheme/1_3_biharmonic_term/cahn_hilliard/cahn_hilliard_coarsening` |
 | `euler_bernoulli_buckling` | Biharmonic term | Epithelial sheet | `models/1_continuous_scheme/1_3_biharmonic_term/euler_bernoulli_buckling` |
-| `swift_hohenberg_1d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg_1d` |
-| `swift_hohenberg_2d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg_2d` |
-| `swift_hohenberg_3d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg_3d` |
+| `swift_hohenberg_1d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg/swift_hohenberg_1d` |
+| `swift_hohenberg_2d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg/swift_hohenberg_2d` |
+| `swift_hohenberg_3d` | Biharmonic term | Swift–Hohenberg | `models/1_continuous_scheme/1_3_biharmonic_term/swift_hohenberg/swift_hohenberg_3d` |
 | `amari_neural_field` | Nonlocal term | Neural excitation | `models/1_continuous_scheme/1_4_nonlocal_term/amari_neural_field` |
 | `armstrong_1d` | Nonlocal term | Cell sorting | `models/1_continuous_scheme/1_4_nonlocal_term/armstrong_1d` |
 | `kt` | Nonlocal term | Animal coat marking | `models/1_continuous_scheme/1_4_nonlocal_term/kt` |

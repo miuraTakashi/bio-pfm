@@ -3,9 +3,9 @@
 
 試行: 既定は少数グリッド・短ステップ。
 
-- ``python parameter_sweep.py grid005`` … c1∈[1,6], c2∈[1,5] 刻み 0.05（101×81=8181 本、重い）→ ``parameter_sweep/`` に GIF
-- ``python parameter_sweep.py grid005_npz`` … 同上グリッド → ``parameter_sweep_npz/`` に ``SO_c1_*_c2_*.npz``（座標 ``r``・位相 ``psi``）
-- 環境変数 ``SWARM_SWEEP_SKIP_EXISTING=1`` … 已有 GIF / npz をスキップ（再開用）
+- ``python3 parameter_sweep.py grid005`` … c1∈[1,6], c2∈[1,5] 刻み 0.05（101×81=8181 本、重い）→ ``parameter_sweep/`` に GIF
+- ``python3 parameter_sweep.py grid005_npz`` … 同上グリッド → ``parameter_sweep_npz/`` に ``swarm_oscillators_c1_*_c2_*.npz``（座標 ``r``・位相 ``psi``）
+- 環境変数 ``SWARM_SWEEP_SKIP_EXISTING=1`` … 既存の GIF / npz をスキップ（再開用）
 - 環境変数 ``SWARM_SWEEP_FULL=1`` … 旧 11×9 粗グリッド（互換）
 """
 from __future__ import annotations
@@ -203,7 +203,7 @@ def run_sweep(
     out_dir = out_dir or (_script_dir / "parameter_sweep")
     out_dir = Path(out_dir)
     for idx, (c1, c2) in enumerate(pairs):
-        name = f"SO_c1_{_fmt_param(c1)}_c2_{_fmt_param(c2)}.gif"
+        name = f"swarm_oscillators_c1_{_fmt_param(c1)}_c2_{_fmt_param(c2)}.gif"
         out_path = out_dir / name
         if skip_existing and out_path.is_file():
             if (idx + 1) % 500 == 0:
@@ -251,7 +251,7 @@ def run_sweep_npz(
     out_dir = out_dir or (_script_dir / "parameter_sweep_npz")
     out_dir = Path(out_dir)
     for idx, (c1, c2) in enumerate(pairs):
-        name = f"SO_c1_{_fmt_param(c1)}_c2_{_fmt_param(c2)}.npz"
+        name = f"swarm_oscillators_c1_{_fmt_param(c1)}_c2_{_fmt_param(c2)}.npz"
         out_path = out_dir / name
         if skip_existing and out_path.is_file():
             if (idx + 1) % 500 == 0:

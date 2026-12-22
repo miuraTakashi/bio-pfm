@@ -111,7 +111,7 @@ def main() -> None:
         fontsize=11,
     )
     fig.tight_layout()
-    out = out_dir / "results/morphogen_source_sink.png"
+    out = out_dir / "results/morphogen_gradient_source_sink.png"
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")

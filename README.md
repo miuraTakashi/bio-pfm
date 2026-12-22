@@ -64,7 +64,7 @@ Mathematica notebooks, and large prebuilt GIF/PDF archives (regenerate locally).
 ```bash
 cd bio-pfm
 python -m pip install -r requirements.txt
-cd models/1_continuous_scheme/1_1_diffusion_term/turing_2d
+cd models/1_continuous_scheme/1_1_diffusion_term/turing/turing_2d
 python turing_2d.py
 ```
 

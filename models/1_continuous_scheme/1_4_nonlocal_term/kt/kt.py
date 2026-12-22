@@ -6,7 +6,7 @@ Kernel-based Turing (KT) model — Kondo (2017), 2D 周期領域。
   biological pattern formation. J. Theor. Biol. 2017;414:120–127.
   付表「Parameter settings」の **Fig. 7A–C** の数値は `KT_FIG7_KERNEL` に収録
   （`main()` で再現シミュレーション）。原著 PDF はリポジトリに含めず、
-  手元で `References/KT.pdf` に置いて参照する運用可。
+  手元で `References/kt/KT.pdf` に置いて参照する運用可。
   （式 (1.4) およびメキシカンハット型カーネル K の記述は、手元の整理として
   Ei et al., J. Theor. Biol. 509 (2021) 110496 の式 (1.4)・周辺にも要約されている。）
 
@@ -30,12 +30,19 @@ Kernel-based Turing (KT) model — Kondo (2017), 2D 周期領域。
 from __future__ import annotations
 
 import os
+import sys
 from math import sqrt, pi
 from pathlib import Path
 from typing import TypedDict
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+for _directory in Path(__file__).resolve().parents:
+    if (_directory / "atlas_runtime.py").is_file():
+        sys.path.insert(0, str(_directory))
+        break
+from atlas_runtime import output_path, require_finite, write_run_metadata
 
 
 class KondoFig7KernelParams(TypedDict):
@@ -294,6 +301,8 @@ def simulate_kondo_kt_2d(
         ku = circular_conv2d(K, u)
         u = u + dt * (nu_saturation(ku, r_star) - alpha * u)
         if (step + 1) % record_every == 0:
+            require_finite("kt", step + 1, dict(alpha=alpha, r_star=r_star, dt=dt,
+                           dx=dx, seed=seed), u=u)
             snaps.append(u[mid, :].copy())
 
     u_final = u.copy()
@@ -401,9 +410,16 @@ def main() -> None:
         y=1.01,
     )
     plt.tight_layout()
-    out_path = Path(__file__).with_suffix(".png")
+    quick = n_steps != 5000 or record_every != 50
+    out_path = output_path(__file__, "kt.png", quick=quick)
     plt.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close()
+    write_run_metadata(out_path.with_suffix(".json"), model="kt",
+                       parameters=dict(n=n, dx=dx, dt=dt, alpha=alpha, r_star=r_star,
+                                       n_steps=n_steps, record_every=record_every,
+                                       t_end=n_steps * dt, seeds=[42, 43, 44],
+                                       kernels=KT_FIG7_KERNEL, max_interaction_distance=20.0),
+                       mode="quick" if quick else "full", outputs=[out_path.name])
     print(f"Saved {out_path}")
 
 

@@ -1,27 +1,19 @@
-# Edwards–Wilkinson
+# Edwards–Wilkinson 1+1 次元（加法ノイズによる界面の粗化）
 
-**同梱スクリプト**: [`edwards_wilkinson.py`](edwards_wilkinson.py)
+対応スクリプト: [`edwards_wilkinson.py`](edwards_wilkinson.py)。線形拡散と空間時間白色ノイズによる界面高さを計算する。関連: [KPZ](../kpz/kpz.md)。
 
 ## モデルの導出（現象論）
 
-**Edwards–Wilkinson (EW)** は、界面 $h(\mathbf{x},t)$ の **熱ノイズ付き梯度流**。
+界面の勾配エネルギー $F=(\nu/2)\int(\partial_xh)^2dx$ を減らす非保存の勾配流に、ランダムな堆積を表すノイズを加える。周期境界では拡散項の積分はゼロだが、ノイズによって平均高さは揺らぐ。粗さの評価時に平均高さを除く。
 
-- **仮説**: 界面エネルギー $F\propto\int|
-abla h|^2$；カップリングなしの純拡散＋白ノイズ。
-- **保存則**: 非保存（沉积・エッチングの理想化）；$\partial_t h = 
-u
-abla^2 h + \eta$。
-- 次節は EW  universality class の最小 SPDE。
-
-## 支配方程式（モデル族）
-
-界面高さ $h$ の線形拡散＋ノイズ:
+## 支配方程式
 
 $$
-\frac{\partial h}{\partial t} = \nu \Delta h + \eta(\mathbf{x},t)
+\partial_t h=\nu\partial_{xx}h+\eta(x,t),\qquad
+\langle\eta(x,t)\eta(x',t')\rangle=\sigma^2\delta(x-x')\delta(t-t').
 $$
 
-（空間白色ノイズの相関関数は下記「数理解析」を参照。）
+周期領域 $[0,L)$、初期値 $h=0$。$\nu$ は平滑化の係数、$\sigma$ はノイズ強度。コードは無次元の値を用いる。
 
 ## 出典（原著・標準文献）
 
@@ -31,182 +23,99 @@ $$
 
 ## 数値計算スキーム
 
-[`edwards_wilkinson.py`](edwards_wilkinson.py) を参照。
+周期中心差分と陽的オイラーによる更新:
+
+$$
+h_i^{n+1}=h_i^n+\nu\frac{h_{i+1}^n-2h_i^n+h_{i-1}^n}{\Delta x^2}\Delta t
++\sigma\sqrt{\frac{\Delta t}{\Delta x}}\xi_i^n,\qquad \xi_i^n\sim N(0,1).
+$$
+
+格子・時刻ごとのノイズは独立、増分の分散は $\sigma^2\Delta t/\Delta x$。既定の $\Delta t=\Delta x^2/(4\nu)$ は 1D 拡散 CFL 内。格子を変えても連続ノイズ強度 $\sigma^2$ を保つ。
 
 ## パラメータ一覧
 
-[`edwards_wilkinson.py`](edwards_wilkinson.py) の docstring および関数引数を参照。
+`main()` の通常モードの値（関数 `simulate_edwards_wilkinson()` の既定と一致）。`EW_QUICK=1` の値は括弧内。
+
+| 識別子 | 記号 | 既定値 | 単位 | 意味 |
+|---|---|---|---|---|
+| `nu` | $\nu$ | 0.01 | — | 平滑化係数 |
+| `sigma` | $\sigma$ | 0.08 | — | ノイズ強度 |
+| `L` | $L$ | 12 | — | 周期長 |
+| `dx` | $\Delta x$ | 0.03（QUICK: 0.12） | — | 格子幅 |
+| `n_steps` | — | 60000（QUICK: 800） | — | 積分ステップ数 |
+| `record_every` | — | 400（QUICK: 40） | — | 記録間隔（ステップ） |
+| `n_realizations` | — | 100（QUICK: 4） | — | 独立なノイズ系列の数 |
+| `seed` | — | 42 | — | 乱数生成器の初期シード |
+| `dt` | $\Delta t$ | `None` → 0.0225（QUICK: 0.36） | — | 未指定時は $\Delta x^2/(4\nu)$ |
+
+短縮モードは実行・描画の確認用であり、通常モードと格子・物理終了時刻・標本数が異なる。
 
 ## 数理解析
 
-### 粗さ（界面幅）の定義
+以下は掲載する連続方程式からの導出。期待値はノイズ実現に関する平均、空間平均は $L^{-1}\int dx$ とする。
 
-平均高さ $\bar h(t)=\frac{1}{L}\int_0^L h(x,t)\,dx$ を除いた RMS 粗さを
-
-$$
-W(t)=\sqrt{\left\langle\bigl(h(x,t)-\bar h(t)\bigr)^2\right\rangle_x}
-$$
-
-と定義する（実装 [`edwards_wilkinson.py`](edwards_wilkinson.py) の `np.sqrt(np.mean((h - h.mean())**2))` に対応）。周期境界では $\bar h$ がゼロモード $k=0$ に相当し、$W$ は $k\neq 0$ のフーリエ振幅から決まる。
-
-### 線形性とフーリエ空間での応答
-
-空間 $d$ 次元・周期領域 $[0,L)^d$ 上で、ノイズを
+### フーリエ規約と Parseval の関係
 
 $$
-\langle\eta(\mathbf x,t)\,\eta(\mathbf x',t')\rangle=\sigma^2\,\delta^d(\mathbf x-\mathbf x')\,\delta(t-t')
+h_k=\frac1L\int_0^L h(x)e^{-ikx}dx,\qquad h(x)=\sum_{k=2\pi n/L}h_ke^{ikx}.
 $$
 
-とする（1D 実装では $d=1$）。フーリエモード $h_{\mathbf k}(t)$（$k=0$ 除く）に対して
+$k\ne0$ で $\partial_th_k=-\nu k^2h_k+\eta_k$、$\langle\eta_k(t)\eta_{-k}(t')\rangle=(\sigma^2/L)\delta(t-t')$。実数場では $h_{-k}=h_k^*$ なので正負のモードは独立ではない。
 
 $$
-\frac{\partial h_{\mathbf k}}{\partial t}=-\nu k^2 h_{\mathbf k}+\eta_{\mathbf k}(t),
-\qquad
-\langle\eta_{\mathbf k}(t)\,\eta_{-\mathbf k}(t')\rangle
-=\frac{\sigma^2}{L^d}\,\delta(t-t')
+S_k(t)=\mathbb E|h_k(t)|^2=\frac{\sigma^2}{2\nu k^2L}(1-e^{-2\nu k^2t}).
 $$
 
-という **独立な OU 型** 確率微分方程式の列に分解される。これがスケーリング解析の出発点である。
-
-初期条件 $h_{\mathbf k}(0)=0$ のとき、各モードの二乗振幅（構造因子）$S_{\mathbf k}(t)=\langle|h_{\mathbf k}(t)|^2\rangle$ は Itô 公式から
-
 $$
-S_{\mathbf k}(t)=\frac{\sigma^2}{2\nu k^2 L^d}
-\left(1-e^{-2\nu k^2 t}\right)
-\qquad (k\neq 0)
+\mathbb E W^2(t)=\mathbb E\left[\frac1L\int_0^L(h-\bar h)^2dx\right]=\sum_{k\ne0}S_k(t).
 $$
 
-を満たす。
+このフーリエ規約では、モード和に追加の $1/L$ は掛けない。コードが描く `mean_w` は $\mathbb E W$ の標本平均であり、$\sqrt{\mathbb E W^2}$ とは区別する。
 
-- **短期** $t\ll(\nu k^2)^{-1}$：$S_{\mathbf k}(t)\approx\sigma^2 t/L^d$（ノイズが白ノイズのまま蓄積）
-- **長期** $t\gg(\nu k^2)^{-1}$：$S_{\mathbf k}(t)\to\sigma^2/(2\nu k^2 L^d)$（拡散がそのモードを平衡化）
+### 成長期と飽和
 
-粗さはモード和で
-
-$$
-W^2(t)=\frac{1}{L^d}\sum_{\mathbf k\neq 0} S_{\mathbf k}(t)
-$$
-
-と書ける。
-
-### なぜ $W\sim t^{1/4}$ か（1+1 次元・無限系の成長期）
-
-1 次元無限系（または $t\ll L^2/\nu$）では
+1D 無限領域の積分近似から
 
 $$
-W^2(t)=\frac{\sigma^2}{2\pi}\int_{-\infty}^{\infty}\frac{dk}{2\nu k^2}
-\left(1-e^{-2\nu k^2 t}\right)
+\mathbb E W^2(t)=\frac{\sigma^2}{2\pi}\int_{-\infty}^{\infty}\frac{1-e^{-2\nu k^2t}}{2\nu k^2}dk
+=\sigma^2\sqrt{\frac{t}{2\pi\nu}}.
 $$
 
-と書ける。被積分関数は $k=0$ で $\propto t$、$k\to\infty$ で $\propto k^{-2}$ と減衰する。**成長期**ではクロスオーバー波数 $k_c\sim(\nu t)^{-1/2}$ 付近で
-
-- 低 $k$ 側：$1-e^{-2\nu k^2 t}\approx 2\nu k^2 t$ より $\int_0^{k_c} t\,dk\sim t\,k_c\sim t^{1/2}$
-- 高 $k$ 側：$1-e^{-2\nu k^2 t}\approx 1$ より $\int_{k_c}^{\infty} k^{-2}\,dk\sim k_c^{-1}\sim t^{1/2}$
-
-と両側が同じ $\sim(\nu t)^{1/2}$ のオーダーになる。したがって $W^2(t)\propto t^{1/2}$、
+したがって成長期には $\sqrt{\mathbb E W^2}\propto\sigma\nu^{-1/4}t^{1/4}$ で、領域長には依存しない。有限周期領域では正負両モードを足すと
 
 $$
-W(t)\propto\left(\frac{\sigma^2}{\nu}\right)^{1/2} t^{1/4}.
+\mathbb E W_{\rm sat}^2=2\sum_{n=1}^{\infty}\frac{\sigma^2L}{8\pi^2\nu n^2}
+=\frac{\sigma^2L}{24\nu}.
 $$
 
-**物理的には**、拡散 $\nu\partial_x^2 h$ が短波長のランダム起伏を消し、長波長成分だけが残る。各モードへのノイズ注入（$\propto t$）と拡散による有効カットオフ $k_c\sim t^{-1/2}$ のバランスが $W\sim t^{1/4}$ を決める。非線形項 $(\nabla h)^2$ がないため、KPZ の $t^{1/3}$ ではなく **EW 普遍級** $\beta=1/4$ になる。
+最小モードの緩和時間は $1/(\nu k_{\min}^2)=L^2/(4\pi^2\nu)$。構造因子の緩和時間はその半分である。各モードの平衡スペクトルは $S_k\propto k^{-2}$、振幅の RMS は $k^{-1}$。
 
-### 有限サイズ飽和
+Family–Vicsek 形は $W=L^\alpha f(t/L^z)$（係数は省略）。1D では $\alpha=1/2$, $\beta=1/4$, $z=2$ となり、成長期の $L$ 依存性は相殺する。2D の線形方程式でも $z=2$ だが、べき指数は $\alpha=\beta=0$ で、微視的カットオフを固定すると $\mathbb E W^2$ は成長期に $\log t$、飽和時に $\log L$ に比例する。$z$ を $0/0$ から求めない。
 
-周期長 $L$ では最小波数 $k_{\min}=2\pi/L$ 以下しか存在しない。全モードが平衡化するのに要する時間は
+これらは連続式の結果である。有限格子・有限時間刻みではスペクトルと定常分散が変わるため、[定量検証](../../../scripts/validate_continuous.py) ではまず実際の離散更新のモード分散と比較する。図の $t^{1/4}$ 参照線は傾きを固定して振幅を合わせたもので、独立な指数推定ではない。
 
-$$
-\tau_{\mathrm{sat}}\sim\frac{L^2}{\nu}
-$$
+## 出力
 
-（拡散時間）。$t\gg\tau_{\mathrm{sat}}$ では $S_k\to\sigma^2/(2\nu k^2 L)$ となり、1D 周期系では $k_n=2\pi n/L$ のモード和から
+- `results/edwards_wilkinson.png`: 最終プロファイル、各実現の粗さと平均、log-log 図。
+- `results/edwards_wilkinson.json`: 実効設定・実行コマンド・Python・主要依存の版。
+- `results/edwards_wilkinson.npz`: 記録時刻、各実現の粗さ、最終プロファイル。
 
-$$
-W_{\mathrm{sat}}^2=\sum_{n=1}^{\infty}\frac{\sigma^2 L}{8\pi^2\nu n^2}
-=\frac{\sigma^2 L}{48\nu},
-\qquad
-W_{\mathrm{sat}}\propto L^{1/2}.
-$$
+短縮時は `results/quick/` に保存し、ギャラリー画像を上書きしない。`ATLAS_OUTPUT_DIR` を指定するとそのディレクトリを使う。
 
-したがって log-log プロットでは $t^{1/4}$ 直線は **$t\lesssim L^2/\nu$ の早期区間** にのみ現れ、のちに水平に飽和する（[`edwards_wilkinson.py`](edwards_wilkinson.py) の参照線フィットもこの区間を想定）。
+## 実行
 
-### ある程度時間が経った後の $k^{-1}$ スケーリング
+```bash
+cd python/1_continuous_scheme/1_5_stochastic_term/edwards_wilkinson
+python3 edwards_wilkinson.py
+```
 
-周期境界 $[0,L)$ 上のフーリエ変換を
+| 環境変数 | 既定 | 意味 |
+|---|---|---|
+| `EW_QUICK` | 未設定 | `1` / `true` / `yes` で短縮モード（パラメータ表の QUICK 値。出力は `results/quick/`） |
+| `ATLAS_OUTPUT_DIR` | 未設定 | 指定するとそのディレクトリへ出力（共通モジュール `atlas_runtime` が読む） |
 
-$$
-\hat h(k,t)=\frac{1}{L}\int_0^L h(x,t)\,e^{-ikx}\,dx,
-\qquad
-h(x,t)=\sum_{k=2\pi n/L,\,n\in\mathbb Z} \hat h(k,t)\,e^{ikx}
-$$
+画面のないサーバでは `MPLBACKEND=Agg` を併用する。実測環境と短縮時間は [検証記録](../../../continuous_validation.md) に記す。
 
-とする（$k=0$ は平均モード）。各モードは前節の $h_{\mathbf k}$ と同一で、$S(k,t)=\langle|\hat h(k,t)|^2\rangle$ は $k\neq 0$ で
+## 2D pattern stock
 
-$$
-S(k,t)=\frac{\sigma^2}{2\nu k^2 L}
-\left(1-e^{-2\nu k^2 t}\right)
-$$
-
-を満たす。
-
-**モードごとの平衡化。** 波数 $k$ の緩和時定数は $\tau_k\sim 1/(\nu k^2)$ である。したがって **ある時刻 $t$ より十分後**（$t\gg\tau_k$）には、そのモードは平衡値
-
-$$
-S(k,\infty)=\frac{\sigma^2}{2\nu k^2 L}
-\qquad (k\neq 0)
-$$
-
-に達する。振幅の平均（複素ガウス分布では $\langle|\hat h|\rangle\propto\sqrt{\langle|\hat h|^2\rangle}$）は
-
-$$
-\langle|\hat h(k,\infty)|\rangle
-\propto\sqrt{S(k,\infty)}
-\propto k^{-1}
-$$
-
-という **$k^{-1}$ スケーリング** を示す。構造因子 $S(k,\infty)\propto k^{-2}$ と同値である。
-
-**なぜ $k^{-1}$ か（フラクチュエーション–散逸平衡）。** モード $k$ の OU 型方程式 $\partial_t\hat h=-\nu k^2\hat h+\hat\eta_k$ において、定常状態ではノイズ注入率と拡散による減衰率が釣り合う。白ノイズ $\langle\hat\eta_k(t)\hat\eta_{-k}(t')\rangle=\sigma^2/L\,\delta(t-t')$ から注入されるパワーは **$k$ に依存しない**（$O(\sigma^2/L)$）。一方、線形減衰 $\nu k^2\hat h$ による散逸は **$k$ が大きいほど強い**。平衡条件 $\nu k^2 S(k,\infty)\sim\sigma^2/L$ より $S(k,\infty)\propto k^{-2}$、すなわち $\langle|\hat h(k,\infty)|\rangle\propto k^{-1}$ となる。
-
-**物理的解釈。** 拡散 $\nu\partial_x^2 h$ は波数 $k$ に対して $\nu k^2$ 倍の減衰を与えるため、短波長（大 $k$）ほどノイズで励起されても振幅が抑えられる。十分時間が経って各モードが平衡に入ると、スペクトルは「長波長優位」の $\propto k^{-2}$（振幅 $\propto k^{-1}$）になる。これが粗さ $W_{\mathrm{sat}}\propto L^{1/2}$ の直接の原因でもあり、
-
-$$
-W_{\mathrm{sat}}^2
-=\sum_{k\neq 0} S(k,\infty)
-\sim\int_{2\pi/L}^{k_{\max}}\frac{dk}{k^2}
-\propto L
-$$
-
-と $k^{-2}$ スペクトルを $k_{\min}\sim 1/L$ から積分すると $\alpha=1/2$ が得られる。
-
-**時間依存との関係。** 成長期 $t\ll L^2/\nu$ では $k_c\sim(\nu t)^{-1/2}$ より大きい $k$ だけが既に $k^{-1}$ 平衡スペクトルに入り、それより小さい $k$ はまだ $S(k,t)\approx\sigma^2 t/L$ と成長中である。$t\gg L^2/\nu$ では **すべての $k\ge 2\pi/L$** が平衡化し、$\langle|\hat h(k,\infty)|\rangle\propto k^{-1}$ が全波数域で成り立つ。
-
-### 動的スケーリング（Family–Vicsek）
-
-Family–Vicsek の動的スケーリング仮定
-
-$$
-W(L,t)=L^{\alpha}\,f\!\left(\frac{t}{L^{z}}\right),
-\qquad
-f(u\to 0)\propto u^{\beta},\quad f(u\to\infty)=\mathrm{const.}
-$$
-
-により、粗さ指数 $\alpha$、成長指数 $\beta$、動的指数 $z$ が定義される。EW は **線形** なので重み付け次元解析（拡散 $\nu$ の次元 $[\nu]=L^2/T$、ノイズ $\sigma$ の次元 $[\sigma]=L^{(1-d)/2}/T^{1/2}$）から
-
-| 空間次元 $d$ | $\alpha$ | $\beta$ | $z=\alpha/\beta$ |
-|:---:|:---:|:---:|:---:|
-| $d=1$ | $1/2$ | $1/4$ | $2$ |
-| $d=2$ | $0$ | $1/2$ | $0$ |
-
-1+1 次元 EW では $\boxed{W\sim L^{1/2}\,t^{1/4}}$（成長期）が標準結果である。2D 界面では $\alpha=0$ となり $W$ は $L$ にほぼ依存せず $\sim t^{1/2}$ で増える。
-
-### 実装との対応
-
-[`edwards_wilkinson.py`](edwards_wilkinson.py) の離散更新
-
-$$
-\Delta h_i=\nu(\Delta h)_i\,\Delta t+\sigma\sqrt{\frac{\Delta t}{\Delta x}}\,\xi_i^n,
-\qquad \xi_i^n\sim\mathcal N(0,1)
-$$
-
-は、1D 空間白色ノイズ $\sigma^2\delta(x-x')\delta(t-t')$ の Itô 離散化に対応する（$\Delta t$ と $\Delta x$ のスケールが一致すると連続極限の強度 $\sigma^2$ を保つ）。陽式拡散の安定条件 $\Delta t\le\Delta x^2/(2\nu)$ 下で、上記の連続極限スケーリングが数値的に確認できる。
+- x-t plot を異なるシードで生成する。
