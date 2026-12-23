@@ -91,7 +91,7 @@ $$
 
 $$
 A(k)=J-k^2D,\qquad
-\sigma_{\max}(k)=\max\operatorname{Re}\lambda(A(k))
+\sigma_{\max}(k)=\max\mathrm{Re}\thinspace \lambda(A(k))
 $$
 
 を掃引し、最不安定モード $k_{\ast}$ と初期波長

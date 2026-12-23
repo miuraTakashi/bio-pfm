@@ -81,7 +81,7 @@ $$
 
 $$
 A(k)=J-k^2D,\qquad
-\sigma_{\max}(k)=\max\operatorname{Re}\lambda(A(k))
+\sigma_{\max}(k)=\max\mathrm{Re}\thinspace \lambda(A(k))
 $$
 
 を計算し、最不安定波数 $k_{\ast}$ と理論波長 $\lambda_{\ast}=2\pi/k_{\ast}$ を推定する。

@@ -151,7 +151,7 @@ $$
 $\alpha \gt \alpha_c$ での最大実部成長率は $k=\pi$ で
 
 $$
-\sigma_{\max}(\alpha)=\max_{k}\operatorname{Re}\lambda_{\max}(k)
+\sigma_{\max}(\alpha)=\max_{k}\mathrm{Re}\thinspace \lambda_{\max}(k)
 =\frac{-5+\sqrt{8\alpha+5}}{2}
 \quad (\alpha \ge \alpha_c).
 $$

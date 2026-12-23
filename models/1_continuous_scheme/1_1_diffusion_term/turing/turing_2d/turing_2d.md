@@ -96,7 +96,7 @@ $$
 を用い、
 
 $$
-\sigma_{\max}(k)=\max\operatorname{Re}\lambda(A(k))
+\sigma_{\max}(k)=\max\mathrm{Re}\thinspace \lambda(A(k))
 $$
 
 から最不安定波数 $k_{\ast}$ と初期波長 $\lambda_{\ast}=2\pi/k_{\ast}$ を推定する。実装では最終 2D 場（`q=0` ケース）の等方平均パワースペクトルから支配的波数 $k_{\mathrm{spec}}$ も算出し、理論値と併記する。
