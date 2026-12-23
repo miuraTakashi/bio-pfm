@@ -13,7 +13,7 @@
 頭蓋縫合では、2 枚の骨の間に未分化な縫合組織の隙間が保たれたまま、骨の縁が指状に入り組む（interdigitation）。
 
 - **骨と縫合組織**: 骨（$u\approx1$）と縫合組織（$u\approx0$）を 1 本のフェーズフィールド $u$ で表す。骨前線は幅の有限な界面で、Allen–Cahn 型の非保存緩和により曲率を減らす（平らにする）方向に動く。
-- **骨形成シグナル**: 縫合組織（$1-u$）で生成され、一様に減衰し、拡散する場 $v$ を置く。$v$ が臨界値 $v_*$ を超える場所では骨前線が縫合側へ進み、下回ると退く（駆動 $F(v)=g\,(v-v_*)$）。
+- **骨形成シグナル**: 縫合組織（$1-u$）で生成され、一様に減衰し、拡散する場 $v$ を置く。$v$ が臨界値 $v_{\ast}$ を超える場所では骨前線が縫合側へ進み、下回ると退く（駆動 $F(v)=g\thinspace(v-v_{\ast})$）。
 - **隙間の維持**: 骨が縫合に入り込むと生成源（$1-u$）が減って $v$ が下がるので、前線は止まり、一定幅の隙間が残る。
 - **入り組み**: 縫合側へ突き出た骨の先端は周囲の縫合組織から $v$ を受け取りやすく、さらに進む。この拡散を介した不安定化と界面の曲率による安定化（$\sigma$）が競合し、前線が蛇行して入り組む（「数理解析」）。
 - これらを式にしたのが次節の 2 場系である。
@@ -25,7 +25,7 @@
 $$
 \frac{\partial u}{\partial t}
 = \frac{c_0^2}{\tau}\Delta u
-+ \frac{1}{\epsilon^2\tau}\,u(1-u)\Bigl(u-\tfrac12 + \frac{\epsilon}{\sqrt{2}\,c_0}\,F(v)\Bigr),
++ \frac{1}{\epsilon^2\tau}\thinspace u(1-u)\Bigl(u-\tfrac12 + \frac{\epsilon}{\sqrt{2}\thinspace c_0}\thinspace F(v)\Bigr),
 $$
 
 $$
@@ -37,7 +37,7 @@ $$
 旧ノートブック形:
 
 $$
-\frac{\partial u}{\partial t} = u(1-u)\Bigl(u-\tfrac12 - \tfrac{0.1(0.44-v)}{\sqrt{2\sigma}}\Bigr) + \sigma\,\Delta u
+\frac{\partial u}{\partial t} = u(1-u)\Bigl(u-\tfrac12 - \tfrac{0.1(0.44-v)}{\sqrt{2\sigma}}\Bigr) + \sigma\thinspace\Delta u
 $$
 
 | 記号 | 意味 | 既定値（デモ） |
@@ -45,15 +45,15 @@ $$
 | $\sigma$ | **物理量**: $u$ の拡散係数 $d_u=c_0^2/\tau$ | 0.0045 |
 | $c_0$ | 速度スケール（$\tau=1$ のとき $c_0=\sqrt\sigma$） | $\sqrt\sigma\approx0.0671$ |
 | $\tau$ | 時間スケール（フリーパラメータ） | 1.0 |
-| $v_*$ | 臨界濃度 | 0.44 |
-| $F(v)$ | 標準駆動 | $0.1\,(v-v_*)$ |
+| $v_{\ast}$ | 臨界濃度 | 0.44 |
+| $F(v)$ | 標準駆動 | $0.1\thinspace(v-v_{\ast})$ |
 
 **物理式（数値計算・線形安定性で使用）**:
 
 $$
 \frac{\partial u}{\partial t}
-= \sigma\,\Delta u
-+ u(1-u)\Bigl(u-\tfrac12 + \frac{0.1\,(v-v_*)}{\sqrt{2\sigma}}\Bigr)
+= \sigma\thinspace\Delta u
++ u(1-u)\Bigl(u-\tfrac12 + \frac{0.1\thinspace(v-v_{\ast})}{\sqrt{2\sigma}}\Bigr)
 $$
 
 **ε について**: 上の Allen–Cahn 標準形への書き換えでは ε は記法上のフリーパラメータ。本実装は物理式を直接積分するため **ε は安定性にも時間発展にも入らない**（標準形で ε=1, τ=1, c₀=√σ と同値）。
@@ -97,8 +97,8 @@ $$
 | `DEFAULT_C0` | $c_0$ | $\sqrt{0.0045}\approx0.0671$ | — | 速度スケール（$d_u=c_0^2/\tau$） |
 | `DEFAULT_TAU` | $\tau$ | 1.0 | — | 時間スケール |
 | `DEFAULT_DV` | $d_v$ | 0.1 | — | $v$ の拡散係数 |
-| `DEFAULT_V_STAR` | $v_*$ | 0.44 | — | 臨界濃度 |
-| `DEFAULT_FORCING_GAIN` | $g$ | 0.1 | — | 駆動ゲイン（$F(v)=g\,(v-v_*)$） |
+| `DEFAULT_V_STAR` | $v_{\ast}$ | 0.44 | — | 臨界濃度 |
+| `DEFAULT_FORCING_GAIN` | $g$ | 0.1 | — | 駆動ゲイン（$F(v)=g\thinspace(v-v_{\ast})$） |
 | `DEFAULT_DOMAIN_SIZE` | $L$ | 10.0 | — | 領域一辺 |
 | `DEFAULT_BAND_HALF_WIDTH` | $w$ | 1.0 | — | 線形安定性の基準バンド半幅（ギャップ幅 $2w=2$） |
 | `DEFAULT_DX`, `DEFAULT_DY` | $\Delta x, \Delta y$ | 0.1, 0.1 | — | 空間刻み |
@@ -115,15 +115,15 @@ $$
 
 - **基準解**: 領域 $L=10$ 上の平坦中央バンド（$|y-L/2|\lt w$ で $u=0$、それ以外 $u=1$、$w=1$ → ギャップ幅 2）
 - **定常連成**: `pseudotime_relax_band_1d` で $(u_0,v_0)$ に半陰式擬似時間緩和
-- **in-phase 摂動**: $y=L/2$ に関する鏡映偶モードの $\max_k \mathrm{Re}\,\lambda(k)$
+- **in-phase 摂動**: $y=L/2$ に関する鏡映偶モードの $\max_k \mathrm{Re}\thinspace\lambda(k)$
 - **2D との対応**: 解析の $k$ は 2D の **界面蛇行方向（x）** の波数に対応
 - **sharp-interface 極限**: 物理拡散 $\sigma\to0$ で in-phase 枝が不安定化しうる
 
 ### 線形安定性 PNG の読み方
 
 - 平坦バンド定常解近傍の **in-phase 分岐** の線形成長率（横軸 $k$ はバンドに沿った x 方向）。
-- $\max_k \mathrm{Re}\,\lambda(k) \gt 0$ なら、その $k^*$ から最不安定波長 $2\pi/k^*$ を読み取れる。
-- $\max_k \mathrm{Re}\,\lambda(k) \lt 0$ でも、2D 非線形過渡・有限振幅・ノイズ付き初期条件では模様が現れうる。
+- $\max_k \mathrm{Re}\thinspace\lambda(k) \gt 0$ なら、その $k^{\ast}$ から最不安定波長 $2\pi/k^{\ast}$ を読み取れる。
+- $\max_k \mathrm{Re}\thinspace\lambda(k) \lt 0$ でも、2D 非線形過渡・有限振幅・ノイズ付き初期条件では模様が現れうる。
 
 ### 安定性解析手順（バンド、再現メモ）
 

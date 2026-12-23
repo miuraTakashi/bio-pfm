@@ -53,7 +53,7 @@ $$
 | 境界 | 周期 |
 | 初期条件 | FHN/Brusselator: 均一定常解 + 標準偏差 0.02 の正規乱数；Gray–Scott: $u=1,v=0$ に中央 $10^3$ セルの立方体シード（$u\approx0.5$, $v\approx0.25$、原著 Sec. IV） |
 | 時間刻み | 既定 `dt = 0.1`（原著は Eyre 型ソルバで `δt = 0.2`）、12000 ステップ |
-| ノイズ | `TURING_3D_NOISE` $=\sigma\gt 0$ のとき各ステップ後に $u,v$ へ $\sigma\,(\xi-1/2)$（$\xi$ は一様乱数）を加える |
+| ノイズ | `TURING_3D_NOISE` $=\sigma\gt 0$ のとき各ステップ後に $u,v$ へ $\sigma\thinspace(\xi-1/2)$（$\xi$ は一様乱数）を加える |
 
 ## パラメータ一覧
 
@@ -89,7 +89,7 @@ $$
 
 ## 数理解析
 
-解析図（`*_analysis.png`）は均一定常解での $\sigma_{\max}(k)=\max\mathrm{Re}\,\lambda(J-k^2 D)$ と最不安定波数 $k_*$ を示す（FHN は $\beta=0.04$、Gray–Scott は $F=0.03$）。
+解析図（`*_analysis.png`）は均一定常解での $\sigma_{\max}(k)=\max\mathrm{Re}\thinspace\lambda(J-k^2 D)$ と最不安定波数 $k_{\ast}$ を示す（FHN は $\beta=0.04$、Gray–Scott は $F=0.03$）。
 
 ### 3D パターン名と幾何（プライマ）
 
@@ -104,11 +104,11 @@ Shoji et al. や本デモのギャラリーで使う名称は、**活性成分 $
 | **Lamella（ラメラ）** | $\phi=\cos(kz)$ | $z$ に垂直な層（板） |
 | **Perforated lamella** | $\phi=\cos(kz)+\alpha\cos(kx)\cos(ky)$ | 層内に穴の開いた層 |
 | **BCC** | $\phi=\cos(kx)+\cos(ky)+\cos(kz)$ | 立方系の斑点／ドメイン（体心立方モチーフ） |
-| **FCC** | $\phi=\sum_{\langle111\rangle}\cos(\mathbf{k}\!\cdot\!\mathbf{x})$（4 本） | 面心立方型の対称性 |
+| **FCC** | $\phi=\sum_{\langle111\rangle}\cos(\mathbf{k}\negthinspace\cdot\negthinspace\mathbf{x})$（4 本） | 面心立方型の対称性 |
 | **Single gyroid** | $\phi=\sin kx\cos ky+\sin ky\cos kz+\sin kz\cos kx$ | 1 つの gyroid ネットワーク（TPMS） |
 | **Double gyroid** | $\phi=\cos kx\sin ky+\cos ky\sin kz+\cos kz\sin kx$ | 二重ネットワーク gyroid の低モード近似 |
 | **Diamond** | $\phi=\sin kx\sin ky\sin kz+\cos kx\cos ky\cos kz$ | Schwarz **D** 型 TPMS |
-| **Fddd** | $\phi=\cos(kx)+\cos(1.31\,ky)+\cos(0.87\,kz)$ | 直方晶（非等方）の 3 波和 |
+| **Fddd** | $\phi=\cos(kx)+\cos(1.31\thinspace ky)+\cos(0.87\thinspace kz)$ | 直方晶（非等方）の 3 波和 |
 
 - **TPMS**（triply periodic minimal surface）: 周期境界内で $\phi=0$ が極小曲面に近い形状を与える曲面族。gyroid・diamond はその代表。
 - **BCC / FCC**: 結晶構造の名前が付いた **波数ベクトルの対称性** の呼び方。2D の「斑点」と同様、3D では立方・面心立方のモジュレーションに対応する。

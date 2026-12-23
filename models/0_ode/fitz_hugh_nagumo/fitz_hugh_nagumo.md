@@ -23,10 +23,10 @@
 
 $$
 \frac{dv}{dt} = v - \frac{v^3}{3} - w + I,\qquad
-\frac{dw}{dt} = \frac{v + a - b\,w}{\tau}.
+\frac{dw}{dt} = \frac{v + a - b\thinspace w}{\tau}.
 $$
 
-初期条件は平衡点 $(v^*,w^*)$ から $v$ だけをずらした点 $(v^*+\delta v,\ w^*)$（$\delta v$ は `v_perturb`）。
+初期条件は平衡点 $(v^{\ast},w^{\ast})$ から $v$ だけをずらした点 $(v^{\ast}+\delta v,\ w^{\ast})$（$\delta v$ は `v_perturb`）。
 
 ## 出典（原著・標準文献）
 
@@ -85,86 +85,86 @@ $$
 
 ### 平衡点
 
-上記 2 本のヌルクラインの **交点** $(v^*, w^*)$ が平衡点。$w^* = (v^*+a)/b$ として、$v^*$ は
+上記 2 本のヌルクラインの **交点** $(v^{\ast}, w^{\ast})$ が平衡点。$w^{\ast} = (v^{\ast}+a)/b$ として、$v^{\ast}$ は
 
 $$
-v^* - \frac{(v^*)^3}{3} + I = \frac{v^*+a}{b}
+v^{\ast} - \frac{(v^{\ast})^3}{3} + I = \frac{v^{\ast}+a}{b}
 $$
 
 を満たす（コードでは Newton 法、`find_fixed_point`）。
 
 ### 線形化とヤコビアン（Jacobian）
 
-平衡点 $(v^*, w^*)$ 付近では、ベクトル場 $(\dot v, \dot w) = (f(v,w), g(v,w))$ を一次項まで展開する。**ヤコビアン** $J$ は、その線形部分の係数行列（用語: `GLOSSARY.md`）。
+平衡点 $(v^{\ast}, w^{\ast})$ 付近では、ベクトル場 $(\dot v, \dot w) = (f(v,w), g(v,w))$ を一次項まで展開する。**ヤコビアン** $J$ は、その線形部分の係数行列（用語: `GLOSSARY.md`）。
 
 $$
 f(v,w) = v - \frac{v^3}{3} - w + I,\qquad
-g(v,w) = \frac{v + a - b\,w}{\tau}.
+g(v,w) = \frac{v + a - b\thinspace w}{\tau}.
 $$
 
-$\delta v = v - v^*$, $\delta w = w - w^*$ とすると $\dot{\boldsymbol{\delta}} \approx J\,\boldsymbol{\delta}$（$\boldsymbol{\delta}=(\delta v,\delta w)^\mathsf{T}$）。成分は偏微分で
+$\delta v = v - v^{\ast}$, $\delta w = w - w^{\ast}$ とすると $\dot{\boldsymbol{\delta}} \approx J\thinspace\boldsymbol{\delta}$（$\boldsymbol{\delta}=(\delta v,\delta w)^\mathsf{T}$）。成分は偏微分で
 
 $$
-J_{11} = \frac{\partial f}{\partial v}\Big|_* = 1 - (v^*)^2,\quad
-J_{12} = \frac{\partial f}{\partial w}\Big|_* = -1,
+J_{11} = \frac{\partial f}{\partial v}\Big|_{\ast} = 1 - (v^{\ast})^2,\quad
+J_{12} = \frac{\partial f}{\partial w}\Big|_{\ast} = -1,
 $$
 $$
-J_{21} = \frac{\partial g}{\partial v}\Big|_* = \frac{1}{\tau},\quad
-J_{22} = \frac{\partial g}{\partial w}\Big|_* = -\frac{b}{\tau}.
+J_{21} = \frac{\partial g}{\partial v}\Big|_{\ast} = \frac{1}{\tau},\quad
+J_{22} = \frac{\partial g}{\partial w}\Big|_{\ast} = -\frac{b}{\tau}.
 $$
 
 まとめると
 
 $$
-J = \begin{pmatrix} 1 - (v^*)^2 & -1 \\ 1/\tau & -b/\tau \end{pmatrix}.
+J = \begin{pmatrix} 1 - (v^{\ast})^2 & -1 \\ 1/\tau & -b/\tau \end{pmatrix}.
 $$
 
 **各成分の意味（直感）**
 
-- $J_{11} = 1-(v^*)^2$: 平衡点における $v$ の「局所反応」$\partial f/\partial v$。$|v^*|<1$ なら正（自己増強）、$|v^*|>1$ なら負（飽和）。
+- $J_{11} = 1-(v^{\ast})^2$: 平衡点における $v$ の「局所反応」$\partial f/\partial v$。$|v^{\ast}|<1$ なら正（自己増強）、$|v^{\ast}|>1$ なら負（飽和）。
 - $J_{12} = -1$: 抑制変数 $w$ が $v$ を常に押し下げる。
 - $J_{21} = 1/\tau$: 遅い $w$ が $v$ を追従する結合；$\tau \gg 1$ なので小さく、**$w$ は $v$ より遅い**（時間分離）。
 - $J_{22} = -b/\tau$: $w$ の減衰（常に負）。
 
 **固有値と安定性**
 
-固有値 $\lambda$ は特性方程式 $\lambda^2 - (\mathrm{tr}\,J)\lambda + \det J = 0$ の解。2 次元の Routh–Hurwitz 型判別:
+固有値 $\lambda$ は特性方程式 $\lambda^2 - (\mathrm{tr}\thinspace J)\lambda + \det J = 0$ の解。2 次元の Routh–Hurwitz 型判別:
 
 $$
-\mathrm{tr}\,J = J_{11}+J_{22} = 1 - (v^*)^2 - \frac{b}{\tau},\qquad
-\det J = J_{11}J_{22}-J_{12}J_{21} = \frac{1}{\tau}\bigl(1 - b(1 - (v^*)^2)\bigr).
+\mathrm{tr}\thinspace J = J_{11}+J_{22} = 1 - (v^{\ast})^2 - \frac{b}{\tau},\qquad
+\det J = J_{11}J_{22}-J_{12}J_{21} = \frac{1}{\tau}\bigl(1 - b(1 - (v^{\ast})^2)\bigr).
 $$
 
 | 条件 | 線形化のタイプ |
 |------|----------------|
 | $\det J \lt 0$ | **鞍点**（saddle）：1 方向は不安定、もう 1 方向は安定 |
-| $\det J \gt 0$ かつ $\mathrm{tr}\,J \lt 0$ | **安定**（焦点またはノード） |
-| $\det J \gt 0$ かつ $\mathrm{tr}\,J \gt 0$ | **不安定**（焦点またはノード） |
+| $\det J \gt 0$ かつ $\mathrm{tr}\thinspace J \lt 0$ | **安定**（焦点またはノード） |
+| $\det J \gt 0$ かつ $\mathrm{tr}\thinspace J \gt 0$ | **不安定**（焦点またはノード） |
 
-判別式 $\Delta = (\mathrm{tr}\,J)^2 - 4\det J$ で焦点かノードかを分ける。
+判別式 $\Delta = (\mathrm{tr}\thinspace J)^2 - 4\det J$ で焦点かノードかを分ける。
 
-- $\Delta < 0$: 固有値は共役複素数 → **焦点**（位相平面で渦状）。$\mathrm{tr}\,J<0$ なら減衰振動で平衡点へ、$\mathrm{tr}\,J>0$ なら振幅増大（Hopf 直後はここ）。
+- $\Delta < 0$: 固有値は共役複素数 → **焦点**（位相平面で渦状）。$\mathrm{tr}\thinspace J<0$ なら減衰振動で平衡点へ、$\mathrm{tr}\thinspace J>0$ なら振幅増大（Hopf 直後はここ）。
 - $\Delta > 0$: 固有値は実数 → **ノード**（単調または指数の直線的接近・発散）。
 
 本デモの 2 点（$I=0$, $I=0.5$）ではいずれも $\det J>0$、$\Delta<0$ なので **焦点型**（表の「安定焦点」「不安定焦点」）。
 
 ### Hopf 分岐
 
-$\det J > 0$ のままパラメータを動かして $\mathrm{tr}\,J$ が 0 を横切ると、共役複素固有値 $\lambda = \frac12\mathrm{tr}\,J \pm i\omega$ の **実部の符号が負から正へ変わり**、安定焦点が不安定焦点に切り替わる。これが **Hopf 分岐**（Andronov–Hopf 分岐）で、平衡点の近傍に周期軌道（角振動数 $\approx\omega=\sqrt{\det J}$）が生まれる・消える点である。条件 $\mathrm{tr}\,J = 0$ は
+$\det J > 0$ のままパラメータを動かして $\mathrm{tr}\thinspace J$ が 0 を横切ると、共役複素固有値 $\lambda = \frac12\mathrm{tr}\thinspace J \pm i\omega$ の **実部の符号が負から正へ変わり**、安定焦点が不安定焦点に切り替わる。これが **Hopf 分岐**（Andronov–Hopf 分岐）で、平衡点の近傍に周期軌道（角振動数 $\approx\omega=\sqrt{\det J}$）が生まれる・消える点である。条件 $\mathrm{tr}\thinspace J = 0$ は
 
 $$
-(v^*)^2 = 1 - \frac{b}{\tau}
+(v^{\ast})^2 = 1 - \frac{b}{\tau}
 $$
 
-（$a=0.7$, $b=0.8$, $\tau=10$ のとき $(v^*)^2 = 0.92$）。実際に追跡する平衡点枝（本デモでは $v^* < 0$）では、$I$ を増やすと $\mathrm{tr}\,J$ が負から正へ渡り、**Hopf 分岐は $I_H \approx 0.341$**（$v^* \approx -0.959$、$\omega \approx 0.306$、周期 $2\pi/\omega \approx 20.5$）。
+（$a=0.7$, $b=0.8$, $\tau=10$ のとき $(v^{\ast})^2 = 0.92$）。実際に追跡する平衡点枝（本デモでは $v^{\ast} < 0$）では、$I$ を増やすと $\mathrm{tr}\thinspace J$ が負から正へ渡り、**Hopf 分岐は $I_H \approx 0.341$**（$v^{\ast} \approx -0.959$、$\omega \approx 0.306$、周期 $2\pi/\omega \approx 20.5$）。
 
 #### 超臨界 Hopf と亜臨界 Hopf
 
-線形化（$\mathrm{tr}\,J$ の符号）は平衡点が安定か不安定かしか教えない。分岐点の近くで **どんな周期軌道が、どちら側に生まれるか** は非線形項（2 次・3 次）で決まり、次の 2 種類に分かれる。
+線形化（$\mathrm{tr}\thinspace J$ の符号）は平衡点が安定か不安定かしか教えない。分岐点の近くで **どんな周期軌道が、どちら側に生まれるか** は非線形項（2 次・3 次）で決まり、次の 2 種類に分かれる。
 
 | | **超臨界**（supercritical） | **亜臨界**（subcritical） |
 |---|---|---|
-| 生まれる周期軌道 | 平衡点が不安定化した側（$\mathrm{tr}\,J\gt 0$）に **安定な** リミットサイクル | 平衡点がまだ安定な側（$\mathrm{tr}\,J\lt 0$）に **不安定な** 周期軌道 |
+| 生まれる周期軌道 | 平衡点が不安定化した側（$\mathrm{tr}\thinspace J\gt 0$）に **安定な** リミットサイクル | 平衡点がまだ安定な側（$\mathrm{tr}\thinspace J\lt 0$）に **不安定な** 周期軌道 |
 | 振幅 | 分岐点から $\sqrt{\lvert I-I_H\rvert}$ に比例して **連続的に** 0 から成長 | 分岐点を越えた瞬間、遠くの大振幅アトラクターへ **不連続に飛ぶ** |
 | 双安定性 | なし | 分岐点手前で **安定平衡点と大振幅振動が共存**（不安定周期軌道が境界） |
 | ヒステリシス | なし | あり（$I$ を戻しても、振動は $I_H$ より下まで続く） |
@@ -183,14 +183,14 @@ $$
 
 ### 既定パラメータでの 2 レジーム（$a=0.7$, $b=0.8$, $\tau=10$）
 
-| $I$ | $(v^*, w^*)$（概算） | $\mathrm{tr}\,J$ | $\det J$ | 線形安定性 | 非線形挙動（図） |
+| $I$ | $(v^{\ast}, w^{\ast})$（概算） | $\mathrm{tr}\thinspace J$ | $\det J$ | 線形安定性 | 非線形挙動（図） |
 |-----|----------------------|------------------|----------|------------|------------------|
-| $0$ | $(-1.20,\,-0.62)$ | $\lt 0$ | $\gt 0$ | **安定焦点**（減衰振動） | 小摂動は平衡点へ戻るが、$v$ の大きな摂動で **1 回のスパイク**（興奮性） |
-| $0.5$ | $(-0.80,\,-0.13)$ | $\gt 0$ | $\gt 0$ | **不安定焦点** | 平衡点から離れ **リミットサイクル**（limit cycle、持続振動） |
+| $0$ | $(-1.20,\thinspace-0.62)$ | $\lt 0$ | $\gt 0$ | **安定焦点**（減衰振動） | 小摂動は平衡点へ戻るが、$v$ の大きな摂動で **1 回のスパイク**（興奮性） |
+| $0.5$ | $(-0.80,\thinspace-0.13)$ | $\gt 0$ | $\gt 0$ | **不安定焦点** | 平衡点から離れ **リミットサイクル**（limit cycle、持続振動） |
 
 $I=0$ では線形理論上は安定だが、$v$–$w$ 平面では閾値を超える摂動だけが大振幅の発火軌道になる（上表の「興奮性」）。$I=0.5$ では線形不安定焦点のまわりに安定なリミットサイクル（limit cycle）が現れる（用語: `GLOSSARY.md`）。
 
-本スクリプトは **固有値の数値計算や分岐図のプロットは行わない**が、上記を $(v^*, w^*)$ に代入すれば評価できる。
+本スクリプトは **固有値の数値計算や分岐図のプロットは行わない**が、上記を $(v^{\ast}, w^{\ast})$ に代入すれば評価できる。
 
 ![位相平面・ヌルクラインと時系列（興奮型 $I=0$ / 振動型 $I=0.5$）](figures/fitz_hugh_nagumo.png)
 

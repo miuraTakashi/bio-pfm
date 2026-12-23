@@ -25,7 +25,7 @@ $$
 $$
 
 $$
-\mathbf{r}_i(t+1)=\mathbf{r}_i(t)+v_0\,(\cos\theta_i,\sin\theta_i)\,\Delta t.
+\mathbf{r}_i(t+1)=\mathbf{r}_i(t)+v_0\thinspace(\cos\theta_i,\sin\theta_i)\thinspace\Delta t.
 $$
 
 ここで $N_i$ は半径 $r_0$ 以内の近傍（自分自身を含む。距離は最小像規約で計算）。初期条件は位置・向きとも一様乱数（`seed` 固定）。

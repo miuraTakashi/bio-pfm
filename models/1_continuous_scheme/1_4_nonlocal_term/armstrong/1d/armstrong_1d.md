@@ -26,8 +26,8 @@
 `armstrong_1d.py`（$D=1$、$m=1$）が解く方程式:
 
 $$
-\frac{\partial u}{\partial t}=\frac{\partial^2 u}{\partial x^2}-\frac{\partial}{\partial x}\bigl(u\,K_u\bigr),\qquad
-\frac{\partial v}{\partial t}=\frac{\partial^2 v}{\partial x^2}-\frac{\partial}{\partial x}\bigl(v\,K_v\bigr)
+\frac{\partial u}{\partial t}=\frac{\partial^2 u}{\partial x^2}-\frac{\partial}{\partial x}\bigl(u\thinspace K_u\bigr),\qquad
+\frac{\partial v}{\partial t}=\frac{\partial^2 v}{\partial x^2}-\frac{\partial}{\partial x}\bigl(v\thinspace K_v\bigr)
 $$
 
 $$
@@ -35,14 +35,14 @@ g_{uu}=g_{vu}=u\Bigl(1-\frac{u+v}{m}\Bigr),\quad g_{vv}=g_{uv}=v\Bigl(1-\frac{u+
 $$
 
 $$
-F_u=S_u\,g_{uu}+C\,g_{uv},\qquad F_v=S_v\,g_{vv}+C\,g_{vu}
+F_u=S_u\thinspace g_{uu}+C\thinspace g_{uv},\qquad F_v=S_v\thinspace g_{vv}+C\thinspace g_{vu}
 $$
 
 $$
 K_u(x_i)=\sum_{k=1}^{r}\bigl[F_u(x_{i+k})-F_u(x_{i-k})\bigr],\qquad r=\mathrm{round}(R/\Delta x)
 $$
 
-（$K_v$ も同型）。$K$ は感覚半径内の右側と左側の接着の差（反対称カーネル $\{1,\ldots,1,0,-1,\ldots,-1\}$、長さ $2r+1$ との畳み込み）で、連続形では $K_u\approx\frac{1}{\Delta x}\int_0^R\bigl[F_u(x+\rho)-F_u(x-\rho)\bigr]\,\mathrm d\rho$ に当たる。格子和に $\Delta x$ を掛けていないため、$S_u,S_v,C$ の値は格子単位での係数である。
+（$K_v$ も同型）。$K$ は感覚半径内の右側と左側の接着の差（反対称カーネル $\{1,\ldots,1,0,-1,\ldots,-1\}$、長さ $2r+1$ との畳み込み）で、連続形では $K_u\approx\frac{1}{\Delta x}\int_0^R\bigl[F_u(x+\rho)-F_u(x-\rho)\bigr]\thinspace\mathrm d\rho$ に当たる。格子和に $\Delta x$ を掛けていないため、$S_u,S_v,C$ の値は格子単位での係数である。
 
 ## 出典（原著・標準文献）
 
@@ -60,10 +60,10 @@ $$
 $g_{uu}=g_{vu}=u(1-u-v),\ g_{vv}=g_{uv}=v(1-u-v)$（$u+v \lt 1$）を用い、
 Fig.9 キャプションの 4 シナリオ
 
-- A Mixing: $(S_u,S_v,C)=(25,\,7.5,\,22.5)$
-- B Engulfment: $(250,\,25,\,50)$
-- C Partial engulfment: $(25,\,25,\,12.5)$
-- D Complete sorting: $(25,\,7.5,\,0)$
+- A Mixing: $(S_u,S_v,C)=(25,\thinspace7.5,\thinspace22.5)$
+- B Engulfment: $(250,\thinspace25,\thinspace50)$
+- C Partial engulfment: $(25,\thinspace25,\thinspace12.5)$
+- D Complete sorting: $(25,\thinspace7.5,\thinspace0)$
 
 を $L=20$ 上で積分し、`t=0,5,10,500` のスナップショットで可視化する（`ARMSTRONG_FIG12_1D_MODE=fig9`）。
 
@@ -80,7 +80,7 @@ Fig.9 キャプションの 4 シナリオ
 | 識別子 | 記号 | 既定値 | 単位 | 意味 |
 |--------|------|--------|------|------|
 | `dx` | $\Delta x$ | 0.1 | — | 格子間隔 |
-| `n` | — | 200 | — | 格子点数（領域長 $L=n\,\Delta x=20$） |
+| `n` | — | 200 | — | 格子点数（領域長 $L=n\thinspace\Delta x=20$） |
 | `dt` | $\Delta t$ | $10^{-4}$ | — | 時間刻み |
 | `m` | $m$ | 1.0 | — | 密度上限（logistic $g$） |
 | `sensing_radius` | $R$ | 1.0 | — | 感覚半径（格子換算 `sr` $=r=10$） |

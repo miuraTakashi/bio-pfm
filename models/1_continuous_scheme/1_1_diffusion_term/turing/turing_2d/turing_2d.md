@@ -26,8 +26,8 @@ $$
 $$
 
 $$
-f(u,v) = 0.6\,u - v + q\,u^2 - u^3,\qquad
-g(u,v) = 1.5\,u - 2\,v.
+f(u,v) = 0.6\thinspace u - v + q\thinspace u^2 - u^3,\qquad
+g(u,v) = 1.5\thinspace u - 2\thinspace v.
 $$
 
 $q$ は二乗項の係数（スカラー）。スクリプトでは $q = 0, 0.8, -0.8$ の三場合を同じ乱数初期条件で数値積分する。抑制因子の場は $v$（パラメータ $q$ と混同しない）。
@@ -42,11 +42,11 @@ $q$ は二乗項の係数（スカラー）。スクリプトでは $q = 0, 0.8,
 別系として、活性 $u$、抑制 $v$ に対し
 
 $$
-f_{\mathrm{GM}}(u,v)=\rho_0+\frac{\rho\,u^2}{v+\varepsilon}-\mu u,\qquad
+f_{\mathrm{GM}}(u,v)=\rho_0+\frac{\rho\thinspace u^2}{v+\varepsilon}-\mu u,\qquad
 g_{\mathrm{GM}}(u,v)=\sigma u^2-\nu v
 $$
 
-を **半陰式 FFT**（既存の stripe ケースと同じ離散化）で $T=200$ まで積分する。初期条件は均一定常点 $(u^*,v^*)$ に標準偏差 0.02 の正規乱数を加えたもの（`seed=44`、$v\ge 10^{-6}$ にクリップ）。均一正の定常点 $(u^*,v^*)$ は turing_1d の $(p^*,q^*)$ と同じ解析式で与えられ、$(u^*,v^*)$ における $J$ から $\sigma_{\max}(k)$ を別図に保存する（係数は `turing_2d.py` の `GM_*`）。
+を **半陰式 FFT**（既存の stripe ケースと同じ離散化）で $T=200$ まで積分する。初期条件は均一定常点 $(u^{\ast},v^{\ast})$ に標準偏差 0.02 の正規乱数を加えたもの（`seed=44`、$v\ge 10^{-6}$ にクリップ）。均一正の定常点 $(u^{\ast},v^{\ast})$ は turing_1d の $(p^{\ast},q^{\ast})$ と同じ解析式で与えられ、$(u^{\ast},v^{\ast})$ における $J$ から $\sigma_{\max}(k)$ を別図に保存する（係数は `turing_2d.py` の `GM_*`）。
 
 ## 出典（原著・標準文献）
 
@@ -99,7 +99,7 @@ $$
 \sigma_{\max}(k)=\max\operatorname{Re}\lambda(A(k))
 $$
 
-から最不安定波数 $k_*$ と初期波長 $\lambda_*=2\pi/k_*$ を推定する。実装では最終 2D 場（`q=0` ケース）の等方平均パワースペクトルから支配的波数 $k_{\mathrm{spec}}$ も算出し、理論値と併記する。
+から最不安定波数 $k_{\ast}$ と初期波長 $\lambda_{\ast}=2\pi/k_{\ast}$ を推定する。実装では最終 2D 場（`q=0` ケース）の等方平均パワースペクトルから支配的波数 $k_{\mathrm{spec}}$ も算出し、理論値と併記する。
 
 ## 出力
 
@@ -107,9 +107,9 @@ $$
   - 1 行目: `q=0`（stripe 型）の $t=0,100,200$
   - 2 行目: $q=0,0.8,-0.8$ の最終 $u$
 - `results/turing_2d_analysis.png`
-  - $\sigma_{\max}(k)$ と $k_*$, $k_{\mathrm{spec}}$（理論/数値の初期波長比較）
+  - $\sigma_{\max}(k)$ と $k_{\ast}$, $k_{\mathrm{spec}}$（理論/数値の初期波長比較）
 - `results/turing_2d_numerical_gierer_meinhardt.png` — GM の $u$ を $t=0,100,200$ で表示
-- `results/turing_2d_analysis_gierer_meinhardt.png` — $(u^*,v^*)$ における $J$ と $k_{\mathrm{spec}}$
+- `results/turing_2d_analysis_gierer_meinhardt.png` — $(u^{\ast},v^{\ast})$ における $J$ と $k_{\mathrm{spec}}$
 
 ## 実行
 

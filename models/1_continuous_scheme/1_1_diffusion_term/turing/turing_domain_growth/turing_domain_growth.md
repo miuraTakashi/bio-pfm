@@ -30,7 +30,7 @@ f(p,q)=0.6p-q+1.2p^2-p^3,\qquad g(p,q)=1.5p-2q,
 $$
 
 $$
-L(t)=L_0+(L_1-L_0)\,\frac{t}{T}.
+L(t)=L_0+(L_1-L_0)\thinspace\frac{t}{T}.
 $$
 
 - 成長による希釈項は含まない（実装は格子間隔 $\Delta x(t)=L(t)/n$ を増やすだけ）。
@@ -84,17 +84,17 @@ A(k)=J-k^2D,\qquad
 \sigma_{\max}(k)=\max\operatorname{Re}\lambda(A(k))
 $$
 
-を計算し、最不安定波数 $k_*$ と理論波長 $\lambda_*=2\pi/k_*$ を推定する。
+を計算し、最不安定波数 $k_{\ast}$ と理論波長 $\lambda_{\ast}=2\pi/k_{\ast}$ を推定する。
 
-さらに各時刻の数値場 $p(x,t)$ に対して 1D FFT から支配的波長 $\lambda_{\mathrm{num}}(t)$ を推定し、数値図のプロファイル題に表示する（$\lambda_*$ との時系列比較プロットは作らない）。解析図は、拡散係数を一様に $s$ 倍したときの $\sigma_{\max}(k)$ を重ね描きし、$k_*\propto s^{-1/2}$ のずれを示す。
+さらに各時刻の数値場 $p(x,t)$ に対して 1D FFT から支配的波長 $\lambda_{\mathrm{num}}(t)$ を推定し、数値図のプロファイル題に表示する（$\lambda_{\ast}$ との時系列比較プロットは作らない）。解析図は、拡散係数を一様に $s$ 倍したときの $\sigma_{\max}(k)$ を重ね描きし、$k_{\ast}\propto s^{-1/2}$ のずれを示す。
 
 ## 出力
 
 - `results/turing_domain_growth_numerical.png`
   - `p` のカイモグラフ
-  - $t=0,\;T/2,\;T$ のプロファイル（各タイトルに $\lambda_{\mathrm{num}}$）
+  - $t=0,\thickspace T/2,\thickspace T$ のプロファイル（各タイトルに $\lambda_{\mathrm{num}}$）
 - `results/turing_domain_growth_analysis.png`
-  - 拡散係数の倍率 $s$ ごとの線形安定性曲線 $\sigma_{\max}(k)$ と各 $k_*$（1 パネル）
+  - 拡散係数の倍率 $s$ ごとの線形安定性曲線 $\sigma_{\max}(k)$ と各 $k_{\ast}$（1 パネル）
 
 ## 実行
 

@@ -26,21 +26,21 @@ $$
 
 ## 数値計算スキーム
 
-状態 $\mathbf{y}=(u,v)^\mathsf{T}$、右辺 $\mathbf{f}(\mathbf{y})=(-v,\,u)^\mathsf{T}$ として、$[t_n,t_{n+1}]$（$t_{n+1}=t_n+\Delta t$）で近似する。本スクリプトは **同一 $\Delta t$・同一初期条件** で 2 法を比較する（`run_euler` / `run_rk4`）。用語: `GLOSSARY.md`。
+状態 $\mathbf{y}=(u,v)^\mathsf{T}$、右辺 $\mathbf{f}(\mathbf{y})=(-v,\thinspace u)^\mathsf{T}$ として、$[t_n,t_{n+1}]$（$t_{n+1}=t_n+\Delta t$）で近似する。本スクリプトは **同一 $\Delta t$・同一初期条件** で 2 法を比較する（`run_euler` / `run_rk4`）。用語: `GLOSSARY.md`。
 
 ### Explicit Euler（陽的オイラー法）
 
 現在の傾きだけを使って 1 ステップ進める **1 次法**:
 
 $$
-\mathbf{y}_{n+1} = \mathbf{y}_n + \Delta t\,\mathbf{f}(\mathbf{y}_n).
+\mathbf{y}_{n+1} = \mathbf{y}_n + \Delta t\thinspace\mathbf{f}(\mathbf{y}_n).
 $$
 
-成分では $u_{n+1} = u_n - \Delta t\,v_n$, $v_{n+1} = v_n + \Delta t\,u_n$（コードの `run_euler`）。
+成分では $u_{n+1} = u_n - \Delta t\thinspace v_n$, $v_{n+1} = v_n + \Delta t\thinspace u_n$（コードの `run_euler`）。
 
 - **局所切り捨て誤差**（1 ステップ）: $O(\Delta t^2)$。
 - **大域誤差**（固定時間区間）: $O(\Delta t)$（1 次収束）。
-- **調和振動子での性質**: 厳密解は $(u,v)$ 平面上の円（エネルギー $E=\frac12(u^2+v^2)$ 保存）だが、Euler は **シンプレクティックでない**。複素数 $z=u+iv$ で書くと $\dot z = iz$ なので、Euler の 1 ステップは $z_{n+1} = (1+i\Delta t)\,z_n$ となり、**増幅率**は
+- **調和振動子での性質**: 厳密解は $(u,v)$ 平面上の円（エネルギー $E=\frac12(u^2+v^2)$ 保存）だが、Euler は **シンプレクティックでない**。複素数 $z=u+iv$ で書くと $\dot z = iz$ なので、Euler の 1 ステップは $z_{n+1} = (1+i\Delta t)\thinspace z_n$ となり、**増幅率**は
   $$
   |1+i\Delta t| = \sqrt{1+\Delta t^2} > 1.
   $$
@@ -54,9 +54,9 @@ $$
 \mathbf{k}_1 = \mathbf{f}(\mathbf{y}_n),
 $$
 $$
-\mathbf{k}_2 = \mathbf{f}\!\left(\mathbf{y}_n + \tfrac{\Delta t}{2}\mathbf{k}_1\right),\quad
-\mathbf{k}_3 = \mathbf{f}\!\left(\mathbf{y}_n + \tfrac{\Delta t}{2}\mathbf{k}_2\right),\quad
-\mathbf{k}_4 = \mathbf{f}\!\left(\mathbf{y}_n + \Delta t\,\mathbf{k}_3\right),
+\mathbf{k}_2 = \mathbf{f}\negthinspace\left(\mathbf{y}_n + \tfrac{\Delta t}{2}\mathbf{k}_1\right),\quad
+\mathbf{k}_3 = \mathbf{f}\negthinspace\left(\mathbf{y}_n + \tfrac{\Delta t}{2}\mathbf{k}_2\right),\quad
+\mathbf{k}_4 = \mathbf{f}\negthinspace\left(\mathbf{y}_n + \Delta t\thinspace\mathbf{k}_3\right),
 $$
 $$
 \mathbf{y}_{n+1} = \mathbf{y}_n + \frac{\Delta t}{6}\bigl(\mathbf{k}_1 + 2\mathbf{k}_2 + 2\mathbf{k}_3 + \mathbf{k}_4\bigr).
@@ -64,7 +64,7 @@ $$
 
 - **局所切り捨て誤差**: $O(\Delta t^5)$。
 - **大域誤差**（固定時間区間）: $O(\Delta t^4)$（4 次収束）。
-- **調和振動子での性質**: $\dot z = iz$ に適用すると $z_{n+1} = R(i\Delta t)\,z_n$、$R(\zeta) = 1+\zeta+\frac{\zeta^2}{2}+\frac{\zeta^3}{6}+\frac{\zeta^4}{24}$（$e^{\zeta}$ の 4 次 Taylor 多項式）で、増幅率は
+- **調和振動子での性質**: $\dot z = iz$ に適用すると $z_{n+1} = R(i\Delta t)\thinspace z_n$、$R(\zeta) = 1+\zeta+\frac{\zeta^2}{2}+\frac{\zeta^3}{6}+\frac{\zeta^4}{24}$（$e^{\zeta}$ の 4 次 Taylor 多項式）で、増幅率は
   $$
   |R(i\Delta t)|^2 = 1 - \frac{\Delta t^6}{72} + \frac{\Delta t^8}{576}.
   $$
@@ -122,7 +122,7 @@ $$
 
 $$
 J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\qquad
-J^2 = -I,\quad e^{Jt} = \cos t\, I + \sin t\, J
+J^2 = -I,\quad e^{Jt} = \cos t\thinspace I + \sin t\thinspace J
 = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix},
 $$
 

@@ -25,7 +25,7 @@ $$
 $$
 
 $$
-\frac{d\mathbf{r}_i}{dt} = c_3 \sum_j w_{ij}\sin\bigl(\psi_j-\psi_i + \alpha d_{ij} - c_2\bigr)\,\frac{\mathbf{r}_j-\mathbf{r}_i}{d_{ij}}.
+\frac{d\mathbf{r}_i}{dt} = c_3 \sum_j w_{ij}\sin\bigl(\psi_j-\psi_i + \alpha d_{ij} - c_2\bigr)\thinspace\frac{\mathbf{r}_j-\mathbf{r}_i}{d_{ij}}.
 $$
 
 - **境界**: 位置は更新後に $\bmod L$ で領域内へ折り返すが、距離 $d_{ij}$ は **最小像規約を使わない通常のユークリッド距離**。したがって境界をまたぐ相互作用はなく、厳密な周期境界（トーラス）ではない。

@@ -24,7 +24,7 @@ Anderson & Chaplain (1998) の **腫瘍誘導血管新生（tumour-induced angio
 
 各分枝（血管）$b$ は点列 $\{\mathbf{x}_b(0),\mathbf{x}_b(1),\dots\}$ で、先端 $\mathbf{x}_b=(x_b,y_b)$ のみが動く。
 
-**初期条件**: $n_{\mathrm{init}}=10$ 本。$i=1,\dots,10$ について $\mathbf{x}_i(0)=(0,\;0.1\,i+0.1\,U_i)$、$U_i\sim\mathrm{Uniform}[0,1)$（左端 $x=0$ に縦に並ぶ。$y_0$ は $[0.1,1.1)$ に入るため一部は描画範囲 $[0,1]^2$ の外から出発する）。
+**初期条件**: $n_{\mathrm{init}}=10$ 本。$i=1,\dots,10$ について $\mathbf{x}_i(0)=(0,\thickspace0.1\thinspace i+0.1\thinspace U_i)$、$U_i\sim\mathrm{Uniform}[0,1)$（左端 $x=0$ に縦に並ぶ。$y_0$ は $[0.1,1.1)$ に入るため一部は描画範囲 $[0,1]^2$ の外から出発する）。
 
 **先端の移動**（全分枝について毎ステップ）:
 
@@ -36,7 +36,7 @@ $$
 
 ここで $s$ はランダムステップ振幅（`step_size`）、$\chi$ は $+x$ 方向の走化性バイアス（`chemotaxis`）。
 
-**分枝**: 移動後、確率 $p$（`branch_prob`）で、かつ総分枝数が `max_branches` 未満なら、新しい分枝 $[\mathbf{x}_b,\;\mathbf{x}_b+s(\cos\phi,\sin\phi)]$（$\phi\sim\mathrm{Uniform}[0,2\pi)$）を追加する。新分枝は次ステップから移動する。
+**分枝**: 移動後、確率 $p$（`branch_prob`）で、かつ総分枝数が `max_branches` 未満なら、新しい分枝 $[\mathbf{x}_b,\thickspace\mathbf{x}_b+s(\cos\phi,\sin\phi)]$（$\phi\sim\mathrm{Uniform}[0,2\pi)$）を追加する。新分枝は次ステップから移動する。
 
 **境界**: なし（無限平面。描画のみ $[0,1]^2$ に切り取る）。分枝の停止・吻合・消滅はない。
 
@@ -80,10 +80,10 @@ $$
 v=\chi,\quad D=\frac{s^2}{4},\quad \lambda=\ln(1+p)
 $$
 
-を点源（$y_0=0.1\,i+0.05$、$i=1,\dots,10$）の Green 関数で表し、$t\in[10^{-3},\,n_{\mathrm{steps}}]$ で時間積分した強度 $\Phi$ を
+を点源（$y_0=0.1\thinspace i+0.05$、$i=1,\dots,10$）の Green 関数で表し、$t\in[10^{-3},\thinspace n_{\mathrm{steps}}]$ で時間積分した強度 $\Phi$ を
 
 $$
-P_{\mathrm{exist}}=1-\exp(-c\,\Phi)
+P_{\mathrm{exist}}=1-\exp(-c\thinspace\Phi)
 $$
 
 で存在確率に変換する。係数 $c$ は、空間平均が実測存在確率の平均と一致するよう二分探索で較正する（1 パラメータのフィット）。$D=s^2/4$ は $\mathrm{Var}(s\cos\theta)=s^2/2$ と 2D の $\langle\Delta x^2\rangle=2D$ から。

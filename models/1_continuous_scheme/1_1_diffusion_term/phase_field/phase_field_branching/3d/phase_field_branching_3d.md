@@ -17,7 +17,7 @@
 2D 版と同じ 2 場系を 3D 周期箱で解く。
 
 $$
-u_t = d_u\Delta u + u(1-u)(u+v-1-a),\qquad v_t = d\,\Delta v + 1-u-v,\qquad d_u=\varepsilon^2 d .
+u_t = d_u\Delta u + u(1-u)(u+v-1-a),\qquad v_t = d\thinspace\Delta v + 1-u-v,\qquad d_u=\varepsilon^2 d .
 $$
 
 既定値: $\varepsilon=0.2,\ d=0.1,\ \Delta t=0.5,\ \Delta x=0.1,\ n=256^3\ (L=25.6)$。
@@ -35,7 +35,7 @@ $$
 2D 版と同じく、反応項は陽的、拡散項はスペクトル陰的に扱う。
 
 $$
-\hat u^{n+1} = \frac{\widehat{u^n+\Delta t\,f(u^n,v^n)}}{1+\Delta t\,d_u\lambda_h(\mathbf k)},\qquad
+\hat u^{n+1} = \frac{\widehat{u^n+\Delta t\thinspace f(u^n,v^n)}}{1+\Delta t\thinspace d_u\lambda_h(\mathbf k)},\qquad
 \lambda_h=\sum_{i=1}^3\frac{2-2\cos k_i\Delta x}{\Delta x^2}
 $$
 
@@ -72,7 +72,7 @@ $$
 | `noise` | — | 1.0 | — | 格子点ごとの半径揺らぎ $U(-1,1)$（格子単位） |
 | `seed` | — | 42 | — | 乱数シード |
 
-走査スクリプトの既定: `phase_field_branching_3d_eps_scan.py` は $a=0.06$、`--n 256`、`--steps 12000`、`--backend torch_cuda`。`phase_field_branching_3d_mobility.py` は $a\in\{0.03,0.04,0.06\}$、$\ell_w$ はゲートなし・1.5・2.5、`--n 256`、`--steps 16000`、$w_c=0.8\,\varphi_{\rm lamella}(a)$、$\delta=0.1\,w_c$。
+走査スクリプトの既定: `phase_field_branching_3d_eps_scan.py` は $a=0.06$、`--n 256`、`--steps 12000`、`--backend torch_cuda`。`phase_field_branching_3d_mobility.py` は $a\in\{0.03,0.04,0.06\}$、$\ell_w$ はゲートなし・1.5・2.5、`--n 256`、`--steps 16000`、$w_c=0.8\thinspace\varphi_{\rm lamella}(a)$、$\delta=0.1\thinspace w_c$。
 
 ## 数理解析（予測）
 
@@ -82,23 +82,23 @@ $$
 法線速度は
 
 $$
-V_n = c\,(v_I-\tfrac12-a) - d_u H,
+V_n = c\thinspace(v_I-\tfrac12-a) - d_u H,
 $$
 
 $v$ は遮蔽拡散長 $\ell=\sqrt d$ をもつ遮蔽 Poisson 方程式 $\ell^2\Delta v = v-\mathbb 1_{u=0}$ に従う。
 
 1. **平面界面**:
    $\sigma(k)=\dfrac{c}{2\ell}\Bigl(1-\dfrac1{\sqrt{1+k^2\ell^2}}\Bigr)-d_u k^2$。
-   長波長で不安定になる条件は $\Gamma=2\sqrt2\,\varepsilon<1$ で、既定値では $\Gamma=0.566$ となり**不安定**。
-   最大成長波数は $k^*_{\rm sharp}=2.15$（$\lambda=2.92$）。
-   1D 定常界面の線形化固有値（拡散界面）では $k^*=2.5$（$\lambda=2.51$）、$\sigma_{\max}=0.0135$。
+   長波長で不安定になる条件は $\Gamma=2\sqrt2\thinspace\varepsilon<1$ で、既定値では $\Gamma=0.566$ となり**不安定**。
+   最大成長波数は $k^{\ast}_{\rm sharp}=2.15$（$\lambda=2.92$）。
+   1D 定常界面の線形化固有値（拡散界面）では $k^{\ast}=2.5$（$\lambda=2.51$）、$\sigma_{\max}=0.0135$。
    界面幅と $\ell$ の比 $\sqrt2\varepsilon$ が小さくないため、拡散界面の方がやや不安定になる。
 2. **球**: 修正球 Bessel 関数 $i_l,k_l$ を用いると、$v_I=s/(p+s)$（$p=i_0'/i_0,\ s=-k_0'/k_0$ を $R/\ell$ で評価）。
    $\dot R=c(v_I-\tfrac12-a)-2d_u/R$ で、$a=0$ では $\dot R(R_0{=}1)=0.0060$ と膨張する。
    球面調和モード $l$ の成長率は
-   $\sigma_l = c\,[p\,v_I/\ell - 1/(\ell W_l)] - d_u(l-1)(l+2)/R^2$
+   $\sigma_l = c\thinspace[p\thinspace v_I/\ell - 1/(\ell W_l)] - d_u(l-1)(l+2)/R^2$
    （$W_l=i_l'/i_l-k_l'/k_l$、並進モードについて $\sigma_1=0$ が厳密に成り立つ）。
-   支配的な次数は $l^*\approx k^*R$ に従って増えていくので、表面は「次々と新しい凹凸を生む」成長になる。
+   支配的な次数は $l^{\ast}\approx k^{\ast}R$ に従って増えていくので、表面は「次々と新しい凹凸を生む」成長になる。
 3. **枝か皺か（非線形の選択）**: $a=0$ では $(u,v)\to(1-u,1-v)$ の対称性があり、振幅方程式に 2 次項が現れない。
    そのためストライプ（3D ではラメラ＝**皺・膜**）が選択され、体積分率は $\varphi\to1/2$ になる。
    $a\ne0$ では 2 次項が生じて**スポット／チューブ（枝）**が選ばれる。
@@ -118,20 +118,20 @@ $v$ は遮蔽拡散長 $\ell=\sqrt d$ をもつ遮蔽 Poisson 方程式 $\ell^2\
 |---|---|---|
 | 平均前線半径（終状態） | 9.3（t=1625 で境界に到達し停止） | 7.0（t=6000） |
 | 殻内の $u{=}1$ 体積分率 $\varphi$（予測） | **0.505**（0.5） | **0.215**（0.264） |
-| 界面の平均曲率 $H/k^*$ の中央値 | −0.04（ほぼ極小曲面的） | +0.68（凸） |
+| 界面の平均曲率 $H/k^{\ast}$ の中央値 | −0.04（ほぼ極小曲面的） | +0.68（凸） |
 | 鞍点面 $K\lt0$ / 凸面 $K\gt0$ の割合 | 0.37 / 0.08 | 0.45 / 0.46 |
 | $u{=}1$ 相の中軸: 膜 / 管 | **0.64 / 0.36** | **0.19 / 0.81** |
 
 - **$a=0$: 皺（ラメラ）。** 初期の凹凸は $l$ の低いモードから成長し（$t=500$ で 4 葉形）、その後、膜状の $u=1$ 層と $u=0$ 層が交互に積み重なる迷路状の皺になった。両相とも中軸は膜が優勢で（0.64 と 0.60）、$H\approx0$ で鞍点面が多い点も、厚さ一定の曲がったラメラであることを示している。$\varphi=0.505$ は予測の 1/2 と一致した。
 - **$a=0.06$: 枝（チューブ）。** 平均半径はしばらく増えないまま（$\dot R$ の予測 0.0007 とおおむね整合）、少数のチューブが伸びて曲がり（$t=2000$）、その先端分裂を繰り返して枝の網目が外へ広がった。$u=1$ 相の中軸は 81% が管で、曲率は $H>0$、$K\approx0$ の円柱的な面と $K>0$ の先端が主体になった。$\varphi=0.215$ は予測 0.264 よりやや小さい。曲率で太さが削られる分、ラメラ近似より細くなったと解釈できる。
-- **支配的な次数 $l_{\rm dom}(R)$。** $l^*=k^*R$ の直線（シャープ界面／拡散界面）の近くで増えていく。$a=0$ は予測よりやや低い側、$a=0.06$ はやや高い側に分布した。
+- **支配的な次数 $l_{\rm dom}(R)$。** $l^{\ast}=k^{\ast}R$ の直線（シャープ界面／拡散界面）の近くで増えていく。$a=0$ は予測よりやや低い側、$a=0.06$ はやや高い側に分布した。
 - **限界。** 線形段階の成長率をモードごとに定量比較する部分（validation 図の中央下）は、初期摂動が格子スケールで大きいためノイズに埋もれており、定量比較としては弱い。形態の判定（皺か枝か）と $\varphi$ の予測は、明瞭に検証できた。
 
 ## 表面張力を強めると枝の蛇行は減るか（ε 走査, a=0.06）
 
 スクリプト: [`phase_field_branching_3d_eps_scan.py`](phase_field_branching_3d_eps_scan.py)
 
-**予測。** 中心線の曲げは表面積をほぼ変えず（摂動の 2 次）、先端の向きは $\sigma_1=0$ で中立である。そのため $\varepsilon$ を上げて表面張力 $d_u$ を強めても、蛇行（半径単位）は減らない。円柱側面の静止条件 $c\,(v_{\rm cyl}(\rho)-\tfrac12-a)=d_u/\rho$（$v_{\rm cyl}=s/(p+s)$、$p=I_1/I_0$、$s=K_1/K_0$）と、先端速度 $V_{\rm tip}=\dot R_{\rm sphere}(\rho)$ から、$\varepsilon\approx0.25$ で $V_{\rm tip}<0$ となり伸長が止まる。
+**予測。** 中心線の曲げは表面積をほぼ変えず（摂動の 2 次）、先端の向きは $\sigma_1=0$ で中立である。そのため $\varepsilon$ を上げて表面張力 $d_u$ を強めても、蛇行（半径単位）は減らない。円柱側面の静止条件 $c\thinspace(v_{\rm cyl}(\rho)-\tfrac12-a)=d_u/\rho$（$v_{\rm cyl}=s/(p+s)$、$p=I_1/I_0$、$s=K_1/K_0$）と、先端速度 $V_{\rm tip}=\dot R_{\rm sphere}(\rho)$ から、$\varepsilon\approx0.25$ で $V_{\rm tip}<0$ となり伸長が止まる。
 
 **実験。** 次の二通りで計算し、3D 骨格を枝セグメントに分けて、屈曲度 $\tau$ と接線相関の持続長 $\ell_p/\rho$ を測った。
 - 球から開始: $\varepsilon=0.20$–$0.23$
@@ -166,7 +166,7 @@ $$
 M(w)=\tfrac12\bigl[1-\tanh\bigl((w-w_c)/\delta\bigr)\bigr]
 $$
 
-をかける（数値では半陰解法で得た $u^*$ に対し $u^{n+1}=u^n+M(w^n)(u^*-u^n)$）。閾値は $w_c=0.8\,\varphi_{\rm lamella}(a)$。
+をかける（数値では半陰解法で得た $u^{\ast}$ に対し $u^{n+1}=u^n+M(w^n)(u^{\ast}-u^n)$）。閾値は $w_c=0.8\thinspace\varphi_{\rm lamella}(a)$。
 
 **予測。**
 1. $\nabla M$ が外向き → 先端の向きに復元力（緩和長 $\sim\ell_w$）→ 動径整列・持続長の増加。

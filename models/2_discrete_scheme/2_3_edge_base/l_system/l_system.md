@@ -24,11 +24,11 @@
 1 世代ごとに、現在の全末端枝 $(\mathbf{p},\mathbf{v},t)$ を線分 $[\mathbf{p},\mathbf{p}+\mathbf{v}]$ として確定し、終点 $\mathbf{p}'=\mathbf{p}+\mathbf{v}$ から 2 本の子枝を生成する:
 
 $$
-(\mathbf{p}',\; r_L R(\theta_L\,\xi_L)\,\mathbf{v},\; t/\beta),\qquad
-(\mathbf{p}',\; r_R R(\theta_R\,\xi_R)\,\mathbf{v},\; t/\beta)
+(\mathbf{p}',\thickspace r_L R(\theta_L\thinspace\xi_L)\thinspace\mathbf{v},\thickspace t/\beta),\qquad
+(\mathbf{p}',\thickspace r_R R(\theta_R\thinspace\xi_R)\thinspace\mathbf{v},\thickspace t/\beta)
 $$
 
-ここで $R(\cdot)$ は 2D 回転行列、$\theta_L,\theta_R$ は左右の基準回転角、$r_L,r_R$ は長さ比、$\beta$ は太さ減衰率、$\xi_{L,R}=1+\epsilon\,Z$（$Z\sim\mathcal{N}(0,1)$、$\epsilon$ = `jitter_ratio`）は角度の乗法的揺らぎ。`n_gen` 世代反復後、残った末端枝も線分として加える。
+ここで $R(\cdot)$ は 2D 回転行列、$\theta_L,\theta_R$ は左右の基準回転角、$r_L,r_R$ は長さ比、$\beta$ は太さ減衰率、$\xi_{L,R}=1+\epsilon\thinspace Z$（$Z\sim\mathcal{N}(0,1)$、$\epsilon$ = `jitter_ratio`）は角度の乗法的揺らぎ。`n_gen` 世代反復後、残った末端枝も線分として加える。
 
 世代 $k$（$k=0,\dots,n_{\mathrm{gen}}$）の枝は $2^k$ 本で、線幅はすべて $t_k=0.1/\beta^k$。総線分数は $2^{n_{\mathrm{gen}}+1}-1$（既定 511 本）。
 
@@ -49,7 +49,7 @@ $$
 
 - 文字列は用いず、末端枝のリストを世代ごとに置き換える反復（幅優先）。各枝は NumPy 配列の $(\mathbf{p},\mathbf{v})$ と線幅 $t$。
 - 回転角の揺らぎは子枝ごとに独立な正規乱数（`numpy.random.default_rng`）。各パネルのシードは主 RNG（seed 42）から引いた整数＋パネル番号。
-- 描画は `LineCollection`。線幅は $\max(80\,t,\,0.2)$ pt。
+- 描画は `LineCollection`。線幅は $\max(80\thinspace t,\thinspace0.2)$ pt。
 
 ## パラメータ一覧
 

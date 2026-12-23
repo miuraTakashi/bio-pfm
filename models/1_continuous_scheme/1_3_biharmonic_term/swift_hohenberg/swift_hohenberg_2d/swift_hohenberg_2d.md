@@ -19,10 +19,10 @@
 2D Swift–Hohenberg 型（$(1+\nabla^2)^2$ 項を含む 4 階系の変種）。スクリプトでは **二次項** $q u^2$ を付加した形
 
 $$
-\frac{\partial u}{\partial t} = r\,u + q\,u^2 - (1+\nabla^2)^2 u - u^3
+\frac{\partial u}{\partial t} = r\thinspace u + q\thinspace u^2 - (1+\nabla^2)^2 u - u^3
 $$
 
-を半陰式 FFT で積分する（$q=0$ で従来の立方のみの SH に一致）。領域 $[0,L)^2$、周期境界。初期値は既定で $u=0.01\,\xi$（$\xi\sim N(0,1)$、seed 42）。固有値解析では縞初期値 $0.08\cos x$ または斑点初期値（$120^\circ$ の 3 方向 cos の重ね合わせ、振幅 0.08）を使う。
+を半陰式 FFT で積分する（$q=0$ で従来の立方のみの SH に一致）。領域 $[0,L)^2$、周期境界。初期値は既定で $u=0.01\thinspace\xi$（$\xi\sim N(0,1)$、seed 42）。固有値解析では縞初期値 $0.08\cos x$ または斑点初期値（$120^\circ$ の 3 方向 cos の重ね合わせ、振幅 0.08）を使う。
 
 ## 出典（原著・標準文献）
 
@@ -42,11 +42,11 @@ $$
 - **時間**: 半陰式オイラー。線形部 $\hat L(\mathbf{k})=r-(1-|\mathbf{k}|^2)^2$ を陰的、非線形 $qu^2-u^3$ を陽的に扱う:
 
 $$
-\hat u^{n+1}=\frac{\hat u^n+\Delta t\,\widehat{N(u^n)}}{1-\Delta t\,\hat L(\mathbf{k})},\qquad N(u)=qu^2-u^3.
+\hat u^{n+1}=\frac{\hat u^n+\Delta t\thinspace\widehat{N(u^n)}}{1-\Delta t\thinspace\hat L(\mathbf{k})},\qquad N(u)=qu^2-u^3.
 $$
 
 - **縞秩序パラメータ** `stripe_order_metric`: $0.72\lt|\mathbf{k}|^2\lt 1.28$ のリング上のパワースペクトルを重みとした $S=|\langle e^{2i\theta}\rangle|$。
-- **固有値** `leading_eigenvalue_linearized`: 線形化作用素 $J[u^*]v=rv+(2qu^*-3u^{*2})v-(1+\nabla^2)^2v$ の最大固有値を行列フリーで計算（SciPy の `eigsh`、失敗時 `lobpcg`、`eigs` の順。いずれも使えなければ NaN）。勾配流なので $J$ は対称。
+- **固有値** `leading_eigenvalue_linearized`: 線形化作用素 $J[u^{\ast}]v=rv+(2qu^{\ast}-3u^{{\ast}2})v-(1+\nabla^2)^2v$ の最大固有値を行列フリーで計算（SciPy の `eigsh`、失敗時 `lobpcg`、`eigs` の順。いずれも使えなければ NaN）。勾配流なので $J$ は対称。
 
 ## パラメータ一覧
 
@@ -76,7 +76,7 @@ $$
 
   の勾配流 $\partial_t u=-\delta E/\delta u$ として書ける。
 - **対称性**: $q\neq 0$ で $u\mapsto -u$ が破れるため、弱非線形で六角（斑点系）振幅に二次項が入りやすく、一方単一 roll 縞の主モード $\cos(kx)$ では空間平均で $\int\cos^3=0$ となり同次の二次結合が弱い、という標準的なパターン選択のメカニズム（Cross & Hohenberg 1993 の枠組み）がある。
-- **半解析境界**: 単一モード縞 $u=A\cos(k\cdot x)$ と、$120^\circ$ の 3 本の単位波数の重ね合わせ $\psi_{\mathrm{hex}}$ に対する 1 自由度変分で $E$ を最小化し、$E_{\mathrm{roll}}^*=E_{\mathrm{hex}}^*$ となる $(r,q)$ 曲線を $q$ の走査と線形補間で求める関数 `variational_stripe_spot_boundary` を用意している（厳密な分岐解析ではなく **試行関数近似**）。
+- **半解析境界**: 単一モード縞 $u=A\cos(k\cdot x)$ と、$120^\circ$ の 3 本の単位波数の重ね合わせ $\psi_{\mathrm{hex}}$ に対する 1 自由度変分で $E$ を最小化し、$E_{\mathrm{roll}}^{\ast}=E_{\mathrm{hex}}^{\ast}$ となる $(r,q)$ 曲線を $q$ の走査と線形補間で求める関数 `variational_stripe_spot_boundary` を用意している（厳密な分岐解析ではなく **試行関数近似**）。
 - **数値フェーズ図**: `phase_diagram_numerical` は各 $(r,q)$ で積分し、$|k|\approx 1$ のリング上のパワーの角二重モーメント（`stripe_order_metric`、$S\approx 1$ で縞寄り、$S\approx 0$ で斑点寄り）を 2D 配列で返す。
 - **既定の `main()` が実行するもの**: 上の 2 関数（変分境界・数値フェーズ図）は **呼ばれず**、重ね描きや $|q|\sim\sqrt{r}$ の最小二乗曲線も描かない。`main()` の出力は[出力](#出力)の 2 枚。
 

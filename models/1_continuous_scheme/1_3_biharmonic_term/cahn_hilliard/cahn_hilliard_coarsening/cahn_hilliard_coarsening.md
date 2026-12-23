@@ -27,7 +27,7 @@ $$
 \mu = -\varepsilon^2 \nabla^2 u - (u - u^3).
 $$
 
-周期境界（1D: 長さ $n\Delta x$、2D: $n\times n$ 格子）。初期条件は $u=\langle u\rangle_0+A\,\xi$（$\xi\sim N(0,1)$ の格子ごとの独立乱数、2D はシード `seed+1`）。
+周期境界（1D: 長さ $n\Delta x$、2D: $n\times n$ 格子）。初期条件は $u=\langle u\rangle_0+A\thinspace\xi$（$\xi\sim N(0,1)$ の格子ごとの独立乱数、2D はシード `seed+1`）。
 
 ### 均一供給付き変種（`cahn_hilliard_uniform_supply.py`）
 
@@ -39,7 +39,7 @@ $$
 g'(c)=c-3c^2+2c^3 .
 $$
 
-平均は $\langle c\rangle(t)=\langle c\rangle_0+S_0 t$ で増加する。スピノーダル帯は $g''(c)=1-6c+6c^2\lt 0$、すなわち $(3-\sqrt3)/6\approx 0.211 \lt c \lt (3+\sqrt3)/6\approx 0.789$。各ステップ前に振幅 `thermal_noise_amp` の白色ノイズを $c$ に加え、平均が帯に入った時点で相分離が起こるよう種を与え続ける（ノイズは $\sqrt{\Delta t}$ でスケールしない単純な加算）。初期値は $c=\langle c\rangle_0+A\,\xi$（$\langle c\rangle_0=0$）、周期境界。
+平均は $\langle c\rangle(t)=\langle c\rangle_0+S_0 t$ で増加する。スピノーダル帯は $g''(c)=1-6c+6c^2\lt 0$、すなわち $(3-\sqrt3)/6\approx 0.211 \lt c \lt (3+\sqrt3)/6\approx 0.789$。各ステップ前に振幅 `thermal_noise_amp` の白色ノイズを $c$ に加え、平均が帯に入った時点で相分離が起こるよう種を与え続ける（ノイズは $\sqrt{\Delta t}$ でスケールしない単純な加算）。初期値は $c=\langle c\rangle_0+A\thinspace\xi$（$\langle c\rangle_0=0$）、周期境界。
 
 ## 出典（原著・標準文献）
 
@@ -57,12 +57,12 @@ $$
 - **時間・空間**: 半陰式スペクトル・オイラー。線形項 $\varepsilon^2 k^4$ を陰的、非線形 $f(u)$ を陽的に扱う:
 
 $$
-\hat u^{n+1}=\frac{\hat u^n+\Delta t\,M k^2\,\widehat{f(u^n)}}{1+\Delta t\,M\varepsilon^2 k^4}.
+\hat u^{n+1}=\frac{\hat u^n+\Delta t\thinspace M k^2\thinspace\widehat{f(u^n)}}{1+\Delta t\thinspace M\varepsilon^2 k^4}.
 $$
 
 - 実数場なので `rfft` / `rfft2`（`norm="ortho"`）を使用。$k^2$ は角波数の二乗。$k=0$ モードは更新されないので平均 $\langle u\rangle$ は保存される。
 - 1D・2D を同一パラメータで並べて計算（`run_case`）。`run_case` は `u_mean` がスピノーダル帯の内外どちらにあるかを検査し、想定と違えば停止する。
-- 均一供給変種も同じ半陰式で、$\Delta t\,S_0$ を陽的に加える。
+- 均一供給変種も同じ半陰式で、$\Delta t\thinspace S_0$ を陽的に加える。
 
 ## パラメータ一覧
 

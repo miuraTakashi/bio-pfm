@@ -19,7 +19,7 @@
 ## 支配方程式
 
 $$
-\frac{\partial u}{\partial t} = r\,u + q\,u^2 - (1+\nabla^2)^2 u - u^3
+\frac{\partial u}{\partial t} = r\thinspace u + q\thinspace u^2 - (1+\nabla^2)^2 u - u^3
 $$
 
 $(1+\nabla^2)^2$ を展開すると 4 階の空間微分項（双調和型）を含む。$q=0$ で立方非線形のみの標準 SH に一致。領域 $[0,L)^3$、周期境界。
@@ -46,7 +46,7 @@ $k_0=2\pi/L$ は領域の基本波数（SH が選ぶ $|\mathbf{k}|\approx 1$ と
 
 ## 数値計算スキーム
 
-- **線形**: $r u - (1+\nabla^2)^2 u$ をフーリエ空間で陰的（$\hat u^{n+1} = (\hat u^n + \Delta t\,\widehat{N(u^n)}) / (1 - \Delta t\,L_{\mathrm{op}})$, $L_{\mathrm{op}} = r - (1-k^2)^2$）
+- **線形**: $r u - (1+\nabla^2)^2 u$ をフーリエ空間で陰的（$\hat u^{n+1} = (\hat u^n + \Delta t\thinspace\widehat{N(u^n)}) / (1 - \Delta t\thinspace L_{\mathrm{op}})$, $L_{\mathrm{op}} = r - (1-k^2)^2$）
 - **非線形**: $N(u)=q u^2 - u^3$ を陽的
 - **境界**: 周期（3D FFT `fftn` / `ifftn`）
 - **パターン判定** `pattern_label`: $0.72\lt|\mathbf{k}|^2\lt 1.28$ のシェル上のパワー分布のエントロピーと最大値から `lamella/stripe` / `bcc/spot` / `isotropic` を付ける簡易ラベル。

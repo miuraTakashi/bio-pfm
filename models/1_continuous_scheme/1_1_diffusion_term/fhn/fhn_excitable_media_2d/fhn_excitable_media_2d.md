@@ -18,7 +18,7 @@
 
 $$
 \frac{\partial u}{\partial t} = D_u \nabla^2 u + u - \frac{u^3}{3} - v,\qquad
-\frac{\partial v}{\partial t} = \varepsilon\,(u + \beta - \gamma v).
+\frac{\partial v}{\partial t} = \varepsilon\thinspace(u + \beta - \gamma v).
 $$
 
 - **境界条件**: 周期境界（FFT）。

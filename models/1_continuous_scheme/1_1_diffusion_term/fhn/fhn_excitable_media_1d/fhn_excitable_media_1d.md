@@ -20,7 +20,7 @@
 
 $$
 \frac{\partial u}{\partial t} = D_u \frac{\partial^2 u}{\partial x^2} + u - \frac{u^3}{3} - v,\qquad
-\frac{\partial v}{\partial t} = \varepsilon\,(u + \beta - \gamma v).
+\frac{\partial v}{\partial t} = \varepsilon\thinspace(u + \beta - \gamma v).
 $$
 
 - **境界条件**: 周期境界。
@@ -62,7 +62,7 @@ $$
   $$
   に対する速度近似
   $$
-  c_{\mathrm{ana}} \approx \sqrt{D_u/6}\,(r_1+r_3-2r_2)
+  c_{\mathrm{ana}} \approx \sqrt{D_u/6}\thinspace(r_1+r_3-2r_2)
   $$
   （$r_i$ は $u-u^3/3-v_{rest}=0$ の実根）を用いる。
 - 数値側は $u=0$ の右向きフロント交差位置 $x_f(t)$ を追跡し、線形フィット傾き

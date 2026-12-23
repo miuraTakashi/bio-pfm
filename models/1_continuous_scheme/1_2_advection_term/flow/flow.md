@@ -43,11 +43,11 @@ $$
 本実装は **粘性優位** を重視し、既定では移流項を省いた Stokes 極限に近い更新:
 
 $$
-\mathbf{u}^{*} = \mathbf{u}^{n} + \Delta t\,\nu \nabla^2\mathbf{u}^{n},
+\mathbf{u}^{\ast} = \mathbf{u}^{n} + \Delta t\thinspace\nu \nabla^2\mathbf{u}^{n},
 \qquad
-\nabla^2 p = \frac{\rho}{\Delta t}\nabla\cdot\mathbf{u}^{*},
+\nabla^2 p = \frac{\rho}{\Delta t}\nabla\cdot\mathbf{u}^{\ast},
 \qquad
-\mathbf{u}^{n+1} = \mathbf{u}^{*} - \frac{\Delta t}{\rho}\nabla p.
+\mathbf{u}^{n+1} = \mathbf{u}^{\ast} - \frac{\Delta t}{\rho}\nabla p.
 $$
 
 ## 出典（原著・標準文献）
@@ -64,7 +64,7 @@ $$
 ## 数値計算スキーム
 
 - **格子**: 既定 128×128 セル。圧力はセル中心、速度はスタガード配置（`u`: x-face, `v`: y-face）。
-- **時間**: 陽的オイラーの分数ステップ。粘性項のみで $\mathbf{u}^*$ を作り（移流項は省略）、圧力 Poisson を解いて投影する。時間刻みは粘性安定条件 $\Delta t=0.2\,\min(\Delta x,\Delta y)^2/\nu$。
+- **時間**: 陽的オイラーの分数ステップ。粘性項のみで $\mathbf{u}^{\ast}$ を作り（移流項は省略）、圧力 Poisson を解いて投影する。時間刻みは粘性安定条件 $\Delta t=0.2\thinspace\min(\Delta x,\Delta y)^2/\nu$。
 - **Poisson**: Jacobi 反復（`pressure_poisson`）。左右は Dirichlet（`p_left`, `p_right`、境界 u-face は半セルの片側差分）、上下は Neumann（$\partial p/\partial n=0$）。反復は最大 `poisson_iter` 回、更新量の最大値が $10^{-7}$ 未満で打ち切り。前ステップの $p$ を初期値に使う。
 - **速度境界**（`apply_velocity_bc`）: 上下壁で $u=v=0$（no-slip）、左右境界上の接線速度 $v=0$。法線速度 $u$ は左右境界で圧力差から決まる。
 - **固体境界（mask）**: 固体セルに接する速度面を非活性として 0 に固定し、固体セルの圧力は 0。マスクは ImageJ raw（uint8）を読み、サイズが合わなければ最近傍で `nx×ny` にリサイズ。既定では 127 より大きい画素を固体とする。

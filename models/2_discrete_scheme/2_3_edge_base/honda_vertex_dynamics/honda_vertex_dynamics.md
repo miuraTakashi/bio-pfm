@@ -49,9 +49,9 @@ $$
 
 ## 数値計算スキーム
 
-- **時間**: 陽的オイラー $\mathbf{r}\leftarrow\mathrm{wrap}(\mathbf{r}+\Delta t\,\mathbf{F})$、$\mathbf{F}=-\nabla E$。
+- **時間**: 陽的オイラー $\mathbf{r}\leftarrow\mathrm{wrap}(\mathbf{r}+\Delta t\thinspace\mathbf{F})$、$\mathbf{F}=-\nabla E$。
 - **勾配**: $\partial A/\partial\mathbf{r}$ は最小像の隣接頂点公式、$\partial P/\partial\mathbf{r}$ は隣接二辺の単位ベクトル差、線張力は各無向辺に一度だけ $\lambda\hat{\mathbf{e}}$ を加える。
-- **T1**: 閾値 $\ell_{\min}=\min(f_{\ell}\langle\ell\rangle,\;0.016\sqrt{A_0})$ 未満の辺で T1 を試行（1 ステップ最大 40 回）。反転後に位相整合性を検査し、不正ならロールバック（詳細は親ディレクトリの README.md）。
+- **T1**: 閾値 $\ell_{\min}=\min(f_{\ell}\langle\ell\rangle,\thickspace0.016\sqrt{A_0})$ 未満の辺で T1 を試行（1 ステップ最大 40 回）。反転後に位相整合性を検査し、不正ならロールバック（詳細は親ディレクトリの README.md）。
 - **初期化**: 種点を 3×3 タイル複製して `scipy.spatial.Voronoi` で分割し、中央タイルの領域を細胞とする。
 
 ## パラメータ一覧

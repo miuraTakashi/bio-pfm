@@ -25,7 +25,7 @@
 変数が 1 本でも、**遅延埋め込み**（delay embedding）で
 
 $$
-\mathbf{X}(t) = \bigl(x(t),\,x(t-\tau),\,x(t-2\tau),\,\ldots\bigr)
+\mathbf{X}(t) = \bigl(x(t),\thinspace x(t-\tau),\thinspace x(t-2\tau),\thinspace\ldots\bigr)
 $$
 
 とすれば、カオスなら **低次元の幾何構造**（帯・折り畳み）が現れる（Takens の考え方）。本デモでは $(x,y,z)$ がすべて既知なので埋め込み不要だが（図の右パネル）、実データではこれに相当する。

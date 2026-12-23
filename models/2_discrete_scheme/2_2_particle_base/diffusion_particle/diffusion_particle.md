@@ -21,10 +21,10 @@
 各粒子の位置 $\mathbf{p}$ について（$t$ はステップ数）
 
 $$
-\mathbf{p}_{t+1} = \mathbf{p}_t + s\,\mathbf{U}_t,\quad U_{t,i} \sim \mathrm{Uniform}(-1,1)\ (i=x,y).
+\mathbf{p}_{t+1} = \mathbf{p}_t + s\thinspace\mathbf{U}_t,\quad U_{t,i} \sim \mathrm{Uniform}(-1,1)\ (i=x,y).
 $$
 
-各成分の 1 ステップ分散は $s^2\,\mathrm{Var}(U)=s^2/3$。連続拡散の $\mathrm{Var}=2D\Delta t$（成分ごと）と対応させると、$\Delta t=1$ ステップで実効拡散係数は $D = s^2/6$。初期位置は全粒子 $(0.5,0.5)$。
+各成分の 1 ステップ分散は $s^2\thinspace\mathrm{Var}(U)=s^2/3$。連続拡散の $\mathrm{Var}=2D\Delta t$（成分ごと）と対応させると、$\Delta t=1$ ステップで実効拡散係数は $D = s^2/6$。初期位置は全粒子 $(0.5,0.5)$。
 
 ## 出典（原著・標準文献）
 
@@ -43,12 +43,12 @@ $$
 |--------|------|--------|------|------|
 | `n_particles` | $N$ | 200 | — | 粒子数 |
 | `n_steps` | — | 500 | — | ステップ数 |
-| `step_size` | $s$ | 0.02 | — | 増分スケール（増分は $s\,\mathrm{Uniform}(-1,1)$） |
+| `step_size` | $s$ | 0.02 | — | 増分スケール（増分は $s\thinspace\mathrm{Uniform}(-1,1)$） |
 | `seed` | — | 42 | — | RNG シード |
 
 ## 数理解析
 
-- 平均二乗変位は $\langle |\mathbf{p}_t-\mathbf{p}_0|^2\rangle = 2\cdot (s^2/3)\, t = 4Dt$（2 次元、$D=s^2/6$）。
+- 平均二乗変位は $\langle |\mathbf{p}_t-\mathbf{p}_0|^2\rangle = 2\cdot (s^2/3)\thinspace t = 4Dt$（2 次元、$D=s^2/6$）。
 - 出力図右パネルはアンサンブル平均 MSD と参照直線 $2s^2t/3$ を比較する。
 
 ## 出力

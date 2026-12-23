@@ -31,7 +31,7 @@ Mochizuki–Iwasa–Takeda は、細胞の **ランダム運動** を Kawasaki �
 接触 1 本あたりの接着強度を $\lambda_{BB},\lambda_{BW},\lambda_{WW}$ とする。**総接着**（Hamiltonian）:
 
 $$
-E = \lambda_{BB}\,N_{BB} + \lambda_{BW}\,N_{BW} + \lambda_{WW}\,N_{WW},
+E = \lambda_{BB}\thinspace N_{BB} + \lambda_{BW}\thinspace N_{BW} + \lambda_{WW}\thinspace N_{WW},
 $$
 
 ここで $N_{BB}, N_{BW}, N_{WW}$ はそれぞれ B–B, B–W, W–W 接触本数（無向エッジ数）。
@@ -49,7 +49,7 @@ $A>0$ … 同型接触を増やす方向（選別）。$A<0$ … 異型接触を
 焦点 B 細胞と交換相手 W 細胞について、W 以外の $z-1$ 近傍中の黒数 $n_B(B)$、白数 $n_W(B)$（$n_B(B)+n_W(B)=z-1$）を用いると
 
 $$
-\Delta E = A\,\bigl(n_W(B) - n_B(B)\bigr).
+\Delta E = A\thinspace\bigl(n_W(B) - n_B(B)\bigr).
 $$
 
 （B–B 接触が $\Delta n = n_W(B)-n_B(B)$ 本増え、B–W 接触が $2\Delta n$ 本減る。）
@@ -60,7 +60,7 @@ $$
 
 $$
 \Pr(p \to p' \text{ in } \Delta t)
-= \frac{2m}{1 + \exp\!\bigl(-\Delta E / m\bigr)}\,\Delta t.
+= \frac{2m}{1 + \exp\negthinspace\bigl(-\Delta E / m\bigr)}\thinspace\Delta t.
 $$
 
 - $m$ … **運動性**（random movement の強度）。$\Delta E=0$ のとき率 $=m$ となるよう分子の係数 2 を置く。
@@ -69,7 +69,7 @@ $$
 任意 2 配置間は B–W 交換の列で到達可能 → **詳細つり合い** から平衡分布が一意:
 
 $$
-\Pr(p) = C \exp\!\left(\frac{E(p)}{m}\right).
+\Pr(p) = C \exp\negthinspace\left(\frac{E(p)}{m}\right).
 $$
 
 **独立パラメータは $A$ と $m$ の 2 つのみ**。平衡は $A/m$ だけに依存し、緩和速度のスケールは $m$ が決める。
@@ -85,7 +85,7 @@ $$
 
 [`kawasaki_ising_cell_sorting.py`](kawasaki_ising_cell_sorting.py) では連続時間過程を離散試行で近似する:
 
-- **1 試行**: 格子点 $(i,j)$ と 4 方向の 1 つを一様に選び、隣接ペアを作る（周期境界）。同色ペアなら何もしない。B–W ペアなら $n_B(B)$（相手 W を除く黒近傍数）から $\Delta E=A(n_W(B)-n_B(B))$、$n_W(B)=3-n_B(B)$ を計算し、一様乱数 $u\lt 2m/(1+e^{-\Delta E/m})$ なら交換する。既定 $m=0.5$ では $2m=1$ なので受理確率は $\min\bigl(1,\,2m/(1+e^{-\Delta E/m})\bigr)$ と同じ。
+- **1 試行**: 格子点 $(i,j)$ と 4 方向の 1 つを一様に選び、隣接ペアを作る（周期境界）。同色ペアなら何もしない。B–W ペアなら $n_B(B)$（相手 W を除く黒近傍数）から $\Delta E=A(n_W(B)-n_B(B))$、$n_W(B)=3-n_B(B)$ を計算し、一様乱数 $u\lt 2m/(1+e^{-\Delta E/m})$ なら交換する。既定 $m=0.5$ では $2m=1$ なので受理確率は $\min\bigl(1,\thinspace2m/(1+e^{-\Delta E/m})\bigr)$ と同じ。
 - **時間単位**: 1 時間単位 $= L^2$ 回の試行（同色ペアの試行も数える）。既定で $L=100$、10 000 時間単位。
 - 各 $A/m$ は独立な乱数列（シード `RNG_SEED + i × 10007`）で、$A = (A/m)\cdot m$ として実行する。
 - 乱数は最大 `CHUNK_ATTEMPTS` 個ずつまとめて生成し、Numba があれば JIT カーネル `_kawasaki_batch_nb`（`KAWASAKI_USE_NUMBA=0` で純 Python）で逐次更新する。
@@ -132,7 +132,7 @@ Appendix A より、系を $n$ 個の部分領域に分け、各領域の黒比�
 $$
 r_B(1-r_B) \lessgtr \frac{m}{4A}
 \quad\Longleftrightarrow\quad
-\frac{A}{m} \lessgtr \frac{1}{4\,r_B(1-r_B)}.
+\frac{A}{m} \lessgtr \frac{1}{4\thinspace r_B(1-r_B)}.
 $$
 
 | $r_B$ | 臨界 $A/m=1/(4r_B(1-r_B))$ |
@@ -166,7 +166,7 @@ $$
 黒細胞のうち、黒近傍を 1 つも持たない個数。選別が進むほど IBC は減少。ペア近似:
 
 $$
-\mathrm{IBC} \approx N\,r_B\,(1-q_{B/B})^{z}.
+\mathrm{IBC} \approx N\thinspace r_B\thinspace(1-q_{B/B})^{z}.
 $$
 
 ### ペア近似による平衡解析
@@ -188,7 +188,7 @@ $$
 式 (8):
 
 $$
-E = \frac{z}{2}\,N A\, r_B\, q_{B/B} + \mathrm{const}.
+E = \frac{z}{2}\thinspace N A\thinspace r_B\thinspace q_{B/B} + \mathrm{const}.
 $$
 
 （const は $q_{B/B}$ に依存しない項。）
@@ -197,7 +197,7 @@ $$
 
 $$
 \Pr(q \le q_{B/B} < q+\mathrm{d}q)
-\propto V(q_{B/B})\,\exp\!\left(\frac{z N A r_B}{2m}\, q_{B/B}\right)\,\mathrm{d}q,
+\propto V(q_{B/B})\thinspace\exp\negthinspace\left(\frac{z N A r_B}{2m}\thinspace q_{B/B}\right)\thinspace\mathrm{d}q,
 $$
 
 $V(q_{B/B})$ はその $q_{B/B}$ を持つ配置数（2 次元では組合せ爆発のため実用上は 1 次元で厳密計算, Appendix C）。
@@ -207,9 +207,9 @@ $V(q_{B/B})$ はその $q_{B/B}$ を持つ配置数（2 次元では組合せ爆
 B–W ボンド率 $2r_{BW}$。交換による $r_{BB}$ の期待変化率（式 10）:
 
 $$
-\frac{zN}{2}\,\frac{\mathrm{d}r_{BB}}{\mathrm{d}t}
-= \frac{zN}{2}\,2r_{BW}\sum_{x=-z+1}^{z-1}
-\frac{x\,Q(x)\,2m}{1+\exp\bigl[-(A/m)\,x\bigr]},
+\frac{zN}{2}\thinspace\frac{\mathrm{d}r_{BB}}{\mathrm{d}t}
+= \frac{zN}{2}\thinspace2r_{BW}\sum_{x=-z+1}^{z-1}
+\frac{x\thinspace Q(x)\thinspace2m}{1+\exp\bigl[-(A/m)\thinspace x\bigr]},
 $$
 
 $x = n_W(B)-n_B(B)$。ペア近似では $n_W(B), n_B(B)$ を **独立な二項分布**（各 $z-1$ 試行, 成功確率 $q_{B/W}, q_{B/B}$）とみなし $Q(x)$ を式 (11) で与える。
@@ -217,10 +217,10 @@ $x = n_W(B)-n_B(B)$。ペア近似では $n_W(B), n_B(B)$ を **独立な二項�
 平衡 $\mathrm{d}r_{BB}/\mathrm{d}t=0$ より（式 12）:
 
 $$
-0 = \sum_{x=-z+1}^{z-1} \frac{x\,Q(x)}{1+\exp\bigl[-(A/m)\,x\bigr]}.
+0 = \sum_{x=-z+1}^{z-1} \frac{x\thinspace Q(x)}{1+\exp\bigl[-(A/m)\thinspace x\bigr]}.
 $$
 
-この正の解 $q_{B/B}^*$ が Fig. 5 の理論曲線。**1 次元ではペア近似 ≈ 厳密解**（Fig. 6）。
+この正の解 $q_{B/B}^{\ast}$ が Fig. 5 の理論曲線。**1 次元ではペア近似 ≈ 厳密解**（Fig. 6）。
 
 ### 非平衡性と Fig. 3 の挙動
 
@@ -238,7 +238,7 @@ $$
 
 #### 非単調性（$A/m$ が大きいとき）
 
-平衡では $q_{B/B}^*$ は $A/m$ の増加関数だが、**有限時間のシミュレーション** では $A/m \gtrsim 2$ で
+平衡では $q_{B/B}^{\ast}$ は $A/m$ の増加関数だが、**有限時間のシミュレーション** では $A/m \gtrsim 2$ で
 
 1. 平衡への緩和が極めて遅い（Kawasaki 動力学の critical slowing down）
 2. 初期条件（ランダム vs 塊状）依存が残る

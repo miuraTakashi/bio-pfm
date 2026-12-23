@@ -24,7 +24,7 @@
 
 - **現象**: 軸圧縮で横変位 $h(x,t)$ が座屈する。成長で余長が増えると、たわみがその長さを吸収して圧縮が頭打ちになる。荷重を外せば、弾性なら平坦に戻り、$h_0$ が追いついていれば座屈形状が残る。
 - **仮説**: 曲率剛性は無負荷形状との差 $h-h_0$ に働き、一様な Winkler 基盤も同じ差を戻す。圧縮 $P>0$ は現在のたわみ $h$ を増幅する。
-- **近似**: 1D、周期境界、オーバーダンプ $\mu\partial_t h$。曲率は小傾きの $\partial_{xx}$。曲線長だけは $\int\sqrt{1+h_x^2}\,dx$ を使う。
+- **近似**: 1D、周期境界、オーバーダンプ $\mu\partial_t h$。曲率は小傾きの $\partial_{xx}$。曲線長だけは $\int\sqrt{1+h_x^2}\thinspace dx$ を使う。
 
 ## 支配方程式
 
@@ -61,7 +61,7 @@ $$
 P(t)=P_0.
 $$
 
-一様な $k_s$ は全モードの成長率から $k_s/\mu$ を引く。ステップ荷重で最も速く成長する波数 $k^2=P_0/(2EI)$ は段 1 と同じである。onset の臨界波数は $k_*=(k_s/EI)^{1/4}$、最小座屈荷重は $P_c=2\sqrt{EI\,k_s}$。この $k_*$ がパターンを決めるのは、荷重が $P_c$ をゆっくり通過する段 3 である。
+一様な $k_s$ は全モードの成長率から $k_s/\mu$ を引く。ステップ荷重で最も速く成長する波数 $k^2=P_0/(2EI)$ は段 1 と同じである。onset の臨界波数は $k_{\ast}=(k_s/EI)^{1/4}$、最小座屈荷重は $P_c=2\sqrt{EI\thinspace k_s}$。この $k_{\ast}$ がパターンを決めるのは、荷重が $P_c$ をゆっくり通過する段 3 である。
 
 ### 段 3. 成長と、曲線長による $P$ の飽和
 
@@ -79,14 +79,14 @@ $$
 $$
 
 $$
-L_{\mathrm{arc}}=\int_0^L \sqrt{1+h_x^2}\,dx.
+L_{\mathrm{arc}}=\int_0^L \sqrt{1+h_x^2}\thinspace dx.
 $$
 
 $$
 P(t)=\frac{ES}{L}\bigl(\Delta L(t)-(L_{\mathrm{arc}}-L)\bigr).
 $$
 
-傾きが小さい極限では $L_{\mathrm{arc}}-L \approx \tfrac12\int_0^L h_x^2\,dx$。$L_{\mathrm{arc}}-L$ が $\Delta L$ に追いつくと $P$ は下がる。$\bar P(t)=ES\Delta L/L$ は、たわみが無いときの荷重である。
+傾きが小さい極限では $L_{\mathrm{arc}}-L \approx \tfrac12\int_0^L h_x^2\thinspace dx$。$L_{\mathrm{arc}}-L$ が $\Delta L$ に追いつくと $P$ は下がる。$\bar P(t)=ES\Delta L/L$ は、たわみが無いときの荷重である。
 
 ### 段 4. 無負荷形状の再編成
 
@@ -106,8 +106,8 @@ $$
 軸力の基準長さは投影長 $L$ ではなく、無負荷形状の曲線長である。$h_0=0$ のとき $L_0=L$ となり、段 3 の $P$ に戻る。
 
 $$
-L_0=\int_0^L \sqrt{1+(\partial_x h_0)^2}\,dx,\qquad
-L_{\mathrm{arc}}(h)=\int_0^L \sqrt{1+h_x^2}\,dx.
+L_0=\int_0^L \sqrt{1+(\partial_x h_0)^2}\thinspace dx,\qquad
+L_{\mathrm{arc}}(h)=\int_0^L \sqrt{1+h_x^2}\thinspace dx.
 $$
 
 $$
@@ -156,7 +156,7 @@ $$
 
 - **空間**: 周期境界、FFT（`fft` / `ifft`）。周期積分は $\sum f_i\Delta x$。
 - **時間**: 半陰式。曲げと基盤は $h^{n+1}-h_0^n$、圧縮は $P^n$。$h_0$ は $h^{n+1}$ へ陰的に緩和する。
-- **$P_0$**: 純粋梁の最速成長率 $\sigma_{\max}=P_0^2/(4 EI\mu)$ が $\sigma_{\max}\,t_{\mathrm{end}}=\texttt{TARGET\_EFOLDS}$（既定 11）となる値。既定の 60 year では $P_0/P_c\approx 1.7$ で、段 1 の終端 $|h|$ は数 mm。短縮しても同じ規則で $P_0$ を決める。
+- **$P_0$**: 純粋梁の最速成長率 $\sigma_{\max}=P_0^2/(4 EI\mu)$ が $\sigma_{\max}\thinspace t_{\mathrm{end}}=\texttt{TARGET\_EFOLDS}$（既定 11）となる値。既定の 60 year では $P_0/P_c\approx 1.7$ で、段 1 の終端 $|h|$ は数 mm。短縮しても同じ規則で $P_0$ を決める。
 - **短縮**: 環境変数 `EULER_BUCKLING_STEPS`。$t_{\mathrm{end}}$ が $t_{\mathrm{release}}$ 未満なら段 4 は除荷しない。
 
 ## パラメータ一覧
@@ -185,7 +185,7 @@ $$
 | `RNG_SEED` | — | 1 | — | 乱数シード |
 | `RECORD_STRIDE` | — | 20 | — | 記録間隔（ステップ） |
 
-$\tau_p=2\,\mathrm{year}$ では $h_0$ が $h$ に近づき、$L_{\mathrm{arc}}(h)-L_0$ は小さくなる。両者が一致した極限では、残る圧縮は $(ES/L_0)\Delta L$ である。$t_{\mathrm{release}}$ 以降は $P=0$ とする。弾性の対照（$h_0=0$）は同じ時刻に除荷し、60 year までに $|h|$ がサブ mm まで戻る。段 4 では座屈形状が残る。
+$\tau_p=2\thinspace\mathrm{year}$ では $h_0$ が $h$ に近づき、$L_{\mathrm{arc}}(h)-L_0$ は小さくなる。両者が一致した極限では、残る圧縮は $(ES/L_0)\Delta L$ である。$t_{\mathrm{release}}$ 以降は $P=0$ とする。弾性の対照（$h_0=0$）は同じ時刻に除荷し、60 year までに $|h|$ がサブ mm まで戻る。段 4 では座屈形状が残る。
 
 ## 出力
 

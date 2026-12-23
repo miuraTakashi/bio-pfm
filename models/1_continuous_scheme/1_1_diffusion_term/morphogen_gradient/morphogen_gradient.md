@@ -34,7 +34,7 @@
 ### A. SDD（合成を境界で理想化）— `morphogen_gradient.py`
 
 $$
-\frac{\partial u}{\partial t} = D \frac{\partial^2 u}{\partial x^2} - k\,u,\quad x\in(0,L).
+\frac{\partial u}{\partial t} = D \frac{\partial^2 u}{\partial x^2} - k\thinspace u,\quad x\in(0,L).
 $$
 
 境界: $u(0,t)=1$（点源）、$u(L,t)=0$（吸収端）。初期条件: $u(x,0)=0$（$x\gt 0$）、$u(0,0)=1$。
@@ -44,10 +44,10 @@ $$
 #### 定常解
 
 $$
-u(x) = \frac{\sinh\bigl(\sqrt{k/D}\,(L-x)\bigr)}{\sinh\bigl(\sqrt{k/D}\,L\bigr)}.
+u(x) = \frac{\sinh\bigl(\sqrt{k/D}\thinspace(L-x)\bigr)}{\sinh\bigl(\sqrt{k/D}\thinspace L\bigr)}.
 $$
 
-長い系では $u(x)\approx e^{-\sqrt{k/D}\,x}$。
+長い系では $u(x)\approx e^{-\sqrt{k/D}\thinspace x}$。
 
 ### B. Source–sink（両端ディリクレ、分解なし）— `morphogen_source_sink.py`
 
@@ -62,7 +62,7 @@ $$
 #### 定常解
 
 $$
-u(x)=u_s\,\frac{L-x}{L}.
+u(x)=u_s\thinspace\frac{L-x}{L}.
 $$
 
 #### SDD（A）との違い
@@ -72,7 +72,7 @@ $$
 | 体積内 | $-ku$ あり | なし |
 | $x=0$ | $u(0)=1$ | $u(0)=u_s$（同型） |
 | $x=L$ | $u(L)=0$ | $u(L)=0$ |
-| 定常形 | 指数型 $\sim e^{-\sqrt{k/D}\,x}$ | **線形** $u_s(L-x)/L$ |
+| 定常形 | 指数型 $\sim e^{-\sqrt{k/D}\thinspace x}$ | **線形** $u_s(L-x)/L$ |
 
 ## 出典（原著・標準文献）
 
@@ -162,7 +162,7 @@ $$
 | Wolpert の論点 | 本リポジトリの実装 |
 |-|-|
 | 両端で値を固定し $L$ が変わっても **相対位置**でパターンを読む | **B** source–sink：$u(0)=u_s$, $u(L)=0$ → $u/u_s=1-\xi$ で厳密にスケール不変 |
-| 体内に独立した長さスケール（拡散＋分解）がある勾配 | **A** SDD：$\alpha L=\sqrt{k/D}\,L$ が残り、$L$ だけ 2 倍すると $\xi$ 上の形が変わる |
+| 体内に独立した長さスケール（拡散＋分解）がある勾配 | **A** SDD：$\alpha L=\sqrt{k/D}\thinspace L$ が残り、$L$ だけ 2 倍すると $\xi$ 上の形が変わる |
 
 注意: Wolpert が 1969 年に想定した「固定勾配」は、しばしば **両端の濃度（または positional value）を維持する** 条件としてスケーリングを議論しており、現代の SDD（$D,k$ 固定で $L$ だけ変える）そのものとは 1 対 1 ではない。しかし **「境界でソース／シンクを固定し、体内に長さスケールを入れない純拡散」** は、French Flag で要求された size invariance の数学的極限ケースとして **B** が示す。一方 **A** は Bicoid 型の **有限分解長** $\sqrt{D/k}$ を入れた場合で、胚サイズが変わると無次元比 $\alpha L$ が変わる、という現代的な「スケーリング問題」の例になる。
 
@@ -171,7 +171,7 @@ $$
 定常で $D u_{xx}=0$、$u(0)=u_s$、$u(L)=0$ より
 
 $$
-u(x)=u_s\,\frac{L-x}{L}=u_s\,(1-\xi),\qquad \xi\equiv\frac{x}{L}.
+u(x)=u_s\thinspace\frac{L-x}{L}=u_s\thinspace(1-\xi),\qquad \xi\equiv\frac{x}{L}.
 $$
 
 右辺は **$L$ が消える**。したがって $L\to\lambda L$、$x\to\lambda x$ の一様伸長（$\xi$ 固定）では $u/u_s$ は不変である。これは「長さの次元を持つパラメータが境界条件の比 $(L-x)/L$ にだけ入り、体内に長さスケールを作る反応項がない」ことと同値である。
@@ -195,7 +195,7 @@ $$
 | モデル | 定常形を決める無次元量 | $L\to 2L$（$D,k$ 固定） |
 |--||-|
 | Source–sink | $\xi=x/L$ のみ | $u/u_s$ は $\xi$ で不変 |
-| SDD | $\alpha L=\sqrt{k/D}\,L$ | $\alpha L$ が倍 → $\xi$ 上の減衰が約 2 倍速くなり、勾配は「より急」に（物理座標 $x$ 上の形はほぼ不変） |
+| SDD | $\alpha L=\sqrt{k/D}\thinspace L$ | $\alpha L$ が倍 → $\xi$ 上の減衰が約 2 倍速くなり、勾配は「より急」に（物理座標 $x$ 上の形はほぼ不変） |
 
 #### 生物学的な読み方（注意）
 

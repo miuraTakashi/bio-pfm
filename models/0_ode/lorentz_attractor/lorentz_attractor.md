@@ -37,7 +37,7 @@ $$
 本モデルで押さえるべき性質は次の 3 点。
 
 1. **初期値鋭敏性**（sensitive dependence on initial conditions）  
-   初期条件をごくわずか変えると、しばらくは近い軌道でも、2 軌道の差 $|\delta(t)|$ は最大リヤプノフ指数 $\lambda_{\max}$ を使って $|\delta(t)|\approx|\delta_0|\,e^{\lambda_{\max}t}$ と指数関数的に広がり、長時間後の位置予測は実質不可能になる。これが「蝶の羽ばたき」比喩の数学的な中身である。本スクリプトは $10^{-8}$ だけずらした 2 軌道でこれを示す（下の 2 枚目の図）。
+   初期条件をごくわずか変えると、しばらくは近い軌道でも、2 軌道の差 $|\delta(t)|$ は最大リヤプノフ指数 $\lambda_{\max}$ を使って $|\delta(t)|\approx|\delta_0|\thinspace e^{\lambda_{\max}t}$ と指数関数的に広がり、長時間後の位置予測は実質不可能になる。これが「蝶の羽ばたき」比喩の数学的な中身である。本スクリプトは $10^{-8}$ だけずらした 2 軌道でこれを示す（下の 2 枚目の図）。
 
 2. **有界だが非周期**  
    軌道は $(x,y,z)$ 空間の有限領域にとどまるが、同じ状態に正確には二度と戻らない。**ストレンジ・アトラクター**（strange attractor）と呼ばれる fractal 様の吸引集合の上を永遠に巡る。
@@ -83,7 +83,7 @@ $$
 
 ## 数理解析
 
-- **平衡点**: $\dot x=\dot y=\dot z=0$ から、原点以外に $\rho>1$ で $C^\pm= (\pm\sqrt{\beta(\rho-1)},\,\pm\sqrt{\beta(\rho-1)},\,\rho-1)$ が現れる（$\rho=1$ で原点からのピッチフォーク分岐）。$C^\pm$ は
+- **平衡点**: $\dot x=\dot y=\dot z=0$ から、原点以外に $\rho>1$ で $C^\pm= (\pm\sqrt{\beta(\rho-1)},\thinspace\pm\sqrt{\beta(\rho-1)},\thinspace\rho-1)$ が現れる（$\rho=1$ で原点からのピッチフォーク分岐）。$C^\pm$ は
   $$
   \rho_H = \frac{\sigma(\sigma+\beta+3)}{\sigma-\beta-1} \approx 24.74 \quad (\sigma=10,\ \beta=8/3)
   $$

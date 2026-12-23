@@ -33,18 +33,18 @@ $f(p,q)=0.6p-q-p^3$, $g(p,q)=1.5p-2q$。
 スクリプトは **別系**として、活性子 $p$、抑制子 $q$ の古典的 GM 型
 
 $$
-f_{\mathrm{GM}}(p,q)=\rho_0+\frac{\rho\,p^2}{q+\varepsilon}-\mu p,\qquad
+f_{\mathrm{GM}}(p,q)=\rho_0+\frac{\rho p^2}{q+\varepsilon}-\mu p,\qquad
 g_{\mathrm{GM}}(p,q)=\sigma p^2-\nu q
 $$
 
-を同じ周期領域で積分する（係数はソース内の `GM_*` 定数）。空間一様な正の定常点 $(p^*,q^*)$ は
+を同じ周期領域で積分する（係数はソース内の `GM_*` 定数）。空間一様な正の定常点 $(p^{\ast},q^{\ast})$ は
 
 $$
-0=\rho_0+\frac{\rho(p^*)^2}{(\sigma/\nu)(p^*)^2+\varepsilon}-\mu p^*,\qquad
-q^*=\frac{\sigma}{\nu}(p^*)^2
+0=\rho_0+\frac{\rho(p^{\ast})^2}{(\sigma/\nu)(p^{\ast})^2+\varepsilon}-\mu p^{\ast},\qquad
+q^{\ast}=\frac{\sigma}{\nu}(p^{\ast})^2
 $$
 
-の正の根から求め（`scipy.optimize.brentq`）、線形安定性の $J$ は $(p^*,q^*)$ で評価する。分母の $\varepsilon$ は数値用の正則化。$\varepsilon=0$ の式を流用せず、この値を含めて定常点を計算する。初期条件は $(p^*,q^*)$ に標準偏差 0.02 の正規乱数を加えたもの（`seed=43`、$q\ge 10^{-6}$ にクリップ）。
+の正の根から求め（`scipy.optimize.brentq`）、線形安定性の $J$ は $(p^{\ast},q^{\ast})$ で評価する。分母の $\varepsilon$ は数値用の正則化。$\varepsilon=0$ の式を流用せず、この値を含めて定常点を計算する。初期条件は $(p^{\ast},q^{\ast})$ に標準偏差 0.02 の正規乱数を加えたもの（`seed=43`、$q\ge 10^{-6}$ にクリップ）。
 
 ## 出典（原著・標準文献）
 
@@ -94,23 +94,23 @@ A(k)=J-k^2D,\qquad
 \sigma_{\max}(k)=\max\operatorname{Re}\lambda(A(k))
 $$
 
-を掃引し、最不安定モード $k_*$ と初期波長
+を掃引し、最不安定モード $k_{\ast}$ と初期波長
 
 $$
-\lambda_*=\frac{2\pi}{k_*}
+\lambda_{\ast}=\frac{2\pi}{k_{\ast}}
 $$
 
 を推定する。コードでは最終 $p(x)$ の FFT から得る支配的波長 $\lambda_{\mathrm{num}}$ も併記する。
 
-**GM 図**では $J$ を $(p^*,q^*)$ におけるヤコビアンに取り替えた同じ $\sigma_{\max}(k)$ を用いる。
+**GM 図**では $J$ を $(p^{\ast},q^{\ast})$ におけるヤコビアンに取り替えた同じ $\sigma_{\max}(k)$ を用いる。
 
 ## 出力
 
 - `results/turing_1d_numerical.png`
-  - 最終プロファイル $p,q$（タイトルに $\lambda_*$, $\lambda_{\mathrm{num}}$）
+  - 最終プロファイル $p,q$（タイトルに $\lambda_{\ast}$, $\lambda_{\mathrm{num}}$）
   - $p,q$ のカイモグラフ
 - `results/turing_1d_analysis.png`
-  - $\sigma_{\max}(k)$ と $k_*$, $k_{\mathrm{num}}$
+  - $\sigma_{\max}(k)$ と $k_{\ast}$, $k_{\mathrm{num}}$
 - `results/turing_1d_numerical_gierer_meinhardt.png` / `results/turing_1d_analysis_gierer_meinhardt.png` — 上記 GM 反応項・均一解まわりの線形解析
 
 ## 実行

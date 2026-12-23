@@ -19,16 +19,16 @@
 連続的には 2 場 $u,v$ の反応–拡散型。コードは各ステップで（半離散化の 1 ステップ）
 
 $$
-f = u + \Delta t\, u(1-u)\bigl(u-\tfrac12 + (v-\tfrac12)\bigr),
+f = u + \Delta t\thinspace u(1-u)\bigl(u-\tfrac12 + (v-\tfrac12)\bigr),
 $$
 
 $$
-g = v + \Delta t\,(1-u-v),
+g = v + \Delta t\thinspace(1-u-v),
 $$
 
 $$
-u^{n+1} = \mathcal{F}^{-1}\bigl[k_u \,\mathcal{F}(f)\bigr],\quad
-v^{n+1} = \mathcal{F}^{-1}\bigl[k_v \,\mathcal{F}(g)\bigr].
+u^{n+1} = \mathcal{F}^{-1}\bigl[k_u \thinspace\mathcal{F}(f)\bigr],\quad
+v^{n+1} = \mathcal{F}^{-1}\bigl[k_v \thinspace\mathcal{F}(g)\bigr].
 $$
 
 ここで $\mathcal{F}$ は 2D 実 FFT（`rfft2`）、$k_u,k_v$ は拡散を陰的に処理する周波数空間の乗数。拡散係数は $d_u=\varepsilon^2 d$, $d_v=d$。
@@ -71,8 +71,8 @@ $$
 - 2D パターン自体の厳密解は扱わないが、**平面界面のシャープ界面極限まわりの線形安定性**は
   [`phase_field_branching.py`](phase_field_branching.py) 内で数値的に実施している。
   1D 定常界面を Newton 法で求め、摂動 $\propto e^{\lambda t + i k y}$ の固有値 $\lambda$ から
-  $\max_k \mathrm{Re}\,\lambda(k)$ を評価。既定パラメータでは **有限の横波数 $k$ で
-  $\mathrm{Re}\,\lambda \gt 0$** となり、平面界面は線形不安定（分枝が起こりうることと整合）。
+  $\max_k \mathrm{Re}\thinspace\lambda(k)$ を評価。既定パラメータでは **有限の横波数 $k$ で
+  $\mathrm{Re}\thinspace\lambda \gt 0$** となり、平面界面は線形不安定（分枝が起こりうることと整合）。
   `main()` 実行時に `results/phase_field_branching_linear_stability.png` を出力。
 
 ## phase_field_standard_model 形式との対応（u 方程式）
@@ -81,7 +81,7 @@ $$
 $$
 \frac{\partial u}{\partial t}
 = \frac{c_0^2}{\tau}\Delta u
-+ \frac{1}{\epsilon^2\tau}u(1-u)\left(u-\frac12+\frac{\epsilon}{\sqrt2\,c_0}F\right)
++ \frac{1}{\epsilon^2\tau}u(1-u)\left(u-\frac12+\frac{\epsilon}{\sqrt2\thinspace c_0}F\right)
 $$
 に読み替え可能（数値的に同値）。
 
@@ -91,7 +91,7 @@ $$
 \epsilon=\mathrm{eps},\quad
 \tau=\frac{1}{\mathrm{eps}^2},\quad
 c_0=\sqrt{d},\quad
-F(v)=\frac{\sqrt{2}\,c_0}{\epsilon}\left(v-\frac12\right)
+F(v)=\frac{\sqrt{2}\thinspace c_0}{\epsilon}\left(v-\frac12\right)
 $$
 
 このとき
@@ -108,7 +108,7 @@ $$
 
 注意: これは **u 方程式の同値変形**であり、モデル全体は `v` の時間発展式
 $$
-\frac{\partial v}{\partial t}=d\,\Delta v+(1-u-v)
+\frac{\partial v}{\partial t}=d\thinspace\Delta v+(1-u-v)
 $$
 を含む 2 場系である。
 
@@ -116,7 +116,7 @@ $$
 
 - `results/phase_field_branching.png` — $u$（上段）と $v$（下段）のスナップショット（step 0, 1500, 3000, 4500, 6000）。
 - `results/phase_field_branching_interface_width.png` — 最終 $u$ の二値マスク・距離マップ・スケルトンと局所の太さ分布（非対称ストライプ解の予測幅、tanh フィット幅との比較）。
-- `results/phase_field_branching_linear_stability.png` — 平面界面のシャープ界面線形安定性 $\mathrm{Re}\,\lambda(k)$。
+- `results/phase_field_branching_linear_stability.png` — 平面界面のシャープ界面線形安定性 $\mathrm{Re}\thinspace\lambda(k)$。
 
 ## 実行
 

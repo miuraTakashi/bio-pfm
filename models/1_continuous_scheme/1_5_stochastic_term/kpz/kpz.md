@@ -36,7 +36,7 @@ $$
 空間は周期中心差分（`np.roll`）、時間は陽的オイラー。更新のノイズ増分は
 
 $$
-\Delta h_i^{\rm noise}=a\sqrt{\Delta t}\,\xi_i^n,\qquad \xi_i^n\sim U(-1,1),\quad a=\texttt{noise\_amp}.
+\Delta h_i^{\rm noise}=a\sqrt{\Delta t}\thinspace\xi_i^n,\qquad \xi_i^n\sim U(-1,1),\quad a=\texttt{noise\_amp}.
 $$
 
 平均は 0、分散は $a^2\Delta t/3$。格子幅 $\Delta x$ に対し連続相関を $\langle\eta(x,t)\eta(x',t')\rangle=\sigma^2\delta(x-x')\delta(t-t')$ と読むなら $\sigma^2=a^2\Delta x/3$ となる。従来の固定格子の規約を維持しており、同じ `noise_amp` のまま格子を変えても連続ノイズ強度は一定にならない。

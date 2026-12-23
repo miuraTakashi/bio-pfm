@@ -64,7 +64,7 @@ $$
 h_k=\frac1L\int_0^L h(x)e^{-ikx}dx,\qquad h(x)=\sum_{k=2\pi n/L}h_ke^{ikx}.
 $$
 
-$k\ne0$ で $\partial_th_k=-\nu k^2h_k+\eta_k$、$\langle\eta_k(t)\eta_{-k}(t')\rangle=(\sigma^2/L)\delta(t-t')$。実数場では $h_{-k}=h_k^*$ なので正負のモードは独立ではない。
+$k\ne0$ で $\partial_th_k=-\nu k^2h_k+\eta_k$、$\langle\eta_k(t)\eta_{-k}(t')\rangle=(\sigma^2/L)\delta(t-t')$。実数場では $h_{-k}=h_k^{\ast}$ なので正負のモードは独立ではない。
 
 $$
 S_k(t)=\mathbb E|h_k(t)|^2=\frac{\sigma^2}{2\nu k^2L}(1-e^{-2\nu k^2t}).

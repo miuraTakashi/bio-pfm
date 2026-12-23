@@ -28,8 +28,8 @@
 | $\rho(x,t)$ | 第 2 密度場（例: 収縮性・活性度の相対値）。$n$ と同様 | —（無次元） |
 | $u(x,t)$ | 弾性変位（またはひずみに対応するスカラー場） | $\ell_0$ |
 | $\partial_t u$ | $u$ の時間変化率。**同時に** $n,\rho$ を移流させる速度場 | $\ell_0/\tau_0$ |
-| $\Sigma$ | 活性応力 $n\rho+\gamma\,\partial_{xx}\rho$ | —（無次元；弾性モジュラスで除いた応力） |
-| $(n\,\partial_t u)_{i\pm 1/2}$ | 格子界面の物質フラックス（模式図） | $\ell_0/\tau_0$ |
+| $\Sigma$ | 活性応力 $n\rho+\gamma\thinspace\partial_{xx}\rho$ | —（無次元；弾性モジュラスで除いた応力） |
+| $(n\thinspace\partial_t u)_{i\pm 1/2}$ | 格子界面の物質フラックス（模式図） | $\ell_0/\tau_0$ |
 
 3 場は力学（$u$）→ 移流速度（$\partial_t u$）→ 密度再分布（$n,\rho$）→ 活性応力（$n\rho$）→ 力学、という **メカノケミカル（機械–化学）フィードバック** を形成する。
 
@@ -37,47 +37,47 @@
 
 密度 $n,\rho$ は力学変位 $u$ と一体の物質として扱われ、力学から得た速度 $\partial_t u$ に **随伴して輸送** される。したがって連成系には、密度の保存則として次の輸送方程式が現れる。
 
-![$\partial_t n+\partial_x(n\,\partial_t u)=0$ の説明：3 格子間の物質の出入り（[`mechanochemical_transport_flux.py`](mechanochemical_transport_flux.py) で生成）](figures/mechanochemical_transport_flux.png)
+![$\partial_t n+\partial_x(n\thinspace\partial_t u)=0$ の説明：3 格子間の物質の出入り（[`mechanochemical_transport_flux.py`](mechanochemical_transport_flux.py) で生成）](figures/mechanochemical_transport_flux.png)
 
 $$
-\partial_t n + \partial_x(n\,\partial_t u) = 0,\qquad
-\partial_t \rho + \partial_x(\rho\,\partial_t u) = 0
+\partial_t n + \partial_x(n\thinspace\partial_t u) = 0,\qquad
+\partial_t \rho + \partial_x(\rho\thinspace\partial_t u) = 0
 $$
 
 **$\partial_t n$, $\partial_t \rho$** — 固定した位置 $x$ における各密度の **局所時間変化率**（単位 $\tau_0^{-1}$；$\partial_t n>0$ で増加）。
 
-**$\partial_x(n\,\partial_t u)$, $\partial_x(\rho\,\partial_t u)$** — 保存則形式の **移流項**（単位 $\tau_0^{-1}$）。密度が速度 $\partial_t u$ に随伴して輸送される。格子 $i$ では界面フラックス $(n\,\partial_t u)_{i-\frac{1}{2}}$（流入）と $(n\,\partial_t u)_{i+\frac{1}{2}}$（流出）の差で $\partial_t n$ が決まり、移項すると $\partial_t n=-\partial_x(n\,\partial_t u)$ となる。右辺が 0 なので $\int n\,\mathrm{d}x$（無次元密度の空間積分）は保存される。数値実装は風上フラックス形式 [`upwind_step`](mechanochemical_model.py)。
+**$\partial_x(n\thinspace\partial_t u)$, $\partial_x(\rho\thinspace\partial_t u)$** — 保存則形式の **移流項**（単位 $\tau_0^{-1}$）。密度が速度 $\partial_t u$ に随伴して輸送される。格子 $i$ では界面フラックス $(n\thinspace\partial_t u)_{i-\frac{1}{2}}$（流入）と $(n\thinspace\partial_t u)_{i+\frac{1}{2}}$（流出）の差で $\partial_t n$ が決まり、移項すると $\partial_t n=-\partial_x(n\thinspace\partial_t u)$ となる。右辺が 0 なので $\int n\thinspace\mathrm{d}x$（無次元密度の空間積分）は保存される。数値実装は風上フラックス形式 [`upwind_step`](mechanochemical_model.py)。
 
 ### 力学方程式（$u$）
 
 $$
-\mu\,\partial_t \partial_{xx} u + \partial_{xx} u + \tau\,\partial_x\bigl(n\rho + \gamma \partial_{xx}\rho\bigr) - s\,\rho\,u = 0
+\mu\thinspace\partial_t \partial_{xx} u + \partial_{xx} u + \tau\thinspace\partial_x\bigl(n\rho + \gamma \partial_{xx}\rho\bigr) - s\thinspace\rho\thinspace u = 0
 $$
 
-活性応力 $\Sigma = n\rho + \gamma\,\partial_{xx}\rho$ と書くと $\mu\,\partial_t \partial_{xx} u + \partial_{xx} u + \tau\,\partial_x\Sigma - s\,\rho\,u = 0$ となる。
+活性応力 $\Sigma = n\rho + \gamma\thinspace\partial_{xx}\rho$ と書くと $\mu\thinspace\partial_t \partial_{xx} u + \partial_{xx} u + \tau\thinspace\partial_x\Sigma - s\thinspace\rho\thinspace u = 0$ となる。
 
 | 項 | 記号 | 物理的役割 | 項の単位 | 係数の単位 |
 |----|------|------------|----------|------------|
-| 粘性（Kelvin–Voigt） | $\mu\,\partial_t \partial_{xx} u$ | $\partial_t u$ の空間曲率の時間変化に比例。Kelvin–Voigt 型 **粘弾性**（$\mu$ が大きいほど応答が遅れる） | $\ell_0^{-1}$ | $\mu$: $\tau_0$ |
+| 粘性（Kelvin–Voigt） | $\mu\thinspace\partial_t \partial_{xx} u$ | $\partial_t u$ の空間曲率の時間変化に比例。Kelvin–Voigt 型 **粘弾性**（$\mu$ が大きいほど応答が遅れる） | $\ell_0^{-1}$ | $\mu$: $\tau_0$ |
 | 弾性復元 | $\partial_{xx} u$ | 線形弾性 **復元力**。$u$ の不均一を平滑化し短波長を安定化 | $\ell_0^{-1}$ | — |
-| 活性応力勾配 | $\tau\,\partial_x\Sigma$ | メカノケミカル **駆動項**。密度の不均一から生じる応力勾配が $u$ を駆動 | $\ell_0^{-1}$ | $\tau$: — |
-| 摩擦・減衰 | $-s\,\rho\,u$ | 基質に対する **摩擦**（$\rho$ が大きいほど $u$ の減衰が強い） | $\ell_0^{-1}$ | $s$: $\ell_0^{-2}$ |
+| 活性応力勾配 | $\tau\thinspace\partial_x\Sigma$ | メカノケミカル **駆動項**。密度の不均一から生じる応力勾配が $u$ を駆動 | $\ell_0^{-1}$ | $\tau$: — |
+| 摩擦・減衰 | $-s\thinspace\rho\thinspace u$ | 基質に対する **摩擦**（$\rho$ が大きいほど $u$ の減衰が強い） | $\ell_0^{-1}$ | $s$: $\ell_0^{-2}$ |
 
 力学式の **4 項はいずれも $\ell_0^{-1}$** で釣り合う。粘弾性項だけ見た目に $\partial_t$ が余分だが、$[\partial_t\partial_{xx}u]=\ell_0^{-1}\tau_0^{-1}$ なので係数 $\mu$（$\tau_0$）を掛けると他項と同次元になる。
 
 **活性応力 $\Sigma$ の内訳**（$\Sigma$ は無次元。成長率 $\sigma(k)$ と区別する）
 
 - **$n\rho$** — 2 密度の積。局所 **収縮性・活性応力**（メカノケミカル結合項）。単位 —。
-- **$\gamma\,\partial_{xx}\rho$** — $\rho$ の空間 2 階微分。密度勾配・曲率に伴う **追加応力**（界面張力・剛性に相当）。$\gamma$ の単位 $\ell_0^2$。線形解析では $-k^4\gamma\tau$ となり短波長を抑制。
+- **$\gamma\thinspace\partial_{xx}\rho$** — $\rho$ の空間 2 階微分。密度勾配・曲率に伴う **追加応力**（界面張力・剛性に相当）。$\gamma$ の単位 $\ell_0^2$。線形解析では $-k^4\gamma\tau$ となり短波長を抑制。
 
 ### 補助 Poisson 方程式（$\partial_t u$ の求解）
 
 力学式は $\partial_t u$ について整理した Poisson 問題と等価である。実装では $\partial_t u$ を次の式の解として求める:
 
 $$
-\partial_{xx}(\partial_t u) = \frac{-\partial_{xx} u - \tau\,\partial_x\Sigma + s\,\rho\,u}{\mu},
+\partial_{xx}(\partial_t u) = \frac{-\partial_{xx} u - \tau\thinspace\partial_x\Sigma + s\thinspace\rho\thinspace u}{\mu},
 \qquad
-\Sigma = n\rho + \gamma\,\partial_{xx}\rho
+\Sigma = n\rho + \gamma\thinspace\partial_{xx}\rho
 $$
 
 （[`solve_poisson_periodic`](mechanochemical_model.py)）
@@ -92,7 +92,7 @@ $$
 
 **本モデルでの右辺** — 左辺 $\partial_{xx}(\partial_t u)$ は移流速度 $\partial_t u$ の空間曲率。右辺は弾性項・活性応力・摩擦から決まる駆動。FFT により周波数空間で $-k^2$ 除算して求解する。
 
-得られた $\partial_t u$ で $u\leftarrow u+\Delta t\,\partial_t u$ と更新し、同じ $\partial_t u$ を $n,\rho$ の移流速度として使う。
+得られた $\partial_t u$ で $u\leftarrow u+\Delta t\thinspace\partial_t u$ と更新し、同じ $\partial_t u$ を $n,\rho$ の移流速度として使う。
 
 ## 出典（原著・標準文献）
 
@@ -136,7 +136,7 @@ $$
 均一背景 $n=\rho=1$, $u=0$ まわりに小摂動 $\delta n,\delta\rho,\delta u$ を置き、周期境界 $[0,L)$ 上の Fourier モード
 
 $$
-\delta n,\;\delta\rho,\;\delta u \;\propto\; e^{\sigma(k)\,t + i k x},
+\delta n,\thickspace\delta\rho,\thickspace\delta u \thickspace\propto\thickspace e^{\sigma(k)\thinspace t + i k x},
 \qquad
 k=\frac{2\pi m}{L}\quad (m=1,2,\ldots)
 $$
@@ -148,7 +148,7 @@ $$
 ノートブック由来の解析（[`dispersion_sigma`](mechanochemical_model.py)）より、$n$ のモードに対して
 
 $$
-\sigma(k)=\frac{-k^2-s+2k^2\tau-k^4\gamma\tau}{k^2\,\mu}
+\sigma(k)=\frac{-k^2-s+2k^2\tau-k^4\gamma\tau}{k^2\thinspace\mu}
 $$
 
 が得られる。分子の各項は力学式の線形化に対応する。
@@ -175,23 +175,23 @@ $$
 $d\sigma/d(k^2)=k^{-4}-3=0$ より最不安定波数と最大成長率は
 
 $$
-k_*=3^{-1/4}\approx 0.760,
+k_{\ast}=3^{-1/4}\approx 0.760,
 \qquad
-\sigma_{\max}=\sigma(k_*)=5-2\sqrt{3}\approx 1.54\;\;(\tau_0^{-1})
+\sigma_{\max}=\sigma(k_{\ast})=5-2\sqrt{3}\approx 1.54\thickspace\thickspace(\tau_0^{-1})
 $$
 
 （分子 $N(k)=5k^2-1-3k^4$ を最大化する $k=\sqrt{5/6}$ ではない点に注意。分母 $k^2\mu$ も $k$ に依存する）。
 
-周期 $L=8\pi$ では最不安定 **モード番号** $m_*=k_*L/(2\pi)=4\cdot 3^{-1/4}\approx 3.04$（$m=3$ 付近）。対応 **波長** $\lambda_*=2\pi/k_*\approx 8.3\,\ell_0$。
+周期 $L=8\pi$ では最不安定 **モード番号** $m_{\ast}=k_{\ast}L/(2\pi)=4\cdot 3^{-1/4}\approx 3.04$（$m=3$ 付近）。対応 **波長** $\lambda_{\ast}=2\pi/k_{\ast}\approx 8.3\thinspace\ell_0$。
 
-用語: 線形理論の $k_*$ は **最不安定モード**、非線形数値の FFT ピークは **支配的モード**（`GLOSSARY.md`）。
+用語: 線形理論の $k_{\ast}$ は **最不安定モード**、非線形数値の FFT ピークは **支配的モード**（`GLOSSARY.md`）。
 
 ### 数値による線形検証
 
 [`linear_regime_compare`](mechanochemical_model.py) は小振幅（`noise_amp=2e-8`）・短時間（$T=0.8$）で走らせ、$n$ の rFFT 振幅 $|A_m(t)|$ に
 
 $$
-\log|A_m(t)|\approx \log|A_m(0)|+\sigma(k_m)\,t
+\log|A_m(t)|\approx \log|A_m(0)|+\sigma(k_m)\thinspace t
 $$
 
 をフィットした $\sigma_{\mathrm{num}}$ と、上記 $\sigma(k_m)$ を比較する。出力 `results/mechanochemical_model_linear_compare.png`（`main()` 実行時）。

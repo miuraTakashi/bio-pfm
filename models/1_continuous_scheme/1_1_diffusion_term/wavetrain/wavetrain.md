@@ -20,7 +20,7 @@
 周期境界上の 1 次元格子。離散ラプラシアン $\Delta_h l=(l_{i+1}+l_{i-1}-2l_i)/\Delta x^2$ を用い、1 ステップ:
 
 $$
-u \leftarrow u + \Delta t\bigl(0.6u - v + d_u \Delta_h u - w\bigr) - 0.2\,u^3,
+u \leftarrow u + \Delta t\bigl(0.6u - v + d_u \Delta_h u - w\bigr) - 0.2\thinspace u^3,
 $$
 
 $$
@@ -28,7 +28,7 @@ v \leftarrow v + \Delta t\bigl(1.5u - 2v + \Delta_h v - w\bigr),
 $$
 
 $$
-w \leftarrow w + \Delta t\,(u+v).
+w \leftarrow w + \Delta t\thinspace(u+v).
 $$
 
 - 立方項 $-0.2u^3$ は $\Delta t$ を掛けずに毎ステップ加える（ノートブックと同じ。連続極限の反応項としては $-(0.2/\Delta t)u^3$ に相当）。
@@ -46,7 +46,7 @@ $$
 ## 数値計算スキーム
 
 - **空間**: $n=L/\Delta x\approx 251$ 点の周期格子、`np.roll` による 3 点ラプラシアン。セル中心 $x_i=(i+1/2)\Delta x$。
-- **時間**: 陽的オイラー型の離散マップ（上式）。$\Delta t=\Delta x^2/(4\,d_v)=0.0025$（`dv` は拡散係数 1 の $v$ に対する陽解法の安定化スケール）。
+- **時間**: 陽的オイラー型の離散マップ（上式）。$\Delta t=\Delta x^2/(4\thinspace d_v)=0.0025$（`dv` は拡散係数 1 の $v$ に対する陽解法の安定化スケール）。
 - `record_every` ステップごとに $u$ を記録し、カイモグラフ・GIF・解析に使う。
 
 ## パラメータ一覧
@@ -67,14 +67,14 @@ $$
 
 ## 数理解析
 
-- 線形化（$u,v,w\approx 0$）した Fourier モード $k$ で、行列 $A(k)$ の成分は $A_{11}=0.6-d_u k^2$, $A_{12}=-1$, $A_{13}=-1$, $A_{21}=1.5$, $A_{22}=-2-k^2$, $A_{23}=-1$, $A_{31}=1$, $A_{32}=1$, $A_{33}=0$。$k\in[0,\pi/\Delta x]$ で固有値を計算し、実部最大の固有値（支配的モード）の **実部 / 虚部**を表示する。最不安定波数 $k_*$ は実部最大の $k$。
+- 線形化（$u,v,w\approx 0$）した Fourier モード $k$ で、行列 $A(k)$ の成分は $A_{11}=0.6-d_u k^2$, $A_{12}=-1$, $A_{13}=-1$, $A_{21}=1.5$, $A_{22}=-2-k^2$, $A_{23}=-1$, $A_{31}=1$, $A_{32}=1$, $A_{33}=0$。$k\in[0,\pi/\Delta x]$ で固有値を計算し、実部最大の固有値（支配的モード）の **実部 / 虚部**を表示する。最不安定波数 $k_{\ast}$ は実部最大の $k$。
 - 数値場 $u(x,t)$ の支配的モードから波数 $k_{\mathrm{num}}$、波長 $\lambda_{\mathrm{num}}$ を推定。
 - 同モードの位相 $\phi(t)$ の線形フィット傾きから $\omega=-d\phi/dt$、位相速度 $c=\omega/k_{\mathrm{num}}$ を推定。
 
 ## 出力
 
 - `results/wavetrain.png`: 数値可視化（カイモグラフ + 6 時刻のスナップショット）
-- `results/wavetrain_analysis_dispersion.png`: 支配的モードの固有値の Re/Im vs $k$、最不安定 $k_*$ と数値 $k_{\mathrm{num}}$
+- `results/wavetrain_analysis_dispersion.png`: 支配的モードの固有値の Re/Im vs $k$、最不安定 $k_{\ast}$ と数値 $k_{\mathrm{num}}$
 - `results/wavetrain_analysis_wave.png`: 支配的モード位相・$\omega$・位相速度、$k_{\mathrm{num}}$ での 3 固有値
 - `results/wavetrain.gif`: $u(x,t)$ のアニメーション（12 fps、最大 200 フレーム）
 

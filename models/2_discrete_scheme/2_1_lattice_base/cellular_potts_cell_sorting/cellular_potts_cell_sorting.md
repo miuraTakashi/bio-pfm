@@ -21,8 +21,8 @@
 ## 離散モデル（Hamiltonian）
 
 $$
-E = \sum_{\langle i,j\rangle,\,\sigma_i\neq\sigma_j} J(\tau(\sigma_i),\tau(\sigma_j))
-+ \lambda \sum_{\text{cells }c} (A_c - A_{\tau(c)})^2\,\theta(A_{\tau(c)}).
+E = \sum_{\langle i,j\rangle,\thinspace\sigma_i\neq\sigma_j} J(\tau(\sigma_i),\tau(\sigma_j))
++ \lambda \sum_{\text{cells }c} (A_c - A_{\tau(c)})^2\thinspace\theta(A_{\tau(c)}).
 $$
 
 型: medium (M), dark (d), light (l)。第 1 項は **8 近傍**（最近接＋対角）の異種 ID 対について和をとる。$\theta(A_{\tau(c)})$ は目標面積が正の型（細胞）にのみ面積制約をかけることを表し、medium（ID 0）は制約なし。論文値 $J_{dd}=2$, $J_{dl}=11$, $J_{ll}=14$, $J_{dM}=J_{lM}=16$, $\lambda=1$, $T=10$, $A\approx 40$。

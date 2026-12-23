@@ -78,19 +78,19 @@ $$
 立方非線形項は原点で消えるため、$(\Delta_i,N_i)=(0,0)$ は定常解の一つ。小摂動 $\delta\Delta_i$, $\delta N_i$ について、離散フーリエモード（$x_i=i$）
 
 $$
-\delta\Delta_i = \hat{\delta\Delta}\, e^{ikx_i}, \qquad \delta N_i = \hat{\delta N}\, e^{ikx_i}
+\delta\Delta_i = \hat{\delta\Delta}\thinspace e^{ikx_i}, \qquad \delta N_i = \hat{\delta N}\thinspace e^{ikx_i}
 $$
 
 を代入すると、フーリエ振幅は
 
 $$
-\frac{d\,\hat{\delta\Delta}}{dt} = a\,\hat{\delta\Delta} + b\,\hat{\delta N},
+\frac{d\thinspace\hat{\delta\Delta}}{dt} = a\thinspace\hat{\delta\Delta} + b\thinspace\hat{\delta N},
 $$
 
 $$
-\frac{d\,\hat{\delta N}}{dt}
-= \bigl(c + \alpha e^{-ik} + \alpha e^{ik}\bigr)\,\hat{\delta\Delta} + d\,\hat{\delta N}
-= \bigl(c + 2\alpha\cos k\bigr)\,\hat{\delta\Delta} + d\,\hat{\delta N}.
+\frac{d\thinspace\hat{\delta N}}{dt}
+= \bigl(c + \alpha e^{-ik} + \alpha e^{ik}\bigr)\thinspace\hat{\delta\Delta} + d\thinspace\hat{\delta N}
+= \bigl(c + 2\alpha\cos k\bigr)\thinspace\hat{\delta\Delta} + d\thinspace\hat{\delta N}.
 $$
 
 （隣接和が $2\cos k$ 倍になる）。すなわち波数 $k$ に対するヤコビアン $J(k)$ の成分は
@@ -102,7 +102,7 @@ $$
 ### 固有値と安定性条件
 
 $$
-\mathrm{tr}\,J(k)=a+d=-5,\qquad
+\mathrm{tr}\thinspace J(k)=a+d=-5,\qquad
 \det J(k)=ad-bc-2\alpha b\cos k
 =6+c+2\alpha\cos k
 =5+2\alpha\cos k.
@@ -138,12 +138,12 @@ $$
 
 - $\alpha \lt \alpha_c$ … $k=0$, $k=\pi$ とも安定 → パターンなし（一様減衰）
 - $\alpha = \alpha_c$ … $k=\pi$ で限界（$\lambda=0$）→ 臨界
-- $\alpha \gt \alpha_c$ … $k=\pi$ 不安定 → **パターンあり**（最不安定波数 $k_*=\pi$）
+- $\alpha \gt \alpha_c$ … $k=\pi$ 不安定 → **パターンあり**（最不安定波数 $k_{\ast}=\pi$）
 
 最不安定波数・波長:
 
 $$
-k_*=\pi,\qquad \lambda_*=\frac{2\pi}{k_*}=2
+k_{\ast}=\pi,\qquad \lambda_{\ast}=\frac{2\pi}{k_{\ast}}=2
 $$
 
 （細胞インデックス単位）。
