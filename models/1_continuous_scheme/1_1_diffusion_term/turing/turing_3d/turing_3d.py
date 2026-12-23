@@ -107,7 +107,7 @@ def max_real_growth_curve(
     k_max: float = 80.0,
     n_samples: int = 500,
 ) -> tuple[np.ndarray, np.ndarray, float, float]:
-    """σ_max(k) = max Re λ(J − k²D) for isotropic 3D modulation."""
+    """λ_max(k) = max_i Re λ_i(J − k²D) for isotropic 3D modulation."""
     dmat = np.diag([du, dv]).astype(np.float64)
     k_grid = np.linspace(0.0, k_max, n_samples)
     sigma = np.empty_like(k_grid)
@@ -121,7 +121,7 @@ def max_real_growth_curve(
 
 
 def radial_spectrum_peak(field: np.ndarray, dx: float) -> tuple[float, float]:
-    """Isotropic radial average of |FFT(field)|² → dominant k and λ."""
+    """Isotropic radial average of |FFT(field)|² → dominant k and wavelength ℓ."""
     arr = np.asarray(field, dtype=np.float64)
     centered = arr - float(np.mean(arr))
     fhat = np.fft.fftn(centered)
@@ -726,15 +726,15 @@ def save_fhn_analysis(out_png: Path, *, beta: float = 0.04) -> None:
     k_c = fhn_turing_kc(u_bar, alpha, gamma, du, dv)
 
     fig, ax = plt.subplots(figsize=(7.5, 4.5), constrained_layout=True)
-    ax.plot(k_grid, sigma, "C0-", lw=1.5, label=r"$\sigma_{\max}(k)$")
+    ax.plot(k_grid, sigma, "C0-", lw=1.5, label=r"$\lambda_{\max}(k)$")
     ax.axhline(0.0, color="0.3", lw=0.8)
     ax.axvline(k_c, color="C2", ls="--", lw=1.0, label=rf"$k_c$ (linear) = {k_c:.2f}")
-    ax.axvline(k_star, color="C1", ls=":", lw=1.0, label=rf"$k_*$ (max $\sigma$) = {k_star:.2f}")
+    ax.axvline(k_star, color="C1", ls=":", lw=1.0, label=rf"$k_*$ (max $\lambda$) = {k_star:.2f}")
     ax.set_xlabel("wave number $k$")
     ax.set_ylabel(r"$\max\mathrm{Re}\,\lambda$")
     ax.set_title(
         rf"FHN linear stability at $(\bar u,\bar v)=({u_bar:.4f},{v_bar:.4f})$, $\beta={beta:g}$\n"
-        rf"predicted $\lambda_* \approx {lam_star:.3f}$",
+        rf"predicted $\ell_* \approx {lam_star:.3f}$",
         fontsize=10,
     )
     ax.grid(alpha=0.3)
@@ -803,7 +803,7 @@ def save_brusselator_analysis(out_png: Path) -> None:
     ax.set_ylabel(r"$\max\mathrm{Re}\,\lambda$")
     ax.set_title(
         rf"Brusselator linear stability at $(A,B)=({A},{B})$, $B_c={bc:.3f}$\n"
-        rf"$\lambda_* \approx {lam_star:.3f}$",
+        rf"$\ell_* \approx {lam_star:.3f}$",
         fontsize=10,
     )
     ax.grid(alpha=0.3)
@@ -869,7 +869,7 @@ def save_gray_scott_analysis(out_png: Path, *, F: float = 0.03) -> None:
     ax.set_ylabel(r"$\max\mathrm{Re}\,\lambda$")
     ax.set_title(
         rf"Gray–Scott linear stability at $(u,v)=(1,0)$, $F={F:g}$, $K={K:g}$\n"
-        rf"$\lambda_* \approx {lam_star:.3f}$",
+        rf"$\ell_* \approx {lam_star:.3f}$",
         fontsize=10,
     )
     ax.grid(alpha=0.3)

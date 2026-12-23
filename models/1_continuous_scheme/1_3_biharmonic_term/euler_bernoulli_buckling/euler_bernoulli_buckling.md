@@ -156,7 +156,7 @@ $$
 
 - **空間**: 周期境界、FFT（`fft` / `ifft`）。周期積分は $\sum f_i\Delta x$。
 - **時間**: 半陰式。曲げと基盤は $h^{n+1}-h_0^n$、圧縮は $P^n$。$h_0$ は $h^{n+1}$ へ陰的に緩和する。
-- **$P_0$**: 純粋梁の最速成長率 $\sigma_{\max}=P_0^2/(4 EI\mu)$ が $\sigma_{\max}\thinspace t_{\mathrm{end}}=\texttt{TARGET\_EFOLDS}$（既定 11）となる値。既定の 60 year では $P_0/P_c\approx 1.7$ で、段 1 の終端 $|h|$ は数 mm。短縮しても同じ規則で $P_0$ を決める。
+- **$P_0$**: 純粋梁の最速成長率 $\lambda_{\max}=P_0^2/(4 EI\mu)$ が $\lambda_{\max}\thinspace t_{\mathrm{end}}=\texttt{TARGET\_EFOLDS}$（既定 11）となる値。既定の 60 year では $P_0/P_c\approx 1.7$ で、段 1 の終端 $|h|$ は数 mm。短縮しても同じ規則で $P_0$ を決める。
 - **短縮**: 環境変数 `EULER_BUCKLING_STEPS`。$t_{\mathrm{end}}$ が $t_{\mathrm{release}}$ 未満なら段 4 は除荷しない。
 
 ## パラメータ一覧
@@ -180,7 +180,7 @@ $$
 | `TAU_P_YEAR` | $\tau_p$ | 2 | year | 段 4 の再編成の時定数 |
 | `T_RELEASE_YEAR` | $t_{\mathrm{release}}$ | 52 | year | 段 4 の除荷時刻 |
 | `TARGET_EFOLDS` | — | 11 | — | 段 1 の最速モードの増幅（$e$ の指数）から $P_0$ を決める |
-| `SIGMA_DT_MAX` | — | 0.2 | — | $P_0$ 決定時の上限 $\sigma_{\max}\Delta t\le 0.2$ |
+| `SIGMA_DT_MAX` | — | 0.2 | — | $P_0$ 決定時の上限 $\lambda_{\max}\Delta t\le 0.2$ |
 | `IC_STD` | — | 0.001 | mm | 初期摂動の標準偏差 |
 | `RNG_SEED` | — | 1 | — | 乱数シード |
 | `RECORD_STRIDE` | — | 20 | — | 記録間隔（ステップ） |

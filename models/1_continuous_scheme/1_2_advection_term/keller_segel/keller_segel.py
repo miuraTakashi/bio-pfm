@@ -73,7 +73,7 @@ def dispersion_max_growth_curve(
     n_samples: int = 400,
 ) -> tuple[np.ndarray, np.ndarray, float, float]:
     """
-    max Re σ(k) を k∈[0, k_Nyq]（k_Nyq=π/dx）上で評価。
+    max Re λ(k) を k∈[0, k_Nyq]（k_Nyq=π/dx）上で評価。
     戻り値: k_grid, sigma_max_re, k_star, lambda_star
     """
     k_nyq = np.pi / dx
@@ -200,17 +200,17 @@ def main():
     )
 
     fig2, ax = plt.subplots(1, 1, figsize=(7.0, 4.4))
-    ax.plot(k_grid, sigma_max, color="C2", lw=1.5, label=r"max Re $\sigma(k)$")
+    ax.plot(k_grid, sigma_max, color="C2", lw=1.5, label=r"max Re $\lambda(k)$")
     ax.axhline(0.0, color="k", lw=0.8, ls=":")
     if np.isfinite(lambda_star):
         ax.axvline(k_star, color="C3", lw=1.1, ls="--", label=rf"$k_*={k_star:.3f}$")
     ax.set_xlabel("wavenumber k")
-    ax.set_ylabel(r"max Re $\sigma(k)$")
+    ax.set_ylabel(r"max Re $\lambda(k)$")
     ax.set_title("Linear stability (dispersion relation at homogeneous state)")
     ax.grid(alpha=0.3)
     txt = (
         rf"$u_0={u0:.2f}, v_0={u0:.2f}$" + "\n"
-        rf"$\lambda_* = 2\pi/k_* \approx {lambda_star:.3f}$"
+        rf"$\ell_* = 2\pi/k_* \approx {lambda_star:.3f}$"
         if np.isfinite(lambda_star)
         else rf"$u_0={u0:.2f}, v_0={u0:.2f}$"
     )

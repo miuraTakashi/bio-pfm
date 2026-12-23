@@ -360,7 +360,7 @@ def main() -> None:
     plt.close(fig_num)
 
     fig_ana, ax_theory = plt.subplots(1, 1, figsize=(7.0, 4.4))
-    ax_theory.plot(k_grid, sigma_grid, color="C2", lw=1.5, label=r"$\sigma_{\max}(k)$")
+    ax_theory.plot(k_grid, sigma_grid, color="C2", lw=1.5, label=r"$\lambda_{\max}(k)$")
     ax_theory.axhline(0.0, color="k", lw=0.8, ls=":")
     ax_theory.axvline(k_star, color="C3", lw=1.1, ls="--", label=rf"$k_*={k_star:.3f}$")
     ax_theory.axvline(
@@ -373,7 +373,7 @@ def main() -> None:
     ax_theory.set_xlabel("k")
     ax_theory.set_ylabel(r"max Re $\lambda(k)$")
     ax_theory.set_title(
-        rf"Linear stability: $\lambda_*={lambda_star:.3f}$,  "
+        rf"Linear stability: $\ell_*={lambda_star:.3f}$,  "
         rf"$\lambda_{{spec}}={lambda_spec:.3f}$"
     )
     ax_theory.grid(alpha=0.3)
@@ -421,7 +421,7 @@ def main() -> None:
     )
     k_spec_gm, lambda_spec_gm = isotropic_spectrum_peak_k(gm_snaps[-1], dx=dx)
     fig_gm_ana, ax_gm = plt.subplots(1, 1, figsize=(7.0, 4.4))
-    ax_gm.plot(k_grid_gm, sigma_gm, color="C2", lw=1.5, label=r"$\sigma_{\max}(k)$")
+    ax_gm.plot(k_grid_gm, sigma_gm, color="C2", lw=1.5, label=r"$\lambda_{\max}(k)$")
     ax_gm.axhline(0.0, color="k", lw=0.8, ls=":")
     ax_gm.axvline(k_star_gm, color="C3", lw=1.1, ls="--", label=rf"$k_*={k_star_gm:.3f}$")
     ax_gm.axvline(
@@ -434,7 +434,7 @@ def main() -> None:
     ax_gm.set_xlabel("k")
     ax_gm.set_ylabel(r"max Re $\lambda(k)$")
     ax_gm.set_title(
-        rf"GM linear stability: $\lambda_*={lambda_star_gm:.3f}$,  "
+        rf"GM linear stability: $\ell_*={lambda_star_gm:.3f}$,  "
         rf"$\lambda_{{spec}}={lambda_spec_gm:.3f}$"
     )
     ax_gm.grid(alpha=0.3)

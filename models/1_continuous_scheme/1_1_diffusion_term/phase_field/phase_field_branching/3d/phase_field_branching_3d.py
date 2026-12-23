@@ -700,7 +700,7 @@ def plot_theory(p: Params3D, k_diff: np.ndarray, lam_diff: np.ndarray, th: dict,
     ax.plot(k_diff, lam_diff, "k-", lw=1.6, label=r"diffuse (1D eigen), $\varepsilon$=0.2")
     ax.axhline(0, color="0.5", lw=0.8, ls="--")
     ax.set_xlabel("k")
-    ax.set_ylabel(r"$\sigma(k)$")
+    ax.set_ylabel(r"$\lambda(k)$")
     ax.set_title("planar interface: screened-diffusion instability")
     ax.legend(fontsize=7)
     ax.grid(alpha=0.3)
@@ -728,7 +728,7 @@ def plot_theory(p: Params3D, k_diff: np.ndarray, lam_diff: np.ndarray, th: dict,
     ax.set_ylim(1, 40)
     ax.set_xlabel("R")
     ax.set_ylabel("spherical-harmonic degree l")
-    ax.set_title(r"shape growth rate $\sigma_l-\dot R/R$ (sharp, exact $i_l,k_l$)")
+    ax.set_title(r"shape growth rate $\lambda_l-\dot R/R$ (sharp, exact $i_l,k_l$)")
     ax.legend(fontsize=7, loc="upper left")
     fig.colorbar(im, ax=ax, fraction=0.046)
 

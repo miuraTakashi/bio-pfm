@@ -259,8 +259,8 @@ def run_gierer_meinhardt_1d() -> None:
     ax_profile.set_ylabel("field value")
     ax_profile.set_title(
         f"GM 1D final (t={simulation_length})  "
-        f"$\\lambda_*$={lambda_star:.3f},  "
-        f"$\\lambda_{{num}}$={lambda_dom:.3f}"
+        f"$\\ell_*$={lambda_star:.3f},  "
+        f"$\\ell_{{num}}$={lambda_dom:.3f}"
     )
     ax_profile.legend(fontsize=8)
     ax_profile.grid(alpha=0.3)
@@ -301,7 +301,7 @@ def run_gierer_meinhardt_1d() -> None:
     plt.close(fig_num)
 
     fig_ana, ax_sigma = plt.subplots(1, 1, figsize=(6.8, 4.2))
-    ax_sigma.plot(k_grid, sigma_grid, color="C2", lw=1.5, label=r"$\sigma_{\max}(k)$")
+    ax_sigma.plot(k_grid, sigma_grid, color="C2", lw=1.5, label=r"$\lambda_{\max}(k)$")
     ax_sigma.axhline(0.0, color="k", lw=0.8, ls=":")
     ax_sigma.axvline(k_star, color="C3", lw=1.1, ls="--", label=rf"$k_*={k_star:.3f}$")
     ax_sigma.axvline(
@@ -362,8 +362,8 @@ def main() -> None:
     ax_profile.set_ylabel("field value")
     ax_profile.set_title(
         f"1D final (t={simulation_length})  "
-        f"$\\lambda_*$={lambda_star:.3f},  "
-        f"$\\lambda_{{num}}$={lambda_dom:.3f}"
+        f"$\\ell_*$={lambda_star:.3f},  "
+        f"$\\ell_{{num}}$={lambda_dom:.3f}"
     )
     ax_profile.legend(fontsize=8)
     ax_profile.grid(alpha=0.3)
@@ -404,7 +404,7 @@ def main() -> None:
     plt.close(fig_num)
 
     fig_ana, ax_sigma = plt.subplots(1, 1, figsize=(6.8, 4.2))
-    ax_sigma.plot(k_grid, sigma_grid, color="C2", lw=1.5, label=r"$\sigma_{\max}(k)$")
+    ax_sigma.plot(k_grid, sigma_grid, color="C2", lw=1.5, label=r"$\lambda_{\max}(k)$")
     ax_sigma.axhline(0.0, color="k", lw=0.8, ls=":")
     ax_sigma.axvline(k_star, color="C3", lw=1.1, ls="--", label=rf"$k_*={k_star:.3f}$")
     ax_sigma.axvline(

@@ -48,7 +48,7 @@ def first_derivative_spectral(values: np.ndarray, dx: float) -> np.ndarray:
 def dispersion_sigma(k: np.ndarray, s: float, tau: float, mu: float, gamma: float) -> np.ndarray:
     """
     Growth rate from notebook linear analysis:
-      sigma(k) = (-k^2 - s + 2*k^2*tau - k^4*gamma*tau) / (k^2*mu)
+      lambda(k) = (-k^2 - s + 2*k^2*tau - k^4*gamma*tau) / (k^2*mu)
     """
     k2 = k * k
     return (-k2 - s + 2.0 * k2 * tau - (k2 * k2) * gamma * tau) / (k2 * mu)
@@ -263,7 +263,7 @@ def linear_regime_compare(
     axes[0].plot(mode_ids, sigma_ana, "o-", label="analysis")
     axes[0].plot(mode_ids, sigma_num, "s--", label="numerical fit")
     axes[0].set_xlabel("mode number m")
-    axes[0].set_ylabel("growth rate sigma")
+    axes[0].set_ylabel(r"growth rate $\lambda$")
     axes[0].set_title("Linear growth rate comparison")
     axes[0].legend()
 
@@ -311,7 +311,7 @@ def compare_stress_derivative_methods(output_dir: Path | None = None):
     ax.plot(mode, sigma_num_c, "s--", label="numerical (central)")
     ax.plot(mode, sigma_num_s, "d--", label="numerical (spectral)")
     ax.set_xlabel("mode number m")
-    ax.set_ylabel("growth rate sigma")
+    ax.set_ylabel(r"growth rate $\lambda$")
     ax.set_title("Linear growth comparison: central vs spectral stress_x")
     ax.legend()
     fig.tight_layout()

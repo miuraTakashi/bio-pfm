@@ -25,8 +25,8 @@ Euler–Bernoulli 軸方向座屈の 4 段（1D、周期境界、スペクトル
 
 h_0=0 のとき従来の更新式に一致する。h_0 は陰的に緩和する。
 
-P_0 は、純粋梁の最速モードの成長率 σ_max=P²/(4 EI μ) が
-σ_max * t_end = TARGET_EFOLDS となる値。既定 60 year では P_c=2√(EI k_s)
+P_0 は、純粋梁の最速モードの成長率 λ_max=P²/(4 EI μ) が
+λ_max * t_end = TARGET_EFOLDS となる値。既定 60 year では P_c=2√(EI k_s)
 のおよそ 1.6 倍になり、終端振幅は数 mm になる。短縮実行でも同じ規則。
 
 単位: 長さ [mm], 時間 [year]。短縮は環境変数 EULER_BUCKLING_STEPS。
@@ -110,7 +110,7 @@ def winkler_critical_load(ei: float, k_s: float) -> float:
 
 
 def step_load(ei: float, mu: float, t_end: float, dt: float) -> float:
-    """純粋梁の σ_max * t_end = TARGET_EFOLDS となる圧縮 P_0。"""
+    """純粋梁の λ_max * t_end = TARGET_EFOLDS となる圧縮 P_0。"""
     t_end = max(float(t_end), float(dt))
     sigma = TARGET_EFOLDS / t_end
     sigma = min(sigma, SIGMA_DT_MAX / dt)

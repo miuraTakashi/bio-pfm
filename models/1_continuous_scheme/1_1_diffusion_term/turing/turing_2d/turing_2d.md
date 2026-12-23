@@ -46,7 +46,7 @@ f_{\mathrm{GM}}(u,v)=\rho_0+\frac{\rho\thinspace u^2}{v+\varepsilon}-\mu u,\qqua
 g_{\mathrm{GM}}(u,v)=\sigma u^2-\nu v
 $$
 
-を **半陰式 FFT**（既存の stripe ケースと同じ離散化）で $T=200$ まで積分する。初期条件は均一定常点 $(u^{\ast},v^{\ast})$ に標準偏差 0.02 の正規乱数を加えたもの（`seed=44`、$v\ge 10^{-6}$ にクリップ）。均一正の定常点 $(u^{\ast},v^{\ast})$ は turing_1d の $(p^{\ast},q^{\ast})$ と同じ解析式で与えられ、$(u^{\ast},v^{\ast})$ における $J$ から $\sigma_{\max}(k)$ を別図に保存する（係数は `turing_2d.py` の `GM_*`）。
+を **半陰式 FFT**（既存の stripe ケースと同じ離散化）で $T=200$ まで積分する。初期条件は均一定常点 $(u^{\ast},v^{\ast})$ に標準偏差 0.02 の正規乱数を加えたもの（`seed=44`、$v\ge 10^{-6}$ にクリップ）。均一正の定常点 $(u^{\ast},v^{\ast})$ は turing_1d の $(p^{\ast},q^{\ast})$ と同じ解析式で与えられ、$(u^{\ast},v^{\ast})$ における $J$ から $\lambda_{\max}(k)$ を別図に保存する（係数は `turing_2d.py` の `GM_*`）。
 
 ## 出典（原著・標準文献）
 
@@ -57,7 +57,7 @@ $$
 - **時間**: 半陰式（反応を陽的オイラー、拡散を後退オイラーで陰的）。積分の実時間は $T=200$ に統一（`simulate_2d`・`q` スイープ・GM とも `dt=0.1`、`n_steps=2000`）。
 - **空間**: $64\times64$ 格子（$\Delta x=1/64$）。陰的拡散は 5 点ラプラシアンの行列 $I-\Delta t D\Delta_h$ を周期畳み込みカーネルとして作り、その FFT の逆数を掛けて解く（`build_implicit_kernel_2d`）。
 - **GM**: 各ステップ後に $v\ge 10^{-8}$ にクリップ。
-- **解析**: $\sigma_{\max}(k)$ は $k$ を掃引して $A(k)$ の固有値から計算。$k_{\mathrm{spec}}$ は最終場の等方平均パワースペクトルのピーク。
+- **解析**: $\lambda_{\max}(k)$ は $k$ を掃引して $A(k)$ の固有値から計算。$k_{\mathrm{spec}}$ は最終場の等方平均パワースペクトルのピーク。
 
 ## パラメータ一覧
 
@@ -96,10 +96,10 @@ $$
 を用い、
 
 $$
-\sigma_{\max}(k)=\max\mathrm{Re}\thinspace \lambda(A(k))
+\lambda_{\max}(k)=\max_i \mathrm{Re}\thinspace \lambda_i(A(k))
 $$
 
-から最不安定波数 $k_{\ast}$ と初期波長 $\lambda_{\ast}=2\pi/k_{\ast}$ を推定する。実装では最終 2D 場（`q=0` ケース）の等方平均パワースペクトルから支配的波数 $k_{\mathrm{spec}}$ も算出し、理論値と併記する。
+から最不安定波数 $k_{\ast}$ と初期波長 $\ell_{\ast}=2\pi/k_{\ast}$ を推定する。実装では最終 2D 場（`q=0` ケース）の等方平均パワースペクトルから支配的波数 $k_{\mathrm{spec}}$ も算出し、理論値と併記する。
 
 ## 出力
 
@@ -107,7 +107,7 @@ $$
   - 1 行目: `q=0`（stripe 型）の $t=0,100,200$
   - 2 行目: $q=0,0.8,-0.8$ の最終 $u$
 - `results/turing_2d_analysis.png`
-  - $\sigma_{\max}(k)$ と $k_{\ast}$, $k_{\mathrm{spec}}$（理論/数値の初期波長比較）
+  - $\lambda_{\max}(k)$ と $k_{\ast}$, $k_{\mathrm{spec}}$（理論/数値の初期波長比較）
 - `results/turing_2d_numerical_gierer_meinhardt.png` — GM の $u$ を $t=0,100,200$ で表示
 - `results/turing_2d_analysis_gierer_meinhardt.png` — $(u^{\ast},v^{\ast})$ における $J$ と $k_{\mathrm{spec}}$
 

@@ -2,7 +2,7 @@
 
 > **原モデル**: Turing (1952); Gierer & Meinhardt (1972); Kondo & Asai (1995)。このページはその再実装と解説です（文献は出典の節を参照）。
 
-![turing_domain_growth の代表的な出力](figures/turing_domain_growth.png)
+![turing_domain_growth の代表的な出力](figures/turing_domain_growth_numerical.png)
 
 対応スクリプト: [`turing_domain_growth.py`](turing_domain_growth.py)。静領域版は [`turing_1d.md`](../turing_1d/turing_1d.md)。
 
@@ -81,20 +81,20 @@ $$
 
 $$
 A(k)=J-k^2D,\qquad
-\sigma_{\max}(k)=\max\mathrm{Re}\thinspace \lambda(A(k))
+\lambda_{\max}(k)=\max_i \mathrm{Re}\thinspace \lambda_i(A(k))
 $$
 
-を計算し、最不安定波数 $k_{\ast}$ と理論波長 $\lambda_{\ast}=2\pi/k_{\ast}$ を推定する。
+を計算し、最不安定波数 $k_{\ast}$ と理論波長 $\ell_{\ast}=2\pi/k_{\ast}$ を推定する。
 
-さらに各時刻の数値場 $p(x,t)$ に対して 1D FFT から支配的波長 $\lambda_{\mathrm{num}}(t)$ を推定し、数値図のプロファイル題に表示する（$\lambda_{\ast}$ との時系列比較プロットは作らない）。解析図は、拡散係数を一様に $s$ 倍したときの $\sigma_{\max}(k)$ を重ね描きし、$k_{\ast}\propto s^{-1/2}$ のずれを示す。
+さらに各時刻の数値場 $p(x,t)$ に対して 1D FFT から支配的波長 $\ell_{\mathrm{num}}(t)$ を推定し、数値図のプロファイル題に表示する（$\ell_{\ast}$ との時系列比較プロットは作らない）。解析図は、拡散係数を一様に $s$ 倍したときの $\lambda_{\max}(k)$ を重ね描きし、$k_{\ast}\propto s^{-1/2}$ のずれを示す。
 
 ## 出力
 
 - `results/turing_domain_growth_numerical.png`
   - `p` のカイモグラフ
-  - $t=0,\thickspace T/2,\thickspace T$ のプロファイル（各タイトルに $\lambda_{\mathrm{num}}$）
+  - $t=0,\thickspace T/2,\thickspace T$ のプロファイル（各タイトルに $\ell_{\mathrm{num}}$）
 - `results/turing_domain_growth_analysis.png`
-  - 拡散係数の倍率 $s$ ごとの線形安定性曲線 $\sigma_{\max}(k)$ と各 $k_{\ast}$（1 パネル）
+  - 拡散係数の倍率 $s$ ごとの線形安定性曲線 $\lambda_{\max}(k)$ と各 $k_{\ast}$（1 パネル）
 
 ## 実行
 

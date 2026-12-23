@@ -89,7 +89,7 @@ $$
 
 ## 数理解析
 
-解析図（`*_analysis.png`）は均一定常解での $\sigma_{\max}(k)=\max\mathrm{Re}\thinspace\lambda(J-k^2 D)$ と最不安定波数 $k_{\ast}$ を示す（FHN は $\beta=0.04$、Gray–Scott は $F=0.03$）。
+解析図（`*_analysis.png`）は均一定常解での $\lambda_{\max}(k)=\max_i\mathrm{Re}\thinspace\lambda_i(J-k^2 D)$ と最不安定波数 $k_{\ast}$ を示す（FHN は $\beta=0.04$、Gray–Scott は $F=0.03$）。
 
 ### 3D パターン名と幾何（プライマ）
 

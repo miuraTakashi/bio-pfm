@@ -207,7 +207,7 @@ def main() -> None:
         ax.set_xlabel("x")
         lam_num = lambda_num_series[tidx]
         lam_txt = f"{lam_num:.3f}" if np.isfinite(lam_num) else "inf"
-        ax.set_title(f"Growth t={tidx}  (L={domain_len:.1f}, λ_num={lam_txt})")
+        ax.set_title(f"Growth t={tidx}  (L={domain_len:.1f}, ℓ_num={lam_txt})")
         ax.set_ylim(-1, 1)
         ax.grid(alpha=0.3)
 
@@ -240,7 +240,7 @@ def main() -> None:
     ax_sigma.legend(fontsize=8, loc="best")
 
     fig_ana.suptitle(
-        f"Turing pattern — 1D domain growth (analysis), baseline λ*={lambda_star:.3f}",
+        f"Turing pattern — 1D domain growth (analysis), baseline ℓ*={lambda_star:.3f}",
         fontsize=12,
     )
     fig_ana.tight_layout()

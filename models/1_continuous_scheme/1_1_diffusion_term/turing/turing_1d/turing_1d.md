@@ -2,7 +2,7 @@
 
 > **原モデル**: Turing (1952); Gierer & Meinhardt (1972)。このページはその再実装と解説です（文献は出典の節を参照）。
 
-![turing_1d の代表的な出力](figures/turing_1d.png)
+![turing_1d の代表的な出力](figures/turing_1d_numerical.png)
 
 対応スクリプト: [`turing_1d.py`](turing_1d.py)。
 
@@ -56,7 +56,7 @@ $$
 - **空間**: 周期長 1 を $n=1/\Delta x=50$ 点で離散化し、`np.roll` による 3 点離散ラプラシアン。
 - **時間**: 陽的オイラー。主系は $\Delta t=0.01$ で 1 時間単位ごとに保存し 50 単位、GM 系は $\Delta t=0.005$ で 80 単位積分する。
 - **GM**: 各ステップ後に $q\ge 10^{-8}$ にクリップ。
-- **解析**: $\sigma_{\max}(k)$ は $k$ を掃引して $A(k)$ の固有値から計算。$\lambda_{\mathrm{num}}$ は最終 $p$ の FFT ピーク。
+- **解析**: $\lambda_{\max}(k)$ は $k$ を掃引して $A(k)$ の固有値から計算。$\ell_{\mathrm{num}}$ は最終 $p$ の FFT ピーク。
 
 ## パラメータ一覧
 
@@ -91,26 +91,26 @@ $$
 
 $$
 A(k)=J-k^2D,\qquad
-\sigma_{\max}(k)=\max\mathrm{Re}\thinspace \lambda(A(k))
+\lambda_{\max}(k)=\max_i \mathrm{Re}\thinspace \lambda_i(A(k))
 $$
 
 を掃引し、最不安定モード $k_{\ast}$ と初期波長
 
 $$
-\lambda_{\ast}=\frac{2\pi}{k_{\ast}}
+\ell_{\ast}=\frac{2\pi}{k_{\ast}}
 $$
 
-を推定する。コードでは最終 $p(x)$ の FFT から得る支配的波長 $\lambda_{\mathrm{num}}$ も併記する。
+を推定する。コードでは最終 $p(x)$ の FFT から得る支配的波長 $\ell_{\mathrm{num}}$ も併記する。
 
-**GM 図**では $J$ を $(p^{\ast},q^{\ast})$ におけるヤコビアンに取り替えた同じ $\sigma_{\max}(k)$ を用いる。
+**GM 図**では $J$ を $(p^{\ast},q^{\ast})$ におけるヤコビアンに取り替えた同じ $\lambda_{\max}(k)$ を用いる。
 
 ## 出力
 
 - `results/turing_1d_numerical.png`
-  - 最終プロファイル $p,q$（タイトルに $\lambda_{\ast}$, $\lambda_{\mathrm{num}}$）
+  - 最終プロファイル $p,q$（タイトルに $\ell_{\ast}$, $\ell_{\mathrm{num}}$）
   - $p,q$ のカイモグラフ
 - `results/turing_1d_analysis.png`
-  - $\sigma_{\max}(k)$ と $k_{\ast}$, $k_{\mathrm{num}}$
+  - $\lambda_{\max}(k)$ と $k_{\ast}$, $k_{\mathrm{num}}$
 - `results/turing_1d_numerical_gierer_meinhardt.png` / `results/turing_1d_analysis_gierer_meinhardt.png` — 上記 GM 反応項・均一解まわりの線形解析
 
 ## 実行

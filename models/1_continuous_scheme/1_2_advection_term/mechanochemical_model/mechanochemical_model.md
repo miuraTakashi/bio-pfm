@@ -65,7 +65,7 @@ $$
 
 力学式の **4 項はいずれも $\ell_0^{-1}$** で釣り合う。粘弾性項だけ見た目に $\partial_t$ が余分だが、$[\partial_t\partial_{xx}u]=\ell_0^{-1}\tau_0^{-1}$ なので係数 $\mu$（$\tau_0$）を掛けると他項と同次元になる。
 
-**活性応力 $\Sigma$ の内訳**（$\Sigma$ は無次元。成長率 $\sigma(k)$ と区別する）
+**活性応力 $\Sigma$ の内訳**（$\Sigma$ は無次元。成長率 $\lambda(k)$ と区別する）
 
 - **$n\rho$** — 2 密度の積。局所 **収縮性・活性応力**（メカノケミカル結合項）。単位 —。
 - **$\gamma\thinspace\partial_{xx}\rho$** — $\rho$ の空間 2 階微分。密度勾配・曲率に伴う **追加応力**（界面張力・剛性に相当）。$\gamma$ の単位 $\ell_0^2$。線形解析では $-k^4\gamma\tau$ となり短波長を抑制。
@@ -105,7 +105,7 @@ $$
 - **空間**: 周期境界、中心差分または FFT 微分（`stress_derivative_method`）。
 - **$n,\rho$**: 風上フラックス形式の `upwind_step`。
 - **$\partial_t u$**: FFT で Poisson 求解後、適応時間刻み $\Delta t_{\mathrm{eff}}=\min(\Delta t,\ \mathrm{cfl}\cdot\Delta x/\max|\partial_t u|)$ で陽的オイラー更新。更新後 $n,\rho\ge 10^{-8}$ にクリップ。
-- **線形比較**: `linear_regime_compare` で分散関係 $\sigma(k)$ に基づく理論ゲインと数値を比較可能。
+- **線形比較**: `linear_regime_compare` で分散関係 $\lambda(k)$ に基づく理論ゲインと数値を比較可能。
 - **説明専用図**: 解析・模式図は `explanatory_figures/` に保存（atlas ギャラリー/PPT 収集対象外）。
 
 ## パラメータ一覧
@@ -136,19 +136,19 @@ $$
 均一背景 $n=\rho=1$, $u=0$ まわりに小摂動 $\delta n,\delta\rho,\delta u$ を置き、周期境界 $[0,L)$ 上の Fourier モード
 
 $$
-\delta n,\thickspace\delta\rho,\thickspace\delta u \thickspace\propto\thickspace e^{\sigma(k)\thinspace t + i k x},
+\delta n,\thickspace\delta\rho,\thickspace\delta u \thickspace\propto\thickspace e^{\lambda(k)\thinspace t + i k x},
 \qquad
 k=\frac{2\pi m}{L}\quad (m=1,2,\ldots)
 $$
 
-とする。線形成長率 $\sigma(k)$ の符号で、各波数が指数関数的に増大（$\sigma>0$）するか減衰（$\sigma<0$）するかを判定する（単位 $\tau_0^{-1}$）。
+とする。線形成長率 $\lambda(k)$ の符号で、各波数が指数関数的に増大（$\lambda>0$）するか減衰（$\lambda<0$）するかを判定する（単位 $\tau_0^{-1}$）。
 
-### 分散関係 $\sigma(k)$
+### 分散関係 $\lambda(k)$
 
 ノートブック由来の解析（[`dispersion_sigma`](mechanochemical_model.py)）より、$n$ のモードに対して
 
 $$
-\sigma(k)=\frac{-k^2-s+2k^2\tau-k^4\gamma\tau}{k^2\thinspace\mu}
+\lambda(k)=\frac{-k^2-s+2k^2\tau-k^4\gamma\tau}{k^2\thinspace\mu}
 $$
 
 が得られる。分子の各項は力学式の線形化に対応する。
@@ -164,25 +164,25 @@ $$
 
 ### 最不安定モードと波長
 
-$\sigma(k)$ は $k\to 0$ で $\sigma\sim -s/(k^2\mu)\to -\infty$（長波長は強く減衰）、$k\to\infty$ で $\sigma\sim -k^2\gamma\tau/\mu\to -\infty$（短波長も安定）。中間の $k$ で $\sigma(k)>0$ となれば **線形不安定** が起こる。
+$\lambda(k)$ は $k\to 0$ で $\lambda\sim -s/(k^2\mu)\to -\infty$（長波長は強く減衰）、$k\to\infty$ で $\lambda\sim -k^2\gamma\tau/\mu\to -\infty$（短波長も安定）。中間の $k$ で $\lambda(k)>0$ となれば **線形不安定** が起こる。
 
 既定パラメータ $s=\mu=\gamma=1$, $\tau=3$ では
 
 $$
-\sigma(k)=\frac{5k^2-1-3k^4}{k^2}=5-\frac{1}{k^2}-3k^2 .
+\lambda(k)=\frac{5k^2-1-3k^4}{k^2}=5-\frac{1}{k^2}-3k^2 .
 $$
 
-$d\sigma/d(k^2)=k^{-4}-3=0$ より最不安定波数と最大成長率は
+$d\lambda/d(k^2)=k^{-4}-3=0$ より最不安定波数と最大成長率は
 
 $$
 k_{\ast}=3^{-1/4}\approx 0.760,
 \qquad
-\sigma_{\max}=\sigma(k_{\ast})=5-2\sqrt{3}\approx 1.54\thickspace\thickspace(\tau_0^{-1})
+\lambda_{\max}=\lambda(k_{\ast})=5-2\sqrt{3}\approx 1.54\thickspace\thickspace(\tau_0^{-1})
 $$
 
 （分子 $N(k)=5k^2-1-3k^4$ を最大化する $k=\sqrt{5/6}$ ではない点に注意。分母 $k^2\mu$ も $k$ に依存する）。
 
-周期 $L=8\pi$ では最不安定 **モード番号** $m_{\ast}=k_{\ast}L/(2\pi)=4\cdot 3^{-1/4}\approx 3.04$（$m=3$ 付近）。対応 **波長** $\lambda_{\ast}=2\pi/k_{\ast}\approx 8.3\thinspace\ell_0$。
+周期 $L=8\pi$ では最不安定 **モード番号** $m_{\ast}=k_{\ast}L/(2\pi)=4\cdot 3^{-1/4}\approx 3.04$（$m=3$ 付近）。対応 **波長** $\ell_{\ast}=2\pi/k_{\ast}\approx 8.3\thinspace\ell_0$。
 
 用語: 線形理論の $k_{\ast}$ は **最不安定モード**、非線形数値の FFT ピークは **支配的モード**（`GLOSSARY.md`）。
 
@@ -191,16 +191,16 @@ $$
 [`linear_regime_compare`](mechanochemical_model.py) は小振幅（`noise_amp=2e-8`）・短時間（$T=0.8$）で走らせ、$n$ の rFFT 振幅 $|A_m(t)|$ に
 
 $$
-\log|A_m(t)|\approx \log|A_m(0)|+\sigma(k_m)\thinspace t
+\log|A_m(t)|\approx \log|A_m(0)|+\lambda(k_m)\thinspace t
 $$
 
-をフィットした $\sigma_{\mathrm{num}}$ と、上記 $\sigma(k_m)$ を比較する。出力 `results/mechanochemical_model_linear_compare.png`（`main()` 実行時）。
+をフィットした $\lambda_{\mathrm{num}}$ と、上記 $\lambda(k_m)$ を比較する。出力 `results/mechanochemical_model_linear_compare.png`（`main()` 実行時）。
 
 `stress_derivative_method="spectral"`（FFT 微分）の方が `"central"` より線形成長率に近い（[`compare_stress_derivative_methods`](mechanochemical_model.py)）。この比較図は `results/mechanochemical_model_stress_methods.png` に保存されるが、`main()` からは呼ばない。
 
 ### 非線形領域
 
-$\sigma(k)>0$ のモードが成長した後は移流・活性応力の非線形効果が支配し、**粗いモードへのエネルギー移動**（粗化）が起こる。`main()` 既定（`T=7.5`, `noise_amp=2e-5`）では $t\gtrsim 8$ 以降に支配的モードが $m=1$ へ移りやすいため、$m=3$ 付近が優勢な時間帯で打ち切っている。非線形パターンの詳細は数値実験に委ねる。
+$\lambda(k)>0$ のモードが成長した後は移流・活性応力の非線形効果が支配し、**粗いモードへのエネルギー移動**（粗化）が起こる。`main()` 既定（`T=7.5`, `noise_amp=2e-5`）では $t\gtrsim 8$ 以降に支配的モードが $m=1$ へ移りやすいため、$m=3$ 付近が優勢な時間帯で打ち切っている。非線形パターンの詳細は数値実験に委ねる。
 
 ## 出力
 
@@ -209,7 +209,7 @@ $\sigma(k)>0$ のモードが成長した後は移流・活性応力の非線形
 | ファイル | 内容 |
 |----------|------|
 | `results/mechanochemical_model.png` | 上段: $n,\rho,u$ の $x$–$t$ 図、下段: 最終時刻のプロファイル |
-| `results/mechanochemical_model_linear_compare.png` | 線形領域での成長率 $\sigma(k_m)$ の解析値と数値フィットの比較 |
+| `results/mechanochemical_model_linear_compare.png` | 線形領域での成長率 $\lambda(k_m)$ の解析値と数値フィットの比較 |
 
 `compare_stress_derivative_methods()`（`main()` からは呼ばない）は `results/mechanochemical_model_stress_methods.png` を出力する。説明図は別スクリプト [`mechanochemical_transport_flux.py`](mechanochemical_transport_flux.py)・[`mechanochemical_transport_schematic.py`](mechanochemical_transport_schematic.py) が `explanatory_figures/` に出力する。
 

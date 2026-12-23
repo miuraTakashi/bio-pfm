@@ -6,7 +6,7 @@ Delta–Notch 1D 周期鎖：相互作用項 alpha の線形安定性予測と�
 
 出力:
   - delta_notch_1d_verification.png  … 臨界前後のプロファイル比較
-  - delta_notch_1d_analysis.png      … sigma_max(k) と検証指標
+  - delta_notch_1d_analysis.png      … lambda(k) と検証指標
 """
 from __future__ import annotations
 
@@ -147,7 +147,7 @@ def run_verification() -> None:
         ax.set_ylim(ylim)
         ax.set_title(
             rf"$\alpha={alpha}$  ({pred});  "
-            rf"$\sigma_{{\max}}^{{\mathrm{{lin}}}}={r['sigma_lin']:.3f}$,  "
+            rf"$\lambda_{{\max}}^{{\mathrm{{lin}}}}={r['sigma_lin']:.3f}$,  "
             rf"std={r['std']:.3f}"
         )
         ax.set_ylabel(r"$\Delta$")
@@ -174,7 +174,7 @@ def run_verification() -> None:
     ax_disp.axvline(np.pi, color="gray", ls=":", lw=0.8, label=r"$k=\pi$")
     ax_disp.set_xlabel(r"$k$")
     ax_disp.set_ylabel(r"$\max\mathrm{Re}\,\lambda$")
-    ax_disp.set_title(r"Linear growth rate $\sigma_{\max}(k)$")
+    ax_disp.set_title(r"Linear growth rate $\lambda(k)$")
     ax_disp.legend(fontsize=8)
     ax_disp.grid(alpha=0.3)
 
@@ -193,7 +193,7 @@ def run_verification() -> None:
 
     fig_a.suptitle(
         rf"1D linear prediction: instability for $\alpha>{ALPHA_CRITICAL}$ "
-        rf"($k_*=\pi$, $\lambda_*=2$)"
+        rf"($k_*=\pi$, $\ell_*=2$)"
     )
     fig_a.tight_layout()
     path_a = out_dir / "results/delta_notch_1d_analysis.png"

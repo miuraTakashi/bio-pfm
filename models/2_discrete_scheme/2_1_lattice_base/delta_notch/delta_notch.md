@@ -143,7 +143,7 @@ $$
 最不安定波数・波長:
 
 $$
-k_{\ast}=\pi,\qquad \lambda_{\ast}=\frac{2\pi}{k_{\ast}}=2
+k_{\ast}=\pi,\qquad \ell_{\ast}=\frac{2\pi}{k_{\ast}}=2
 $$
 
 （細胞インデックス単位）。
@@ -151,22 +151,22 @@ $$
 $\alpha \gt \alpha_c$ での最大実部成長率は $k=\pi$ で
 
 $$
-\sigma_{\max}(\alpha)=\max_{k}\mathrm{Re}\thinspace \lambda_{\max}(k)
+\lambda_{\max}(\alpha)=\max_{k}\mathrm{Re}\thinspace \lambda(k)
 =\frac{-5+\sqrt{8\alpha+5}}{2}
 \quad (\alpha \ge \alpha_c).
 $$
 
-例: $\alpha=5$ → $\sigma_{\max}\approx 0.854$。
+例: $\alpha=5$ → $\lambda_{\max}\approx 0.854$。
 
 ### 2D（4 近傍）との対応
 
-[`delta_notch.py`](delta_notch.py) の 2D 4 近傍和は、波数 $(k,\ell)$ に対して
+[`delta_notch.py`](delta_notch.py) の 2D 4 近傍和は、波数 $(k_x,k_y)$ に対して
 
 $$
-J_{21}=c+4\alpha-4\alpha\left(\sin^2\frac{k}{2}+\sin^2\frac{\ell}{2}\right).
+J_{21}=c+4\alpha-4\alpha\left(\sin^2\frac{k_x}{2}+\sin^2\frac{k_y}{2}\right).
 $$
 
-（Mathematica `Delta-Notchによる側抑制.nb` の `Eigenvalues` セルと同型）。最も先に不安定化するのは $k=\ell=\pi$ で
+（Mathematica `Delta-Notchによる側抑制.nb` の `Eigenvalues` セルと同型）。最も先に不安定化するのは $k_x=k_y=\pi$ で
 
 $$
 \det=5-4\alpha,\qquad \alpha_c^{(2\mathrm{D})}=\frac{5}{4}=1.25.
@@ -188,7 +188,7 @@ $$
 
 - `results/delta_notch.png` — 2D の最終状態 $\Delta$, $N$（$10\times10$、`delta_notch.py`）
 - `results/delta_notch_1d_verification.png` — 1D の臨界前後（$\alpha$ = 2.0, 2.5, 3.5, 5.0）の最終プロファイル比較
-- `results/delta_notch_1d_analysis.png` — 線形成長率 $\sigma_{\max}(k)$ と数値の振幅指標
+- `results/delta_notch_1d_analysis.png` — 線形成長率 $\lambda(k)$ と数値の振幅指標
 
 ## 実行
 
